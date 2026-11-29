@@ -8,6 +8,8 @@ import json
 import re
 from typing import Callable, Dict, List, Optional, Tuple
 
+from ..utils.text import fold_case
+
 ROUTE_LABELS = ("DOC_ONLY", "DB_ONLY", "DIRECTORY", "OUT_OF_SCOPE", "GREETING", "CAPABILITY")
 
 REWRITE_ROUTE_PROMPT = r"""<role>
@@ -202,22 +204,7 @@ def parse_router_output(text: str, fallback_question: str) -> Tuple[str, str]:
         return fallback_question, "DOC_ONLY"
 
 
-def _fold(text: str) -> str:
-    """Bỏ dấu để keyword tiếng Việt không dấu ('quyen han', 'don nghi')
-    vẫn khớp. đ/Đ -> d (NFD không tách được U+0110/U+0111)."""
-    import unicodedata
-    return "".join(c for c in unicodedata.normalize("NFD", text)
-                   if unicodedata.category(c) != "Mn").replace("Đ", "D").replace("đ", "d").lower()
-
-
-def fold_case(text: str) -> str:
-    """Như _fold nhưng GIỮ NGUYÊN case để regex phân biệt tên riêng viết hoa.
-    ponytail: NFD-strip + đ->d giữ nguyên độ dài chuỗi (NFC phổ biến), nên
-    span match trên text đã fold map 1:1 về text gốc. Ceiling: input đã ở
-    dạng decomposed (hiếm) có thể lệch vị trí span."""
-    import unicodedata
-    return "".join(c for c in unicodedata.normalize("NFD", text or "")
-                   if unicodedata.category(c) != "Mn").replace("Đ", "D").replace("đ", "d")
+# _fold and fold_case imported from ..utils.text
 
 
 # Từ khóa danh bạ: chỉ SĐT/email/phòng/chức/ca/trạng thái — KHÔNG gồm
@@ -262,13 +249,13 @@ _CAPABILITY_PATTERNS = [
 
 def is_greeting(question: str) -> bool:
     """Check if question is a greeting."""
-    q = _fold(question)
+    q = fold_case(question).lower()
     return any(re.search(p, q) for p in _GREETING_PATTERNS)
 
 
 def is_capability_question(question: str) -> bool:
     """Check if question asks what the bot can do."""
-    q = _fold(question)
+    q = fold_case(question).lower()
     return any(re.search(p, q) for p in _CAPABILITY_PATTERNS)
 
 
@@ -320,7 +307,7 @@ def match_role_directory(question: str):
     đơn của mình), không phải trưởng phòng. Ceiling: tên phòng VN mới hoặc
     cách gọi khác ("gdoc", "sếp tổng") miss -> bổ sung map khi user báo.
     """
-    q = _fold(question)
+    q = fold_case(question).lower()
     dept = next((en for vn, en in _DEPT_NAMES
                  if (vn in q if " " in vn else _has(q, vn))), None)
     self_q = any(s in q for s in _SELF_WORDS)
@@ -377,7 +364,7 @@ def match_role_directory(question: str):
 def keyword_fallback(question: str) -> str:
     """Phân loại không cần LLM khi router lỗi."""
     import re
-    q = _fold(question)
+    q = fold_case(question).lower()
 
     # Check for greetings first
     if is_greeting(question):
@@ -410,7 +397,7 @@ def keyword_fallback(question: str) -> str:
     # ponytail: "phòng " trần khớp nhầm "phòng ban nào" (hỏi ban của mình).
     # Chỉ tính khi sau "phòng" là tên riêng ("phòng Kế Toán", "phòng IT").
     person_dept = re.search(r"[Pp]hong\s+(?!ban\b)[A-Z]", fq) is not None
-    person_generic = person_dept or any(_fold(k) in q for k in
+    person_generic = person_dept or any(fold_case(k).lower() in q for k in
                                         ("đồng nghiệp", "nhân viên khác",
                                          "cả team", "mọi người"))
     # ponytail: self-anchor ("cho tôi biết"...) cũng thoát OUT_OF_SCOPE —
@@ -420,12 +407,12 @@ def keyword_fallback(question: str) -> str:
     self_strong = any(s in q for s in ("tui", "toi", "minh", "cua toi", "cua tui", "cua minh", "cua em"))
 
     # Pre-calculate keyword matches for use throughout
-    is_db = any(_fold(k) in q for k in _DB_KEYWORDS)
-    is_doc = any(_fold(k) in q for k in _DOC_KEYWORDS)
+    is_db = any(fold_case(k).lower() in q for k in _DB_KEYWORDS)
+    is_doc = any(fold_case(k).lower() in q for k in _DOC_KEYWORDS)
     # DOC_ONLY intent: questions asking about policy/regulation/procedure
     # Even if they contain "tôi", if the intent is to ask about general policy
     # Keywords: "quy định", "theo quy chế", "chính sách", "luật", "thủ tục", "quy trình"
-    is_policy_intent = any(_fold(k) in q for k in ("quy dinh", "theo quy che", "chinh sach", "luat",
+    is_policy_intent = any(fold_case(k).lower() in q for k in ("quy dinh", "theo quy che", "chinh sach", "luat",
                                              "thu tuc", "quy trinh", "huong dan", "noi quy",
                                              "tieu chuan", "dung luat", "duoc nghi", "bi phat",
                                              "mau", "so hieu", "dieu ", "bm", "quy che",
@@ -468,7 +455,7 @@ def keyword_fallback(question: str) -> str:
     _self_any = self_anchored or any(s in q for s in ("tui", "toi", "minh"))
     if not _self_any:
         # Only block "lương/thưởng" for non-policy questions about OTHER people
-        if any(_fold(k) in q for k in ("luong", "thuong")) and not is_policy_intent:
+        if any(fold_case(k).lower() in q for k in ("luong", "thuong")) and not is_policy_intent:
             return "OUT_OF_SCOPE"
         if (re.search(r"\bthang\s*\d{1,2}\b|\bnam\s*\d{4}\b|/\d{4}\b|\bngay\s*\d{1,2}\b", q)
                 and any(t in q for t in ("dieu phoi", "phan cong", "truc",
@@ -481,7 +468,7 @@ def keyword_fallback(question: str) -> str:
     # nên câu lương-phép-thưởng không khớp matcher mà rớt nhầm DB_ONLY.
     # BUT: if policy intent, don't block - let it go to DOC_ONLY
     if any(t in q for t in ("chu tich", "giam doc", "ceo", "truong phong")) \
-            and any(_fold(k) in q for k in _SENSITIVE_OTHER) and not is_policy_intent:
+            and any(fold_case(k).lower() in q for k in _SENSITIVE_OTHER) and not is_policy_intent:
         return "OUT_OF_SCOPE"
     # Role directory matching - but only if NOT asking about policy
     role_match = match_role_directory(question)
@@ -500,11 +487,11 @@ def keyword_fallback(question: str) -> str:
     # thì vô hại), không đủ để từ chối.
     person_strong = person_named or person_generic
     if (person_strong or person_bare) and not self_anchored:
-        if person_strong and any(_fold(k) in q for k in _SENSITIVE_OTHER) and not is_policy_intent:
+        if person_strong and any(fold_case(k).lower() in q for k in _SENSITIVE_OTHER) and not is_policy_intent:
             return "OUT_OF_SCOPE"
-        if any(_fold(k) in q for k in _DIRECTORY_KEYWORDS):
+        if any(fold_case(k).lower() in q for k in _DIRECTORY_KEYWORDS):
             return "DIRECTORY"
-        if person_strong and any(_fold(k) in q for k in ("thông tin",)) and not is_policy_intent:
+        if person_strong and any(fold_case(k).lower() in q for k in ("thông tin",)) and not is_policy_intent:
             return "OUT_OF_SCOPE"
 
     # Priority logic:
