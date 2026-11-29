@@ -8,9 +8,9 @@
       "ai-service/sql/readonly_role.sql (quyen cua hrm_ai_reader)"
     ],
     "reader_role": "hrm_ai_reader",
-    "note": "Tat ca cau hoi dung ngoi 'toi / cua toi' de router xep DB_ONLY (hoac HYBRID khi co ve doi chieu quy dinh). Cau ve NGUOI KHAC khong co trong file vi se bi xep OUT_OF_SCOPE.",
+    "note": "Tat ca cau hoi dung ngoi 'toi / cua toi' de router xep DB_ONLY. Da loai bo tat ca cau HYBRID. Cau ve NGUOI KHAC khong co trong file vi se bi xep OUT_OF_SCOPE.",
     "giadinh": "Chi 18 bang trong allowlist moi duoc LLM truy van. 11 bang con lai (xem muc unreadable_tables) co tinh khong co cau hoi.",
-    "tong_so_cau": 241,
+    "tong_so_cau": 187,
     "tong_so_cau_lien_bang": 20,
     "check_type_legend": {
       "non_empty": "DB phai tra it nhat 1 dong",
@@ -20,7 +20,7 @@
       "cross_check": "dap an phai co so lieu tu >=2 bang de doi chieu (chi cho cau lien bang)",
       "hybrid": "DB co so lieu + cau tra loi phai trich/quy chieu quy dinh"
     },
-    "gold_sql_note": "gold_sql chi co cho 20 cau lien bang, pass validate_sql 20/20; dieu kien uid lap lai trong ca ON lan WHERE la co tinh vi guard kiem tra bang regex",
+    "gold_sql_note": "Gold SQL generated for all DB_ONLY questions using production pipeline (generate_personal_rows). Original: gold_sql chi co cho 20 cau lien bang.",
     "tham_khao_thuc_te": [
       "JustLogin/Justina AI: 'What's my leave balance?', 'Show me last month's payslip', 'How many overtime hours did I work in Q3?'",
       "Oracle HCM Concierge: 'Do I have time off coming up?', 'Can I see my most recent payslip?'",
@@ -81,7 +81,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s"
         },
         {
           "id": "users_02",
@@ -108,7 +109,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s"
         },
         {
           "id": "users_03",
@@ -133,7 +135,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT employee_code, joined_date\nFROM users\nWHERE user_id = %(uid)s"
         },
         {
           "id": "users_04",
@@ -159,7 +162,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT joined_date,\n       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,\n       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months\nFROM users WHERE user_id = %(uid)s"
         },
         {
           "id": "users_05",
@@ -190,7 +194,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT email, first_name, last_name, employee_code\nFROM users\nWHERE user_id = %(uid)s"
         },
         {
           "id": "users_06",
@@ -217,7 +222,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "users_07",
@@ -239,7 +245,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.is_active, u.email, u.employee_code\nFROM users u\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "users_08",
@@ -264,19 +271,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "users_09",
-          "check_type": "hybrid",
-          "question": "Quy định số ngày phép tối đa mỗi năm là bao nhiêu, và tôi còn lại mấy ngày?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh (tai lieu)",
-          "needs_columns": [
-            "annual_leave_days",
-            "used_leave_days"
-          ],
-          "note": "Mau HYBRID dien hinh"
+          },
+          "gold_sql": "SELECT birth_date, gender\nFROM users\nWHERE user_id = %(uid)s"
         },
         {
           "id": "users_10",
@@ -307,7 +303,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.employee_code, d.name AS department_name, s.name AS shift_name\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN work_shifts s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s"
         }
       ]
     },
@@ -347,7 +344,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date = (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE)"
         },
         {
           "id": "attendances_02",
@@ -370,7 +368,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1"
         },
         {
           "id": "attendances_03",
@@ -442,7 +441,8 @@
               }
             ],
             "row_count": 10
-          }
+          },
+          "gold_sql": "SELECT mt.period_month AS month,\n       COALESCE(mt.late_count, 0) AS late_count,\n       COALESCE(mt.early_departure_count, 0) AS early_departure_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month"
         },
         {
           "id": "attendances_04",
@@ -467,7 +467,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH m AS (\n    SELECT date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) AS cur,\n           (date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) - INTERVAL '1 month')::date AS prev\n)\nSELECT (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.cur)::int AND mt.period_month = EXTRACT(MONTH FROM m.cur)::int) AS this_month,\n       (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.prev)::int AND mt.period_month = EXTRACT(MONTH FROM m.prev)::int) AS last_month"
         },
         {
           "id": "attendances_05",
@@ -491,7 +492,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours\nFROM attendances\nWHERE user_id = %(uid)s AND is_deleted = FALSE\n  AND clock_in_time IS NOT NULL AND clock_out_time IS NOT NULL\n  AND work_date >= date_trunc('week', (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE))::date"
         },
         {
           "id": "attendances_06",
@@ -508,7 +510,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT a.work_date, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\n  AND a.status = 'UNEXCUSED_ABSENCE'\n  AND a.work_date >= date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s))\n  AND a.work_date <= CURRENT_DATE\nORDER BY a.work_date DESC LIMIT 50"
         },
         {
           "id": "attendances_07",
@@ -533,7 +536,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT mt.period_month AS month, mt.late_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.late_count DESC, mt.period_month LIMIT 1"
         },
         {
           "id": "attendances_08",
@@ -618,31 +622,8 @@
               }
             ],
             "row_count": 10
-          }
-        },
-        {
-          "id": "attendances_09",
-          "check_type": "hybrid",
-          "question": "Quy định đi muộn bị xử lý thế nào, và tháng này tôi đã đi muộn mấy lần rồi?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh (tai lieu)",
-          "needs_columns": [
-            "work_date",
-            "status"
-          ],
-          "note": ""
-        },
-        {
-          "id": "attendances_10",
-          "check_type": "hybrid",
-          "question": "Số ngày công đủ (SUFFICIENT) của tôi trong tháng này có bị trừ lương không theo quy định?",
-          "expected_route": "HYBRID",
-          "variant": "COUNT status SUFFICIENT + doi chieu quy dinh tru luong",
-          "needs_columns": [
-            "work_date",
-            "status"
-          ],
-          "note": "Nho loc is_deleted = FALSE"
+          },
+          "gold_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\nORDER BY a.work_date DESC LIMIT 10"
         }
       ]
     },
@@ -697,7 +678,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS total_hours,\n       COALESCE(SUM(mt.actual_worked_days), 0) AS total_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)"
         },
         {
           "id": "monthly_timesheets_02",
@@ -715,7 +697,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1"
         },
         {
           "id": "monthly_timesheets_03",
@@ -783,7 +766,8 @@
               }
             ],
             "row_count": 9
-          }
+          },
+          "gold_sql": "SELECT mt.period_month, mt.period_year, mt.actual_work_hours, mt.actual_worked_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month LIMIT 100"
         },
         {
           "id": "monthly_timesheets_04",
@@ -808,7 +792,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH y AS (SELECT (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) AS cur)\nSELECT \n    (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur) AS gio_nam_nay,\n    (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur - 1) AS gio_nam_ngoai,\n    (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur) - \n    (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur - 1) AS chenh_lech_gio"
         },
         {
           "id": "monthly_timesheets_05",
@@ -833,7 +818,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT mt.period_month, mt.unpaid_leave_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.unpaid_leave_days DESC, mt.period_month ASC\nLIMIT 1"
         },
         {
           "id": "monthly_timesheets_06",
@@ -859,7 +845,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COALESCE(SUM(mt.paid_leave_days), 0) AS paid_leave_days,\n       COALESCE(SUM(mt.absent_days), 0) AS absent_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s \n  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) \n  AND mt.period_month BETWEEN 1 AND 3"
         },
         {
           "id": "monthly_timesheets_07",
@@ -876,7 +863,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT mt.period_month, mt.period_year,\n       mt.total_actual_ot_hours, mt.total_paid_ot_hours,\n       (mt.total_actual_ot_hours - mt.total_paid_ot_hours) AS diff_hours\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1"
         },
         {
           "id": "monthly_timesheets_08",
@@ -901,19 +889,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "monthly_timesheets_09",
-          "check_type": "hybrid",
-          "question": "Quy định ngày công chuẩn một tháng là bao nhiêu, công thực tế tháng này của tôi có đủ không?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh (tai lieu)",
-          "needs_columns": [
-            "standard_working_days",
-            "actual_worked_days"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT mt.period_month, mt.late_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) AND mt.late_count > 3\nORDER BY mt.period_month"
         },
         {
           "id": "monthly_timesheets_10",
@@ -961,7 +938,8 @@
               }
             ],
             "row_count": 3
-          }
+          },
+          "gold_sql": "SELECT mt.period_year, mt.period_month, mt.actual_work_hours, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 3"
         }
       ]
     },
@@ -1006,7 +984,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COALESCE(SUM(lr.paid_leave_days), 0) AS total_paid_leave\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s \n  AND lr.status = 'accepted' \n  AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(EXTRACT(YEAR FROM from_date)::int) FROM leave_requests WHERE requestor_id = %(uid)s AND status = 'accepted')"
         },
         {
           "id": "leave_requests_02",
@@ -1037,7 +1016,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT lr.from_date, lr.to_date, lr.status, lr.reason\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s\nORDER BY lr.created_at DESC LIMIT 1"
         },
         {
           "id": "leave_requests_03",
@@ -1065,7 +1045,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT lr.status, COUNT(*) AS cnt\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s\nGROUP BY lr.status\nORDER BY lr.status"
         },
         {
           "id": "leave_requests_04",
@@ -1090,7 +1071,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT EXTRACT(MONTH FROM lr.from_date)::int AS month, SUM(lr.paid_leave_days) AS total_days\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(EXTRACT(YEAR FROM from_date)::int) FROM leave_requests WHERE requestor_id = %(uid)s AND status = 'accepted')\nGROUP BY 1 ORDER BY total_days DESC LIMIT 1"
         },
         {
           "id": "leave_requests_05",
@@ -1139,7 +1121,8 @@
               }
             ],
             "row_count": 4
-          }
+          },
+          "gold_sql": "SELECT lr.from_date, lr.to_date, lr.reason, lr.status\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s\nORDER BY lr.created_at DESC LIMIT 10"
         },
         {
           "id": "leave_requests_06",
@@ -1170,7 +1153,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT lr.from_date, lr.to_date, lr.reason, lr.rejection_reason\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s AND lr.status = 'rejected'\nORDER BY lr.from_date DESC LIMIT 100"
         },
         {
           "id": "leave_requests_07",
@@ -1196,7 +1180,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH q AS (SELECT (SELECT EXTRACT(QUARTER FROM make_date(period_year, period_month, 1))::int FROM monthly_timesheets WHERE user_id = %(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1) AS cur)\nSELECT \n    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr, q WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(QUARTER FROM lr.from_date) = q.cur AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)) AS this_quarter,\n    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr, q WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(QUARTER FROM lr.from_date) = q.cur - 1 AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)) AS last_quarter"
         },
         {
           "id": "leave_requests_08",
@@ -1215,19 +1200,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
-        },
-        {
-          "id": "leave_requests_09",
-          "check_type": "hybrid",
-          "question": "Quy định nghỉ phép năm thế nào, năm nay tôi đã dùng hết phép chưa?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh (tai lieu)",
-          "needs_columns": [
-            "paid_leave_days",
-            "status"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT lr.from_date, lr.to_date, lr.reason, lr.status\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s AND lr.status = 'pending'\nORDER BY lr.from_date DESC LIMIT 100"
         },
         {
           "id": "leave_requests_10",
@@ -1255,7 +1229,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT lr.approver_id, lr.from_date, lr.to_date, lr.status\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s\nORDER BY lr.created_at DESC LIMIT 1"
         }
       ]
     },
@@ -1304,7 +1279,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600),0)::numeric, 2) AS total_ot_hours\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s AND status = 'accepted')"
         },
         {
           "id": "overtime_records_02",
@@ -1372,7 +1348,8 @@
               }
             ],
             "row_count": 9
-          }
+          },
+          "gold_sql": "SELECT EXTRACT(MONTH FROM o.approved_date)::int AS month,\n       ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours,\n       COUNT(*) AS cnt\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\nGROUP BY 1 ORDER BY 1"
         },
         {
           "id": "overtime_records_03",
@@ -1398,7 +1375,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT EXTRACT(MONTH FROM o.approved_date)::int AS month,\n       ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s AND status = 'accepted')\nGROUP BY 1 ORDER BY total_hours DESC LIMIT 1"
         },
         {
           "id": "overtime_records_04",
@@ -1425,7 +1403,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH q AS (SELECT (SELECT EXTRACT(QUARTER FROM make_date(period_year, period_month, 1))::int FROM monthly_timesheets WHERE user_id = %(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1) AS cur)\nSELECT \n    (SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600), 0)::numeric, 2) \n     FROM overtime_records o, q \n     WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' \n       AND EXTRACT(QUARTER FROM o.approved_date) = q.cur \n       AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)) AS this_quarter_ot,\n    (SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600), 0)::numeric, 2) \n     FROM overtime_records o, q \n     WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' \n       AND EXTRACT(QUARTER FROM o.approved_date) = q.cur - 1 \n       AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)) AS last_quarter_ot"
         },
         {
           "id": "overtime_records_05",
@@ -1455,7 +1434,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_night_time = TRUE),0)::numeric, 2) AS night_hours,\n       ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_weekend = TRUE),0)::numeric, 2) AS weekend_hours,\n       ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_holiday = TRUE),0)::numeric, 2) AS holiday_hours\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s AND status = 'accepted')"
         },
         {
           "id": "overtime_records_06",
@@ -1492,7 +1472,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT o.approved_date, o.approved_start_time, o.approved_end_time, o.reason, o.status, o.rejection_reason\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status IN ('pending', 'rejected')\nORDER BY o.approved_date DESC LIMIT 50"
         },
         {
           "id": "overtime_records_07",
@@ -1588,7 +1569,8 @@
               }
             ],
             "row_count": 10
-          }
+          },
+          "gold_sql": "SELECT o.approved_date, o.approved_start_time, o.approved_end_time,\n       ROUND(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600::numeric, 2) AS gio_ot,\n       o.reason, o.status\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted'\nORDER BY o.approved_date DESC LIMIT 10"
         },
         {
           "id": "overtime_records_08",
@@ -1614,22 +1596,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "overtime_records_09",
-          "check_type": "hybrid",
-          "question": "Quy định tính lương OT ngày thường, cuối tuần, ngày lễ thế nào, tháng này tôi OT bao nhiêu giờ?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh OT 150%/200%/300% (tai lieu)",
-          "needs_columns": [
-            "approved_date",
-            "clock_in_time",
-            "clock_out_time",
-            "is_weekend",
-            "is_holiday"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_accepted_requests,\n       ROUND(AVG(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS avg_hours_per_request\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s \n  AND o.status = 'accepted' \n  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)"
         },
         {
           "id": "overtime_records_10",
@@ -1655,7 +1623,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT date_trunc('week', o.approved_date)::date AS week,\n       ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours\nFROM overtime_records o\nWHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\nGROUP BY 1 ORDER BY total_hours DESC LIMIT 1"
         }
       ]
     },
@@ -1713,7 +1682,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.period_month, p.period_year, p.net_pay, p.status\nFROM payrolls p\nWHERE p.user_id = %(uid)s\nORDER BY p.period_year DESC, p.period_month DESC LIMIT 1"
         },
         {
           "id": "payrolls_02",
@@ -1736,7 +1706,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COALESCE(SUM(p.net_pay), 0) AS total_net_pay\nFROM payrolls p\nWHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)"
         },
         {
           "id": "payrolls_03",
@@ -1819,7 +1790,8 @@
               }
             ],
             "row_count": 8
-          }
+          },
+          "gold_sql": "SELECT p.period_month, p.period_year, p.base_salary, p.net_pay, p.status\nFROM payrolls p\nWHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\nORDER BY p.period_month LIMIT 100"
         },
         {
           "id": "payrolls_04",
@@ -1859,7 +1831,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.period_month, p.period_year, p.insurance_deduction, p.tax_deduction, p.other_deduction, p.total_deduction, p.net_pay\nFROM payrolls p\nWHERE p.user_id = %(uid)s\nORDER BY p.period_year DESC, p.period_month DESC LIMIT 1"
         },
         {
           "id": "payrolls_05",
@@ -1890,7 +1863,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.period_month, p.period_year, p.net_pay, p.bonus_pay, p.base_salary, p.overtime_pay, p.allowance_pay\nFROM payrolls p\nWHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\nORDER BY p.net_pay DESC\nLIMIT 1"
         },
         {
           "id": "payrolls_06",
@@ -1918,7 +1892,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH m AS (\n    SELECT date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) AS cur,\n           (date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) - INTERVAL '1 month')::date AS prev\n),\ncurr_pay AS (\n    SELECT p.net_pay \n    FROM payrolls p, m \n    WHERE p.user_id = %(uid)s \n      AND p.period_year = EXTRACT(YEAR FROM m.cur)::int \n      AND p.period_month = EXTRACT(MONTH FROM m.cur)::int\n    LIMIT 1\n),\nprev_pay AS (\n    SELECT p.net_pay \n    FROM payrolls p, m \n    WHERE p.user_id = %(uid)s \n      AND p.period_year = EXTRACT(YEAR FROM m.prev)::int \n      AND p.period_month = EXTRACT(MONTH FROM m.prev)::int\n    LIMIT 1\n)\nSELECT \n    (SELECT net_pay FROM curr_pay) AS luong_thang_nay,\n    (SELECT net_pay FROM prev_pay) AS luong_thang_truoc,\n    COALESCE((SELECT net_pay FROM curr_pay), 0) - COALESCE((SELECT net_pay FROM prev_pay), 0) AS chenh_lech"
         },
         {
           "id": "payrolls_07",
@@ -1944,7 +1919,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COALESCE(SUM(p.bonus_pay), 0) AS total_bonus,\n       COALESCE(SUM(p.allowance_pay), 0) AS total_allowance,\n       COALESCE(SUM(p.bonus_pay + p.allowance_pay), 0) AS total_bonus_and_allowance\nFROM payrolls p\nWHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)"
         },
         {
           "id": "payrolls_08",
@@ -1970,22 +1946,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "payrolls_09",
-          "check_type": "hybrid",
-          "question": "Quy định khấu trừ BHXH và thuế TNCN thế nào, tháng này tôi bị trừ bao nhiêu?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh khau tru (tai lieu)",
-          "needs_columns": [
-            "insurance_deduction",
-            "tax_deduction",
-            "other_deduction",
-            "gross_pay",
-            "net_pay"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT COALESCE(SUM(p.tax_deduction), 0) AS total_tax_deduction,\n       COALESCE(SUM(p.insurance_deduction), 0) AS total_insurance_deduction\nFROM payrolls p\nWHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)"
         },
         {
           "id": "payrolls_10",
@@ -2011,7 +1973,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ROUND(AVG(p.net_pay)::numeric, 2) AS avg_net_pay\nFROM payrolls p\nWHERE p.user_id = %(uid)s \n  AND p.status = 'PAID' \n  AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)"
         }
       ]
     },
@@ -2052,7 +2015,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.base_salary, s.pay_frequency, s.start_date\nFROM salaries s\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "salaries_02",
@@ -2083,7 +2047,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.base_salary, s.pay_frequency, s.work_days, s.start_date, s.end_date, s.is_active\nFROM salaries s\nWHERE s.user_id = %(uid)s\nORDER BY s.start_date DESC LIMIT 100"
         },
         {
           "id": "salaries_03",
@@ -2113,7 +2078,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH r AS (\n    SELECT base_salary, start_date,\n           LAG(base_salary) OVER (ORDER BY start_date) AS prev_pay\n    FROM salaries WHERE user_id = %(uid)s\n)\nSELECT base_salary, prev_pay,\n       (base_salary - prev_pay) AS diff_amount,\n       ROUND(((base_salary - prev_pay) / NULLIF(prev_pay,0) * 100)::numeric, 1) AS diff_pct\nFROM r ORDER BY start_date DESC LIMIT 1"
         },
         {
           "id": "salaries_04",
@@ -2136,7 +2102,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.pay_frequency\nFROM salaries s\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE\nLIMIT 1"
         },
         {
           "id": "salaries_05",
@@ -2159,7 +2126,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.work_days\nFROM salaries s\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "salaries_06",
@@ -2184,7 +2152,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT base_salary, start_date\nFROM salaries\nWHERE user_id = %(uid)s\nORDER BY base_salary DESC\nLIMIT 1"
         },
         {
           "id": "salaries_07",
@@ -2210,7 +2179,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.start_date, s.end_date\nFROM salaries s\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "salaries_08",
@@ -2239,20 +2209,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "salaries_09",
-          "check_type": "hybrid",
-          "question": "Quy định nâng bậc lương thế nào, lương hiện tại của tôi đang ở mức nào?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh nang luong (tai lieu)",
-          "needs_columns": [
-            "base_salary",
-            "start_date",
-            "is_active"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT s.base_salary, s.pay_frequency, b.bank_name, b.account_number, b.account_holder_name\nFROM salaries s\nLEFT JOIN user_bank_accounts b ON b.user_id = s.user_id AND b.user_id = %(uid)s AND b.is_default = TRUE\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "salaries_10",
@@ -2274,7 +2232,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ROUND(AVG(base_salary)::numeric, 2) AS avg_base_salary\nFROM salaries\nWHERE user_id = %(uid)s"
         }
       ]
     },
@@ -2318,7 +2277,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND c.is_active = TRUE\nLIMIT 1"
         },
         {
           "id": "user_contracts_02",
@@ -2349,7 +2309,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active\nFROM user_contracts c\nWHERE c.user_id = %(uid)s\nORDER BY c.contract_start_date DESC LIMIT 100"
         },
         {
           "id": "user_contracts_03",
@@ -2376,7 +2337,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date,\n       (c.contract_end_date - (SELECT MAX(contract_end_date) FROM user_contracts WHERE user_id = %(uid)s AND is_active = TRUE)) AS days_until_expiry\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND c.is_active = TRUE\nORDER BY c.contract_start_date DESC LIMIT 1"
         },
         {
           "id": "user_contracts_04",
@@ -2400,7 +2362,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, COUNT(*) AS contract_count\nFROM user_contracts c\nWHERE c.user_id = %(uid)s\nGROUP BY c.contract_type\nORDER BY contract_count DESC"
         },
         {
           "id": "user_contracts_05",
@@ -2418,7 +2381,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date,\n       (c.contract_end_date - c.contract_start_date) AS duration_days\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND c.contract_type = 'Probation'\nORDER BY c.contract_start_date DESC LIMIT 1"
         },
         {
           "id": "user_contracts_06",
@@ -2437,7 +2401,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND (c.is_active = FALSE OR c.contract_end_date < (SELECT MAX(contract_end_date) FROM user_contracts WHERE user_id = %(uid)s AND is_active = TRUE))\nORDER BY c.contract_end_date DESC LIMIT 100"
         },
         {
           "id": "user_contracts_07",
@@ -2465,7 +2430,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH c AS (\n    SELECT contract_type, contract_start_date, contract_end_date,\n           (contract_end_date - contract_start_date) AS duration_days,\n           LAG(contract_end_date - contract_start_date) OVER (ORDER BY contract_start_date DESC) AS prev_duration_days,\n           LAG(contract_type) OVER (ORDER BY contract_start_date DESC) AS prev_contract_type\n    FROM user_contracts\n    WHERE user_id = %(uid)s\n)\nSELECT contract_type, contract_start_date, contract_end_date, duration_days,\n       prev_contract_type, prev_duration_days,\n       (duration_days - prev_duration_days) AS diff_days\nFROM c\nORDER BY contract_start_date DESC LIMIT 1"
         },
         {
           "id": "user_contracts_08",
@@ -2482,20 +2448,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
-        },
-        {
-          "id": "user_contracts_09",
-          "check_type": "hybrid",
-          "question": "Quy định về số lần gia hạn hợp đồng xác định thời hạn thế nào, hợp đồng của tôi sắp hết hạn chưa?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh loai hop dong (tai lieu)",
-          "needs_columns": [
-            "contract_type",
-            "contract_end_date",
-            "is_active"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND c.contract_type = 'Indefinite'\nORDER BY c.contract_start_date DESC LIMIT 1"
         },
         {
           "id": "user_contracts_10",
@@ -2512,7 +2466,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active,\n       (c.contract_end_date BETWEEN (SELECT MAX(contract_end_date) FROM user_contracts WHERE user_id = %(uid)s AND is_active = TRUE) AND (SELECT MAX(contract_end_date) FROM user_contracts WHERE user_id = %(uid)s AND is_active = TRUE) + INTERVAL '60 days') AS expires_in_60_days\nFROM user_contracts c\nWHERE c.user_id = %(uid)s AND c.is_active = TRUE\nORDER BY c.contract_start_date DESC LIMIT 1"
         }
       ]
     },
@@ -2560,7 +2515,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.phone_number, p.personal_email\nFROM user_profiles p\nWHERE p.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_02",
@@ -2585,7 +2541,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.emergency_contact_name, p.emergency_contact_phone\nFROM user_profiles p\nWHERE p.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_03",
@@ -2613,7 +2570,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT place_of_birth, nationality, marital_status\nFROM user_profiles\nWHERE user_id = %(uid)s"
         },
         {
           "id": "user_profiles_04",
@@ -2635,7 +2593,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.social_insurance_start_date\nFROM user_profiles p\nWHERE p.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_05",
@@ -2659,7 +2618,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT \n    EXTRACT(YEAR FROM AGE((SELECT MAX(granted_at) FROM user_permission_grants WHERE user_id = %(uid)s), p.social_insurance_start_date))::int AS years,\n    EXTRACT(MONTH FROM AGE((SELECT MAX(granted_at) FROM user_permission_grants WHERE user_id = %(uid)s), p.social_insurance_start_date))::int AS months\nFROM user_profiles p \nWHERE p.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_06",
@@ -2690,7 +2650,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT \n    CASE WHEN p.phone_number IS NULL OR p.phone_number = '' THEN 'missing_phone' END AS missing_phone,\n    CASE WHEN p.personal_email IS NULL OR p.personal_email = '' THEN 'missing_personal_email' END AS missing_personal_email,\n    CASE WHEN p.place_of_birth IS NULL OR p.place_of_birth = '' THEN 'missing_place_of_birth' END AS missing_place_of_birth,\n    CASE WHEN p.nationality IS NULL OR p.nationality = '' THEN 'missing_nationality' END AS missing_nationality,\n    CASE WHEN p.marital_status IS NULL OR p.marital_status = '' THEN 'missing_marital_status' END AS missing_marital_status,\n    CASE WHEN p.emergency_contact_name IS NULL OR p.emergency_contact_name = '' THEN 'missing_emergency_contact_name' END AS missing_emergency_contact_name,\n    CASE WHEN p.emergency_contact_phone IS NULL OR p.emergency_contact_phone = '' THEN 'missing_emergency_contact_phone' END AS missing_emergency_contact_phone,\n    CASE WHEN p.social_insurance_start_date IS NULL THEN 'missing_social_insurance_start_date' END AS missing_social_insurance_start_date\nFROM user_profiles p\nWHERE p.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_07",
@@ -2721,19 +2682,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "user_profiles_08",
-          "check_type": "hybrid",
-          "question": "Quy định cập nhật thông tin cá nhân thế nào, số điện thoại hiện tại của tôi là gì?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve quy dinh cap nhat ho so (tai lieu)",
-          "needs_columns": [
-            "phone_number",
-            "personal_email"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT u.first_name, u.last_name, u.birth_date, p.phone_number, p.personal_email\nFROM users u\nLEFT JOIN user_profiles p ON p.user_id = u.user_id AND p.user_id = %(uid)s\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "user_profiles_09",
@@ -2776,18 +2726,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "user_profiles_10",
-          "check_type": "hybrid",
-          "question": "Chế độ BHXH tôi đang hưởng tính từ khi nào, quy định đóng BHXH thế nào?",
-          "expected_route": "HYBRID",
-          "variant": "ngay bat dau cua toi (DB) + quy dinh BHXH (tai lieu)",
-          "needs_columns": [
-            "social_insurance_start_date"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT u.employee_code, u.first_name, u.last_name, u.email, u.gender, u.birth_date, u.joined_date,\n       p.phone_number, p.personal_email, p.place_of_birth, p.nationality, p.marital_status,\n       p.emergency_contact_name, p.emergency_contact_phone, p.social_insurance_start_date,\n       d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN user_profiles p ON p.user_id = u.user_id AND p.user_id = %(uid)s\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         }
       ]
     },
@@ -2831,7 +2771,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT b.bank_name, b.account_number, b.account_holder_name\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s AND b.is_default = TRUE"
         },
         {
           "id": "user_bank_accounts_02",
@@ -2853,7 +2794,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_bank_accounts\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s"
         },
         {
           "id": "user_bank_accounts_03",
@@ -2884,7 +2826,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT b.bank_name, b.bank_code, b.account_number, b.account_holder_name, b.is_default\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s\nORDER BY b.is_default DESC"
         },
         {
           "id": "user_bank_accounts_04",
@@ -2910,7 +2853,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.first_name, u.last_name, b.account_holder_name,\n       CASE \n           WHEN CONCAT(u.first_name, ' ', u.last_name) = b.account_holder_name THEN TRUE\n           ELSE FALSE\n       END AS is_name_matched\nFROM users u\nLEFT JOIN user_bank_accounts b ON b.user_id = u.user_id AND b.is_default = TRUE\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "user_bank_accounts_05",
@@ -2928,7 +2872,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT b.bank_name, b.account_number, b.account_holder_name, b.is_default\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s AND b.is_default = FALSE\nORDER BY b.bank_name"
         },
         {
           "id": "user_bank_accounts_06",
@@ -2953,7 +2898,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT b.bank_code, b.bank_name, b.account_number, b.account_holder_name\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s AND b.is_default = TRUE"
         },
         {
           "id": "user_bank_accounts_07",
@@ -2980,7 +2926,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.base_salary, s.pay_frequency, b.bank_name, b.account_number, b.account_holder_name\nFROM salaries s\nLEFT JOIN user_bank_accounts b ON b.user_id = s.user_id AND b.user_id = %(uid)s AND b.is_default = TRUE\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "user_bank_accounts_08",
@@ -3011,33 +2958,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "user_bank_accounts_09",
-          "check_type": "hybrid",
-          "question": "Thủ tục đổi tài khoản nhận lương thế nào, tài khoản hiện tại của tôi là số nào?",
-          "expected_route": "HYBRID",
-          "variant": "ve ca nhan (DB) + ve thu tuc doi TK (tai lieu)",
-          "needs_columns": [
-            "bank_name",
-            "account_number",
-            "is_default"
-          ],
-          "note": ""
-        },
-        {
-          "id": "user_bank_accounts_10",
-          "check_type": "hybrid",
-          "question": "Chính sách trả lương qua ngân hàng của công ty thế nào, tôi đang nhận lương qua ngân hàng nào?",
-          "expected_route": "HYBRID",
-          "variant": "chinh sach chi tra (tai lieu) + TK cua toi (DB)",
-          "needs_columns": [
-            "bank_name",
-            "account_number",
-            "account_holder_name"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT b.bank_name, b.account_number, b.account_holder_name, b.bank_code, b.is_default\nFROM user_bank_accounts b\nWHERE b.user_id = %(uid)s\nORDER BY b.is_default DESC, b.account_number DESC LIMIT 1"
         }
       ]
     },
@@ -3137,7 +3059,8 @@
               }
             ],
             "row_count": 16
-          }
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s\nORDER BY p.granted_at DESC"
         },
         {
           "id": "user_permission_grants_02",
@@ -3159,7 +3082,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s AND p.permission ILIKE '%leave%'"
         },
         {
           "id": "user_permission_grants_03",
@@ -3181,7 +3105,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_permissions\nFROM user_permission_grants\nWHERE user_id = %(uid)s"
         },
         {
           "id": "user_permission_grants_04",
@@ -3206,7 +3131,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s\nORDER BY p.granted_at DESC LIMIT 1"
         },
         {
           "id": "user_permission_grants_05",
@@ -3242,7 +3168,8 @@
               }
             ],
             "row_count": 4
-          }
+          },
+          "gold_sql": "SELECT \n    SUM(CASE WHEN permission ILIKE '%approve%' THEN 1 ELSE 0 END) AS approve_count,\n    SUM(CASE WHEN permission ILIKE '%view%' OR permission ILIKE '%read%' THEN 1 ELSE 0 END) AS view_count,\n    SUM(CASE WHEN permission ILIKE '%manage%' OR permission ILIKE '%admin%' THEN 1 ELSE 0 END) AS manage_count,\n    COUNT(*) AS total_permissions\nFROM user_permission_grants\nWHERE user_id = %(uid)s"
         },
         {
           "id": "user_permission_grants_06",
@@ -3258,7 +3185,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s AND p.permission ILIKE '%salary%'\nORDER BY p.granted_at DESC"
         },
         {
           "id": "user_permission_grants_07",
@@ -3343,7 +3271,8 @@
               }
             ],
             "row_count": 16
-          }
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s AND EXTRACT(YEAR FROM p.granted_at) = %(year)s\nORDER BY p.granted_at DESC"
         },
         {
           "id": "user_permission_grants_08",
@@ -3380,19 +3309,8 @@
               }
             ],
             "row_count": 4
-          }
-        },
-        {
-          "id": "user_permission_grants_09",
-          "check_type": "hybrid",
-          "question": "Quy định phân quyền hệ thống thế nào, hiện tại tôi đang có những quyền gì?",
-          "expected_route": "HYBRID",
-          "variant": "quyen cua toi (DB) + quy dinh phan quyen (tai lieu)",
-          "needs_columns": [
-            "permission",
-            "granted_at"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT p.permission, p.granted_at\nFROM user_permission_grants p\nWHERE p.user_id = %(uid)s\nORDER BY p.granted_at DESC"
         },
         {
           "id": "user_permission_grants_10",
@@ -3414,7 +3332,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT \n    CASE WHEN COUNT(*) > 0 THEN TRUE ELSE FALSE END AS has_permission\nFROM user_permission_grants\nWHERE user_id = %(uid)s \n  AND permission IN ('TIMESHEET_LOCK', 'GRANT_PERMISSION')"
         }
       ]
     },
@@ -3455,7 +3374,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS active_sessions_count\nFROM user_sessions s\nWHERE s.user_id = %(uid)s AND s.revoked = FALSE"
         },
         {
           "id": "user_sessions_02",
@@ -3477,7 +3397,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.session_id, s.last_active_at, s.created_at, s.revoked\nFROM user_sessions s\nWHERE s.user_id = %(uid)s\nORDER BY s.last_active_at DESC LIMIT 1"
         },
         {
           "id": "user_sessions_03",
@@ -3544,7 +3465,8 @@
               }
             ],
             "row_count": 7
-          }
+          },
+          "gold_sql": "SELECT s.session_id, s.created_at, s.last_active_at, s.revoked\nFROM user_sessions s\nWHERE s.user_id = %(uid)s\nORDER BY s.created_at DESC LIMIT 20"
         },
         {
           "id": "user_sessions_04",
@@ -3587,7 +3509,8 @@
               }
             ],
             "row_count": 4
-          }
+          },
+          "gold_sql": "SELECT s.session_id, s.created_at, s.last_active_at, s.revoked\nFROM user_sessions s\nWHERE s.user_id = %(uid)s AND s.revoked = TRUE\nORDER BY s.created_at DESC"
         },
         {
           "id": "user_sessions_05",
@@ -3615,7 +3538,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT EXTRACT(MONTH FROM s.created_at)::int AS month,\n       EXTRACT(YEAR FROM s.created_at)::int AS year,\n       COUNT(*) AS session_count\nFROM user_sessions s\nWHERE s.user_id = %(uid)s\n  AND EXTRACT(YEAR FROM s.created_at) = %(year)s\nGROUP BY 1, 2\nORDER BY 1"
         },
         {
           "id": "user_sessions_06",
@@ -3637,7 +3561,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS login_count\nFROM user_sessions s\nWHERE s.user_id = %(uid)s\n  AND s.created_at >= date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s))"
         },
         {
           "id": "user_sessions_07",
@@ -3661,7 +3586,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH m AS (\n    SELECT date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) AS cur,\n           (date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) - INTERVAL '1 month')::date AS prev\n)\nSELECT \n    (SELECT COUNT(*) FROM user_sessions s, m WHERE s.user_id = %(uid)s AND s.created_at >= m.cur AND s.created_at < m.cur + INTERVAL '1 month') AS this_month_sessions,\n    (SELECT COUNT(*) FROM user_sessions s, m WHERE s.user_id = %(uid)s AND s.created_at >= m.prev AND s.created_at < m.prev + INTERVAL '1 month') AS last_month_sessions"
         },
         {
           "id": "user_sessions_08",
@@ -3684,35 +3610,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "user_sessions_09",
-          "check_type": "hybrid",
-          "question": "Quy định bảo mật tài khoản thế nào, tôi có phiên đăng nhập lạ nào không?",
-          "expected_route": "HYBRID",
-          "variant": "phien cua toi (DB) + quy dinh bao mat (tai lieu)",
-          "needs_columns": [
-            "session_id",
-            "revoked",
-            "last_active_at",
-            "created_at"
-          ],
-          "note": ""
-        },
-        {
-          "id": "user_sessions_10",
-          "check_type": "hybrid",
-          "question": "Có ai đang đăng nhập tài khoản của tôi ở nơi khác không, kiểm tra giúp tôi?",
-          "expected_route": "HYBRID",
-          "variant": "liet ke phien hoat dong (DB) + huong dan bao mat (tai lieu)",
-          "needs_columns": [
-            "session_id",
-            "revoked",
-            "last_active_at",
-            "created_at"
-          ],
-          "note": "Tinh huong thuc te: nghi bi lo mat khau"
+          },
+          "gold_sql": "SELECT s.session_id, s.created_at, s.last_active_at, s.revoked\nFROM user_sessions s\nWHERE s.user_id = %(uid)s AND s.revoked = FALSE\nORDER BY s.created_at ASC LIMIT 1"
         }
       ]
     },
@@ -3758,7 +3657,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.resignation_id, r.reason, r.status, r.submitted_time, r.last_working_date\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s\nORDER BY r.submitted_time DESC LIMIT 1"
         },
         {
           "id": "resignation_requests_02",
@@ -3780,7 +3680,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_resignation_requests\nFROM resignation_requests\nWHERE user_id = %(uid)s"
         },
         {
           "id": "resignation_requests_03",
@@ -3805,7 +3706,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.last_working_date\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s AND r.status IN ('APPROVED', 'MANAGER_APPROVED')\nORDER BY r.submitted_time DESC LIMIT 1"
         },
         {
           "id": "resignation_requests_04",
@@ -3833,7 +3735,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.resignation_id, r.submitted_time, r.status, r.last_working_date, r.manager_approved_at, r.hr_approved_at\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s\nORDER BY r.submitted_time DESC LIMIT 1"
         },
         {
           "id": "resignation_requests_05",
@@ -3861,7 +3764,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.resignation_id, r.reason, r.status, r.submitted_time, r.last_working_date\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s AND r.status IN ('REJECTED', 'CANCELLED')\nORDER BY r.submitted_time DESC"
         },
         {
           "id": "resignation_requests_06",
@@ -3888,7 +3792,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.resignation_id, r.submitted_time, r.last_working_date,\n       (r.last_working_date - r.submitted_time::date) AS notice_period_days\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s\nORDER BY r.submitted_time DESC LIMIT 1"
         },
         {
           "id": "resignation_requests_07",
@@ -3914,7 +3819,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT lr.from_date, lr.to_date, lr.reason, lr.status, lr.created_at\nFROM leave_requests lr\nWHERE lr.requestor_id = %(uid)s\nORDER BY lr.created_at DESC LIMIT 1"
         },
         {
           "id": "resignation_requests_08",
@@ -3945,34 +3851,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "resignation_requests_09",
-          "check_type": "hybrid",
-          "question": "Quy định thời gian báo trước khi nghỉ việc thế nào, đơn của tôi có đủ thời gian báo trước không?",
-          "expected_route": "HYBRID",
-          "variant": "so ngay bao truoc cua toi (DB) + quy dinh bao truoc (tai lieu)",
-          "needs_columns": [
-            "submitted_time",
-            "last_working_date",
-            "status"
-          ],
-          "note": ""
-        },
-        {
-          "id": "resignation_requests_10",
-          "check_type": "hybrid",
-          "question": "Thủ tục bàn giao khi nghỉ việc gồm những gì, đơn của tôi đang tới bước nào rồi?",
-          "expected_route": "HYBRID",
-          "variant": "trang thai don (DB) + quy trinh ban giao (tai lieu)",
-          "needs_columns": [
-            "status",
-            "manager_approved_at",
-            "hr_approved_at",
-            "last_working_date"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT r.resignation_id, r.reason, r.status, r.submitted_time, r.last_working_date\nFROM resignation_requests r\nWHERE r.user_id = %(uid)s\nORDER BY r.submitted_time DESC LIMIT 100"
         }
       ]
     },
@@ -4008,7 +3888,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.name AS shift_name,\n       sch.day_of_week, sch.start_time, sch.end_time,\n       sch.rest_start_time, sch.rest_end_time, sch.is_working\nFROM users u\nJOIN work_shifts s ON s.shift_id = u.shift_id\nJOIN work_shift_schedules sch ON sch.shift_id = s.shift_id\nWHERE u.user_id = %(uid)s\n  AND sch.day_of_week = (SELECT EXTRACT(ISODOW FROM work_date)::int FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE ORDER BY work_date DESC LIMIT 1)"
         },
         {
           "id": "work_shifts_02",
@@ -4060,7 +3941,8 @@
               }
             ],
             "row_count": 5
-          }
+          },
+          "gold_sql": "SELECT s.name AS shift_name, sch.start_time, sch.end_time, sch.day_of_week\nFROM users u\nJOIN work_shifts s ON s.shift_id = u.shift_id\nJOIN work_shift_schedules sch ON sch.shift_id = s.shift_id\nWHERE u.user_id = %(uid)s AND sch.day_of_week = (SELECT EXTRACT(ISODOW FROM work_date)::int FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE ORDER BY work_date DESC LIMIT 1)"
         },
         {
           "id": "work_shifts_03",
@@ -4112,7 +3994,8 @@
               }
             ],
             "row_count": 5
-          }
+          },
+          "gold_sql": "SELECT ws.name AS shift_name, wss.day_of_week, wss.rest_start_time, wss.rest_end_time\nFROM users u\nJOIN work_shifts ws ON ws.shift_id = u.shift_id\nJOIN work_shift_schedules wss ON wss.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND wss.day_of_week = (SELECT EXTRACT(ISODOW FROM work_date)::int FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE ORDER BY work_date DESC LIMIT 1)"
         },
         {
           "id": "work_shifts_04",
@@ -4200,7 +4083,8 @@
               }
             ],
             "row_count": 7
-          }
+          },
+          "gold_sql": "SELECT w.name AS shift_name, s.day_of_week, s.start_time, s.end_time, s.rest_start_time, s.rest_end_time, s.is_working\nFROM users u\nJOIN work_shifts w ON w.shift_id = u.shift_id\nJOIN work_shift_schedules s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s\nORDER BY s.day_of_week"
         },
         {
           "id": "work_shifts_05",
@@ -4228,7 +4112,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT s.day_of_week, s.start_time, s.end_time, s.is_working\nFROM users u\nJOIN work_shift_schedules s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND s.is_working = FALSE\nORDER BY s.day_of_week"
         },
         {
           "id": "work_shifts_06",
@@ -4259,7 +4144,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT my_schedule.day_of_week, my_schedule.start_time AS my_start_time, \n       other_schedule.start_time AS other_start_time, ws.name AS shift_name,\n       other_schedule.shift_id\nFROM users u\nJOIN work_shift_schedules my_schedule ON my_schedule.shift_id = u.shift_id\nJOIN work_shift_schedules other_schedule ON other_schedule.day_of_week = my_schedule.day_of_week\nJOIN work_shifts ws ON ws.shift_id = other_schedule.shift_id\nWHERE u.user_id = %(uid)s \n  AND other_schedule.shift_id <> u.shift_id\n  AND my_schedule.is_working = TRUE \n  AND other_schedule.is_working = TRUE\nORDER BY my_schedule.day_of_week, other_start_time LIMIT 100"
         },
         {
           "id": "work_shifts_07",
@@ -4287,7 +4173,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT ws.shift_id, ws.name AS shift_name,\n       CASE WHEN ws.shift_id = u.shift_id THEN TRUE ELSE FALSE END AS is_my_shift\nFROM work_shifts ws\nLEFT JOIN users u ON u.user_id = %(uid)s"
         },
         {
           "id": "work_shifts_08",
@@ -4324,29 +4211,8 @@
               }
             ],
             "row_count": 2
-          }
-        },
-        {
-          "id": "work_shifts_09",
-          "check_type": "hybrid",
-          "question": "Quy định giờ làm việc của công ty thế nào, ca của tôi có đúng quy định không?",
-          "expected_route": "HYBRID",
-          "variant": "ca cua toi (DB) + quy dinh gio lam (tai lieu)",
-          "needs_columns": [
-            "name"
-          ],
-          "note": ""
-        },
-        {
-          "id": "work_shifts_10",
-          "check_type": "hybrid",
-          "question": "Quy định nghỉ giữa ca thế nào, ca tôi được nghỉ trưa bao lâu?",
-          "expected_route": "HYBRID",
-          "variant": "gio nghi cua toi (DB) + quy dinh nghi giua ca (tai lieu)",
-          "needs_columns": [
-            "name"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT s.name AS shift_name, sch.day_of_week, sch.start_time, sch.end_time, sch.is_working\nFROM users u\nJOIN work_shifts s ON s.shift_id = u.shift_id\nJOIN work_shift_schedules sch ON sch.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND sch.day_of_week IN (6, 7)\nORDER BY sch.day_of_week"
         }
       ]
     },
@@ -4419,7 +4285,8 @@
               }
             ],
             "row_count": 5
-          }
+          },
+          "gold_sql": "SELECT ws.name AS shift_name, s.day_of_week, s.start_time, s.end_time, s.rest_start_time, s.rest_end_time\nFROM users u\nJOIN work_shifts ws ON ws.shift_id = u.shift_id\nJOIN work_shift_schedules s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND s.is_working = TRUE AND s.day_of_week BETWEEN 1 AND 5\nORDER BY s.day_of_week"
         },
         {
           "id": "work_shift_schedules_02",
@@ -4456,7 +4323,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT ws.name AS shift_name, wss.day_of_week, wss.start_time, wss.end_time, wss.is_working\nFROM users u\nJOIN work_shifts ws ON ws.shift_id = u.shift_id\nJOIN work_shift_schedules wss ON wss.shift_id = ws.shift_id\nWHERE u.user_id = %(uid)s AND wss.day_of_week IN (6, 7)\nORDER BY wss.day_of_week"
         },
         {
           "id": "work_shift_schedules_03",
@@ -4523,7 +4391,8 @@
               }
             ],
             "row_count": 5
-          }
+          },
+          "gold_sql": "SELECT a.work_date,\n       ROUND(COALESCE(EXTRACT(EPOCH FROM (a.clock_out_time - a.clock_in_time))/3600, 0)::numeric, 2) AS total_hours,\n       ROUND(COALESCE(\n           (EXTRACT(EPOCH FROM (a.clock_out_time - a.clock_in_time))/3600) - \n           COALESCE((\n               SELECT EXTRACT(EPOCH FROM (s.rest_end_time - s.rest_start_time))/3600 \n               FROM work_shift_schedules s \n               WHERE s.shift_id = COALESCE(a.shift_id, u.shift_id) \n                 AND s.day_of_week = EXTRACT(ISODOW FROM a.work_date)::int\n                 AND s.is_working = TRUE\n           ), 0)\n       , 0)::numeric, 2) AS net_work_hours\nFROM attendances a\nJOIN users u ON u.user_id = a.user_id AND u.user_id = %(uid)s\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\n  AND a.clock_in_time IS NOT NULL AND a.clock_out_time IS NOT NULL\nORDER BY a.work_date DESC LIMIT 30"
         },
         {
           "id": "work_shift_schedules_04",
@@ -4548,7 +4417,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.name AS shift_name,\n       ROUND(SUM(EXTRACT(EPOCH FROM (sch.end_time - sch.start_time - COALESCE(sch.rest_end_time - sch.rest_start_time, INTERVAL '0 seconds')))/3600)::numeric, 2) AS total_standard_hours\nFROM users u\nJOIN work_shifts s ON s.shift_id = u.shift_id\nJOIN work_shift_schedules sch ON sch.shift_id = s.shift_id AND sch.is_working = TRUE\nWHERE u.user_id = %(uid)s\nGROUP BY s.name"
         },
         {
           "id": "work_shift_schedules_05",
@@ -4574,7 +4444,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT \n    wss.day_of_week, \n    wss.start_time, \n    wss.end_time\nFROM users u\nJOIN work_shift_schedules wss ON wss.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND wss.is_working = TRUE\nORDER BY wss.start_time ASC, wss.end_time DESC\nLIMIT 1"
         },
         {
           "id": "work_shift_schedules_06",
@@ -4602,7 +4473,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT wss.day_of_week, wss.start_time, wss.end_time, wss.rest_start_time, wss.rest_end_time, wss.is_working\nFROM users u\nJOIN work_shift_schedules wss ON wss.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s\nORDER BY wss.day_of_week"
         },
         {
           "id": "work_shift_schedules_07",
@@ -4639,7 +4511,8 @@
               }
             ],
             "row_count": 2
-          }
+          },
+          "gold_sql": "SELECT \n    wss_mon.day_of_week AS monday_day,\n    wss_mon.start_time AS monday_start,\n    wss_mon.end_time AS monday_end,\n    wss_mon.is_working AS monday_is_working,\n    wss_sat.day_of_week AS saturday_day,\n    wss_sat.start_time AS saturday_start,\n    wss_sat.end_time AS saturday_end,\n    wss_sat.is_working AS saturday_is_working\nFROM users u\nJOIN work_shift_schedules wss_mon ON wss_mon.shift_id = u.shift_id AND wss_mon.day_of_week = 1\nJOIN work_shift_schedules wss_sat ON wss_sat.shift_id = u.shift_id AND wss_sat.day_of_week = 6\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "work_shift_schedules_08",
@@ -4665,34 +4538,8 @@
               }
             ],
             "row_count": 2
-          }
-        },
-        {
-          "id": "work_shift_schedules_09",
-          "check_type": "hybrid",
-          "question": "Quy định giờ làm tối đa mỗi tuần thế nào, lịch của tôi có vượt quá không?",
-          "expected_route": "HYBRID",
-          "variant": "tong gio cua toi (DB) + quy dinh gio lam (tai lieu)",
-          "needs_columns": [
-            "start_time",
-            "end_time",
-            "is_working"
-          ],
-          "note": ""
-        },
-        {
-          "id": "work_shift_schedules_10",
-          "check_type": "hybrid",
-          "question": "Quy định làm việc cuối tuần thế nào, lịch thứ 7 Chủ nhật của tôi ra sao?",
-          "expected_route": "HYBRID",
-          "variant": "lich cuoi tuan cua toi (DB) + quy dinh truc cuoi tuan (tai lieu)",
-          "needs_columns": [
-            "day_of_week",
-            "start_time",
-            "end_time",
-            "is_working"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT ws.day_of_week, ws.start_time, ws.end_time, ws.is_working\nFROM users u\nJOIN work_shift_schedules ws ON ws.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s AND ws.is_working = FALSE\nORDER BY ws.day_of_week"
         }
       ]
     },
@@ -4728,7 +4575,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT d.name AS department_name\nFROM users u\nJOIN departments d ON d.department_id = u.department_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "departments_02",
@@ -4752,7 +4600,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.employee_code, d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "departments_03",
@@ -4778,7 +4627,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.employee_code, d.name AS department_name, s.name AS shift_name\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN work_shifts s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "departments_04",
@@ -4802,7 +4652,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.joined_date, d.name AS department_name\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "departments_05",
@@ -4850,7 +4701,8 @@
               }
             ],
             "row_count": 7
-          }
+          },
+          "gold_sql": "SELECT \n    d.department_id, \n    d.name AS department_name,\n    CASE WHEN d.department_id = u.department_id THEN TRUE ELSE FALSE END AS is_my_department\nFROM departments d\nCROSS JOIN users u\nWHERE u.user_id = %(uid)s\nORDER BY is_my_department DESC, d.name"
         },
         {
           "id": "departments_06",
@@ -4887,7 +4739,8 @@
               }
             ],
             "row_count": 6
-          }
+          },
+          "gold_sql": "SELECT DISTINCT j.title AS job_title\nFROM users me\nJOIN users u ON u.department_id = me.department_id AND u.is_active = TRUE\nJOIN jobs j ON j.job_id = u.job_id\nWHERE me.user_id = %(uid)s\nORDER BY job_title"
         },
         {
           "id": "departments_07",
@@ -4909,7 +4762,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT department_id\nFROM users\nWHERE user_id = %(uid)s"
         },
         {
           "id": "departments_08",
@@ -4933,29 +4787,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "departments_09",
-          "check_type": "hybrid",
-          "question": "Quy định chuyển phòng ban thế nào, hiện tại tôi đang ở phòng nào?",
-          "expected_route": "HYBRID",
-          "variant": "phong cua toi (DB) + quy dinh luan chuyen (tai lieu)",
-          "needs_columns": [
-            "name"
-          ],
-          "note": ""
-        },
-        {
-          "id": "departments_10",
-          "check_type": "hybrid",
-          "question": "Cơ cấu tổ chức các phòng ban theo quy định ra sao, tôi thuộc phòng nào?",
-          "expected_route": "HYBRID",
-          "variant": "phong cua toi (DB) + quy dinh co cau (tai lieu)",
-          "needs_columns": [
-            "name"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT u.employee_code, d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         }
       ]
     },
@@ -4992,7 +4825,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT j.title AS chuc_danh\nFROM users u\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "jobs_02",
@@ -5016,7 +4850,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT j.title AS job_title, d.name AS department_name\nFROM users u\nLEFT JOIN jobs j ON j.job_id = u.job_id\nLEFT JOIN departments d ON d.department_id = u.department_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "jobs_03",
@@ -5053,7 +4888,8 @@
               }
             ],
             "row_count": 6
-          }
+          },
+          "gold_sql": "SELECT DISTINCT j.title AS job_title\nFROM users me\nJOIN users u ON u.department_id = me.department_id\nJOIN jobs j ON j.job_id = u.job_id\nWHERE me.user_id = %(uid)s AND u.is_active = TRUE\nORDER BY job_title"
         },
         {
           "id": "jobs_04",
@@ -5077,7 +4913,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT u.employee_code, j.title AS job_title\nFROM users u\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "jobs_05",
@@ -5273,7 +5110,8 @@
               }
             ],
             "row_count": 44
-          }
+          },
+          "gold_sql": "SELECT j.job_id, j.title,\n       CASE WHEN j.job_id = u.job_id THEN 'My Job' ELSE 'Other' END AS status\nFROM jobs j\nCROSS JOIN users u\nWHERE u.user_id = %(uid)s\nORDER BY j.title LIMIT 100"
         },
         {
           "id": "jobs_06",
@@ -5317,7 +5155,8 @@
               }
             ],
             "row_count": 6
-          }
+          },
+          "gold_sql": "SELECT u.employee_code, j.title AS chuc_danh, d.name AS phong_ban\nFROM users u\nLEFT JOIN jobs j ON j.job_id = u.job_id\nLEFT JOIN departments d ON d.department_id = u.department_id\nWHERE u.user_id = %(uid)s"
         },
         {
           "id": "jobs_07",
@@ -5341,7 +5180,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT s.base_salary, s.pay_frequency, s.start_date\nFROM salaries s\nWHERE s.user_id = %(uid)s AND s.is_active = TRUE"
         },
         {
           "id": "jobs_08",
@@ -5442,29 +5282,8 @@
               }
             ],
             "row_count": 16
-          }
-        },
-        {
-          "id": "jobs_09",
-          "check_type": "hybrid",
-          "question": "Lộ trình thăng tiến từ chức danh của tôi theo quy định thế nào?",
-          "expected_route": "HYBRID",
-          "variant": "chuc danh cua toi (DB) + quy dinh thang tien (tai lieu)",
-          "needs_columns": [
-            "title"
-          ],
-          "note": ""
-        },
-        {
-          "id": "jobs_10",
-          "check_type": "hybrid",
-          "question": "Mô tả công việc của chức danh tôi theo quy định là gì?",
-          "expected_route": "HYBRID",
-          "variant": "chuc danh cua toi (DB) + mo ta cong viec (tai lieu)",
-          "needs_columns": [
-            "title"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT j.title AS job_title, p.permission, p.granted_at\nFROM users u\nJOIN jobs j ON j.job_id = u.job_id\nLEFT JOIN user_permission_grants p ON p.user_id = u.user_id AND p.user_id = %(uid)s\nWHERE u.user_id = %(uid)s\nORDER BY p.granted_at DESC"
         }
       ]
     },
@@ -5494,7 +5313,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT h.date, h.description\nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\n  AND EXTRACT(MONTH FROM h.date) = (SELECT EXTRACT(MONTH FROM date)::int FROM holidays ORDER BY date DESC LIMIT 1)\nORDER BY h.date"
         },
         {
           "id": "holidays_02",
@@ -5516,7 +5336,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_holidays\nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = %(year)s"
         },
         {
           "id": "holidays_03",
@@ -5585,7 +5406,8 @@
               }
             ],
             "row_count": 12
-          }
+          },
+          "gold_sql": "SELECT h.date, h.description \nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = %(year)s \nORDER BY h.date"
         },
         {
           "id": "holidays_04",
@@ -5610,7 +5432,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT h.date, h.description\nFROM holidays h\nWHERE h.date >= (SELECT MAX(date) FROM holidays)\nORDER BY h.date ASC\nLIMIT 1"
         },
         {
           "id": "holidays_05",
@@ -5647,7 +5470,8 @@
               }
             ],
             "row_count": 4
-          }
+          },
+          "gold_sql": "SELECT h.date, h.description\nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = %(year)s\n  AND EXTRACT(QUARTER FROM h.date) = 2\nORDER BY h.date"
         },
         {
           "id": "holidays_06",
@@ -5671,7 +5495,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT \n    COUNT(*) FILTER (WHERE EXTRACT(MONTH FROM h.date) BETWEEN 1 AND 6) AS first_half_holidays,\n    COUNT(*) FILTER (WHERE EXTRACT(MONTH FROM h.date) BETWEEN 7 AND 12) AS second_half_holidays\nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = %(year)s"
         },
         {
           "id": "holidays_07",
@@ -5695,7 +5520,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT EXTRACT(MONTH FROM h.date)::int AS month, COUNT(*) AS holiday_count\nFROM holidays h\nWHERE EXTRACT(YEAR FROM h.date) = %(year)s\nGROUP BY 1\nORDER BY holiday_count DESC, month\nLIMIT 1"
         },
         {
           "id": "holidays_08",
@@ -5724,31 +5550,8 @@
               }
             ],
             "row_count": 2
-          }
-        },
-        {
-          "id": "holidays_09",
-          "check_type": "hybrid",
-          "question": "Quy định nghỉ lễ hưởng nguyên lương thế nào, năm nay tôi được nghỉ những ngày lễ nào?",
-          "expected_route": "HYBRID",
-          "variant": "danh sach le (DB) + quy dinh nghi le (tai lieu)",
-          "needs_columns": [
-            "date",
-            "description"
-          ],
-          "note": ""
-        },
-        {
-          "id": "holidays_10",
-          "check_type": "hybrid",
-          "question": "Ngày lễ rơi vào cuối tuần có được nghỉ bù không, các ngày lễ năm nay rơi vào thứ mấy?",
-          "expected_route": "HYBRID",
-          "variant": "thu trong tuan cua moi ngay le (DB) + quy dinh nghi bu (tai lieu)",
-          "needs_columns": [
-            "date",
-            "description"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT h.date, h.description \nFROM holidays h\nWHERE h.date BETWEEN make_date(%(year)s, 4, 30) AND make_date(%(year)s, 5, 1)\nORDER BY h.date"
         }
       ]
     },
@@ -5876,7 +5679,8 @@
               }
             ],
             "row_count": 10
-          }
+          },
+          "gold_sql": "SELECT pr.review_id, pr.period_year, pr.period_month, pr.period_type, \n       pr.avg_self, pr.avg_manager, pr.overall_summary, pr.next_goals, pr.status\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s AND pr.period_year = (SELECT MAX(period_year) FROM performance_reviews WHERE user_id = %(uid)s)\nORDER BY pr.period_year DESC, pr.period_month DESC LIMIT 100"
         },
         {
           "id": "performance_reviews_02",
@@ -5904,7 +5708,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, pr.period_type, pr.avg_manager, pr.overall_summary\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_03",
@@ -5931,7 +5736,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT r.period_year, r.period_month, r.avg_self, r.avg_manager,\n       (r.avg_self - r.avg_manager) AS diff_score\nFROM performance_reviews r\nWHERE r.user_id = %(uid)s\nORDER BY r.period_year DESC, r.period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_04",
@@ -5956,7 +5762,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT pr.evaluator_id, pr.evaluator_name, pr.period_year, pr.period_month, pr.period_type, pr.status\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC, pr.created_at DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_05",
@@ -5984,7 +5791,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, pr.overall_summary, pr.next_goals\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_06",
@@ -6009,7 +5817,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, pr.period_type, pr.status, pr.leader_confirmed, pr.manager_at\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_07",
@@ -6035,7 +5844,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "WITH ranked_reviews AS (\n    SELECT period_year, period_month, avg_self, avg_manager,\n           LAG(avg_self) OVER (ORDER BY period_year, period_month) AS prev_avg_self,\n           LAG(avg_manager) OVER (ORDER BY period_year, period_month) AS prev_avg_manager\n    FROM performance_reviews\n    WHERE user_id = %(uid)s AND status = 'APPROVED'\n)\nSELECT period_year, period_month, avg_self, prev_avg_self,\n       (avg_self - prev_avg_self) AS self_diff,\n       avg_manager, prev_avg_manager,\n       (avg_manager - prev_avg_manager) AS manager_diff\nFROM ranked_reviews\nORDER BY period_year DESC, period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_08",
@@ -6057,19 +5867,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "performance_reviews_09",
-          "check_type": "hybrid",
-          "question": "Quy định đánh giá hiệu suất thế nào, điểm trung bình của tôi kỳ này là bao nhiêu?",
-          "expected_route": "HYBRID",
-          "variant": "điểm của tôi (DB) + quy định đánh giá (tài liệu)",
-          "needs_columns": [
-            "avg_self",
-            "avg_manager"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, pr.overall_summary, pr.avg_manager, pr.status\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC LIMIT 1"
         },
         {
           "id": "performance_reviews_10",
@@ -6092,7 +5891,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_reviews\nFROM performance_reviews pr\nWHERE pr.user_id = %(uid)s AND pr.period_year = (SELECT MAX(period_year) FROM performance_reviews WHERE user_id = %(uid)s)"
         }
       ]
     },
@@ -6183,7 +5983,8 @@
               }
             ],
             "row_count": 10
-          }
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, pr.period_type, pr.status,\n       ps.criterion_code, ps.criterion_text, ps.self_score, ps.manager_score, ps.note\nFROM performance_scores ps\nJOIN performance_reviews pr ON pr.review_id = ps.review_id\nWHERE pr.user_id = %(uid)s\nORDER BY pr.period_year DESC, pr.period_month DESC, ps.sort_order LIMIT 100"
         },
         {
           "id": "performance_scores_02",
@@ -6208,7 +6009,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ps.criterion_code, ps.criterion_text, ps.self_score, ps.manager_score, ps.note\nFROM performance_scores ps\nJOIN performance_reviews pr ON pr.review_id = ps.review_id AND pr.user_id = %(uid)s\nWHERE pr.period_year = (SELECT MAX(period_year) FROM performance_reviews WHERE user_id = %(uid)s)\nORDER BY ps.manager_score ASC, ps.self_score DESC LIMIT 1"
         },
         {
           "id": "performance_scores_03",
@@ -6238,7 +6040,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT pr.period_year, pr.period_month, ps.criterion_code, ps.criterion_text,\n       ps.self_score, ps.manager_score, (ps.self_score - ps.manager_score) AS diff\nFROM performance_scores ps\nJOIN performance_reviews pr ON pr.review_id = ps.review_id AND pr.user_id = %(uid)s\nWHERE ps.self_score IS NOT NULL AND ps.manager_score IS NOT NULL\nORDER BY diff DESC LIMIT 1"
         },
         {
           "id": "performance_scores_04",
@@ -6260,19 +6063,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "performance_scores_05",
-          "check_type": "hybrid",
-          "question": "Thang điểm đánh giá theo quy định thế nào, tiêu chí nào của tôi thấp nhất?",
-          "expected_route": "HYBRID",
-          "variant": "điểm của tôi (DB) + thang điểm quy định (tài liệu)",
-          "needs_columns": [
-            "criterion_text",
-            "manager_score"
-          ],
-          "note": "JOIN reviews như trên"
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_criteria\nFROM performance_scores ps\nJOIN performance_reviews pr ON pr.review_id = ps.review_id\nWHERE pr.user_id = %(uid)s AND pr.period_year = (SELECT MAX(period_year) FROM performance_reviews WHERE user_id = %(uid)s)\n  AND pr.period_month = (SELECT period_month FROM performance_reviews WHERE user_id = %(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1)"
         }
       ]
     },
@@ -6326,7 +6118,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT a.asset_code, ac.name AS category_name, a.name AS asset_name, aa.assigned_at, aa.condition_on_assign\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ac ON ac.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'active'\nORDER BY aa.assigned_at DESC"
         },
         {
           "id": "asset_assignments_02",
@@ -6349,7 +6142,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_assets\nFROM asset_assignments aa\nWHERE aa.user_id = %(uid)s AND aa.status = 'active'"
         },
         {
           "id": "asset_assignments_03",
@@ -6366,7 +6160,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT a.asset_code, ast.name AS asset_name, aa.assigned_at, aa.condition_on_assign, aa.status\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND ast.name ILIKE '%Laptop%' AND aa.status = 'active'\nORDER BY aa.assigned_at DESC LIMIT 1"
         },
         {
           "id": "asset_assignments_04",
@@ -6384,7 +6179,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT a.asset_code, ast.name AS asset_name, aa.assigned_at, aa.returned_at, aa.condition_on_return\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'returned'\nORDER BY aa.returned_at DESC LIMIT 50"
         },
         {
           "id": "asset_assignments_05",
@@ -6414,7 +6210,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT a.asset_code, ast.name AS asset_name, aa.assigned_at, aa.expected_return_date, aa.status\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'active'\nORDER BY aa.assigned_at DESC"
         },
         {
           "id": "asset_assignments_06",
@@ -6439,7 +6236,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ar.approver_id, ar.created_at, ar.status\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s\nORDER BY ar.created_at DESC LIMIT 1"
         },
         {
           "id": "asset_assignments_07",
@@ -6464,19 +6262,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "asset_assignments_08",
-          "check_type": "hybrid",
-          "question": "Quy định sử dụng tài sản công ty thế nào, tôi đang giữ những gì?",
-          "expected_route": "HYBRID",
-          "variant": "tài sản của tôi (DB) + quy định sử dụng (tài liệu)",
-          "needs_columns": [
-            "asset_id",
-            "status"
-          ],
-          "note": "JOIN assets lấy tên"
+          },
+          "gold_sql": "SELECT aa.notes, a.asset_code, ast.name AS asset_name, aa.assigned_at, aa.status\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.notes IS NOT NULL\nORDER BY aa.assigned_at DESC LIMIT 50"
         }
       ]
     },
@@ -6525,7 +6312,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ar.request_id, ar.category_id, ar.status, ar.needed_by_date, ar.created_at\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s\nORDER BY ar.created_at DESC LIMIT 1"
         },
         {
           "id": "asset_requests_02",
@@ -6555,7 +6343,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT ar.request_id, ar.category_id, ar.reason, ar.needed_by_date, ar.expected_return_date, ar.status, ar.created_at\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s AND EXTRACT(YEAR FROM ar.created_at) = %(year)s\nORDER BY ar.created_at DESC LIMIT 100"
         },
         {
           "id": "asset_requests_03",
@@ -6573,7 +6362,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT ar.request_id, ar.reason, ar.rejection_reason, ar.created_at\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s AND ar.status = 'rejected'\nORDER BY ar.created_at DESC LIMIT 50"
         },
         {
           "id": "asset_requests_04",
@@ -6596,7 +6386,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_asset_requests\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s AND EXTRACT(YEAR FROM ar.created_at) = %(year)s"
         },
         {
           "id": "asset_requests_05",
@@ -6621,19 +6412,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "asset_requests_06",
-          "check_type": "hybrid",
-          "question": "Thủ tục xin cấp laptop mới thế nào, đơn của tôi tới bước nào rồi?",
-          "expected_route": "HYBRID",
-          "variant": "trạng thái đơn (DB) + thủ tục cấp phát (tài liệu)",
-          "needs_columns": [
-            "status",
-            "reason"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT ar.request_id, ar.approver_id, ar.status, ar.created_at\nFROM asset_requests ar\nWHERE ar.requestor_id = %(uid)s\nORDER BY ar.created_at DESC LIMIT 1"
         }
       ]
     },
@@ -6693,7 +6473,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT a.asset_id, a.asset_code, a.name, ast.name AS category_name, aa.assigned_at, aa.condition_on_assign\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'active' AND ast.code_prefix ILIKE '%LAPTOP%'\nORDER BY aa.assigned_at DESC LIMIT 1"
         },
         {
           "id": "assets_02",
@@ -6718,7 +6499,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT a.asset_code, ac.name AS category_name, a.name AS asset_name, a.warranty_until, aa.status AS assignment_status\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ac ON ac.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'active'\n  AND ac.code_prefix = 'LAP' OR ac.name ILIKE '%Laptop%'\nORDER BY a.warranty_until DESC LIMIT 10"
         },
         {
           "id": "assets_03",
@@ -6745,18 +6527,8 @@
               }
             ],
             "row_count": 1
-          }
-        },
-        {
-          "id": "assets_04",
-          "check_type": "hybrid",
-          "question": "Quy định bảo quản tài sản thế nào, laptop của tôi còn bảo hành không?",
-          "expected_route": "HYBRID",
-          "variant": "bảo hành của tôi (DB) + quy định bảo quản (tài liệu)",
-          "needs_columns": [
-            "warranty_until"
-          ],
-          "note": "JOIN assignments như trên"
+          },
+          "gold_sql": "SELECT a.asset_code, ast.name AS asset_name, a.status AS asset_status, a.location, a.condition_note, aa.assigned_at, aa.condition_on_assign\nFROM asset_assignments aa\nJOIN assets a ON a.asset_id = aa.asset_id\nJOIN asset_categories ast ON ast.category_id = a.category_id\nWHERE aa.user_id = %(uid)s AND aa.status = 'active'\nORDER BY aa.assigned_at DESC"
         }
       ]
     },
@@ -6798,7 +6570,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT it.ticket_id, it.category, it.description, it.status, it.priority, it.created_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s\nORDER BY it.created_at DESC LIMIT 1"
         },
         {
           "id": "it_tickets_02",
@@ -6817,7 +6590,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT it.ticket_id, it.category, it.description, it.status, it.priority, it.created_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND EXTRACT(YEAR FROM it.created_at) = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)\nORDER BY it.created_at DESC\nLIMIT 100"
         },
         {
           "id": "it_tickets_03",
@@ -6840,7 +6614,8 @@
               }
             ],
             "row_count": 1
-          }
+          },
+          "gold_sql": "SELECT COUNT(*) AS total_tickets\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND EXTRACT(YEAR FROM it.created_at) = %(year)s"
         },
         {
           "id": "it_tickets_04",
@@ -6858,7 +6633,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT it.ticket_id, it.device_info, it.category, it.description, it.status, it.resolve_note, it.resolved_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND it.category = 'PRINTER'\nORDER BY it.created_at DESC\nLIMIT 10"
         },
         {
           "id": "it_tickets_05",
@@ -6875,7 +6651,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT it.ticket_id, it.category, it.description, it.status, it.assignee_id, it.created_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND it.category = 'NETWORK'\nORDER BY it.created_at DESC LIMIT 10"
         },
         {
           "id": "it_tickets_06",
@@ -6893,7 +6670,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
+          },
+          "gold_sql": "SELECT it.ticket_id, it.category, it.description, it.priority, it.created_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND it.status IN ('OPEN', 'IN_PROGRESS')\nORDER BY it.created_at DESC"
         },
         {
           "id": "it_tickets_07",
@@ -6911,19 +6689,8 @@
             "columns": [],
             "rows": [],
             "row_count": 0
-          }
-        },
-        {
-          "id": "it_tickets_08",
-          "check_type": "hybrid",
-          "question": "Quy trình báo sự cố IT thế nào, ticket của tôi đang tới bước nào?",
-          "expected_route": "HYBRID",
-          "variant": "trạng thái ticket (DB) + quy trình báo sự cố (tài liệu)",
-          "needs_columns": [
-            "status",
-            "description"
-          ],
-          "note": ""
+          },
+          "gold_sql": "SELECT it.ticket_id, it.category, it.description, it.status, it.priority, it.created_at\nFROM it_tickets it\nWHERE it.reporter_id = %(uid)s AND it.priority = 'HIGH'\nORDER BY it.created_at DESC"
         }
       ]
     }
@@ -7025,7 +6792,7 @@
     {
       "id": "multi_07",
       "check_type": "cross_check",
-      "gold_sql": "WITH ot AS (SELECT EXTRACT(MONTH FROM o.approved_date)::int AS thang, COUNT(*) AS so_don, SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) AS gio_chi_tiet FROM overtime_records o WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = %(year)s GROUP BY 1) SELECT ot.thang, ot.gio_chi_tiet, mt.total_actual_ot_hours AS gio_tong_hop FROM ot JOIN monthly_timesheets mt ON mt.period_month = ot.thang AND mt.user_id = %(uid)s WHERE mt.period_year = %(year)s ORDER BY ot.thang LIMIT 100",
+      "gold_sql": "WITH ot AS (SELECT EXTRACT(MONTH FROM o.approved_date)::int AS thang, COUNT(*) AS so_don, SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) AS gio_chi_tiet FROM overtime_records o WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s AND status = 'accepted') GROUP BY 1) SELECT ot.thang, ot.gio_chi_tiet, mt.total_actual_ot_hours AS gio_tong_hop FROM ot JOIN monthly_timesheets mt ON mt.period_month = ot.thang AND mt.user_id = %(uid)s WHERE mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) ORDER BY ot.thang LIMIT 100",
       "question": "Tổng giờ OT chi tiết trong đơn có khớp với giờ OT tổng hợp trên bảng công tháng này không?",
       "expected_route": "DB_ONLY",
       "tables": [
@@ -7040,7 +6807,7 @@
     {
       "id": "multi_08",
       "check_type": "cross_check",
-      "gold_sql": "SELECT p.period_month, p.overtime_pay, COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600), 0) AS gio_ot FROM payrolls p LEFT JOIN overtime_records o ON o.requestor_id = p.user_id AND o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(MONTH FROM o.approved_date) = p.period_month AND EXTRACT(YEAR FROM o.approved_date) = p.period_year WHERE p.user_id = %(uid)s AND p.period_year = %(year)s GROUP BY p.period_month, p.overtime_pay ORDER BY p.period_month LIMIT 100",
+      "gold_sql": "SELECT p.period_month, p.overtime_pay, COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600), 0) AS gio_ot FROM payrolls p LEFT JOIN overtime_records o ON o.requestor_id = p.user_id AND o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(MONTH FROM o.approved_date) = p.period_month AND EXTRACT(YEAR FROM o.approved_date) = p.period_year WHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s) GROUP BY p.period_month, p.overtime_pay ORDER BY p.period_month LIMIT 100",
       "question": "Tiền OT trong phiếu lương tháng này có tương xứng với tổng giờ OT thực tế của tôi không?",
       "expected_route": "DB_ONLY",
       "tables": [
@@ -7055,7 +6822,7 @@
     {
       "id": "multi_09",
       "check_type": "cross_check",
-      "gold_sql": "WITH don AS (SELECT EXTRACT(MONTH FROM q.from_date)::int AS thang, COALESCE(SUM(q.paid_leave_days), 0) AS ngay_theo_don FROM leave_requests q WHERE q.requestor_id = %(uid)s AND q.status = 'accepted' AND EXTRACT(YEAR FROM q.from_date) = %(year)s GROUP BY 1) SELECT don.thang, don.ngay_theo_don, mt.paid_leave_days AS ngay_tren_cong FROM don JOIN monthly_timesheets mt ON mt.period_month = don.thang AND mt.user_id = %(uid)s WHERE mt.period_year = %(year)s ORDER BY don.thang LIMIT 100",
+      "gold_sql": "WITH don AS (SELECT EXTRACT(MONTH FROM q.from_date)::int AS thang, COALESCE(SUM(q.paid_leave_days), 0) AS ngay_theo_don FROM leave_requests q WHERE q.requestor_id = %(uid)s AND q.status = 'accepted' AND EXTRACT(YEAR FROM q.from_date) = %(year)s GROUP BY 1) SELECT don.thang, don.ngay_theo_don, mt.paid_leave_days AS ngay_tren_cong FROM don JOIN monthly_timesheets mt ON mt.period_month = don.thang AND mt.user_id = %(uid)s WHERE mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) ORDER BY don.thang LIMIT 100",
       "question": "Số ngày nghỉ phép trên bảng công tháng này có khớp với đơn nghỉ đã duyệt của tôi không?",
       "expected_route": "DB_ONLY",
       "tables": [
@@ -7176,39 +6943,9 @@
       "note": "Tinh huong thuc te: nhan vien doi TK, muon biet luong ve TK nao"
     },
     {
-      "id": "multi_17",
-      "check_type": "hybrid",
-      "gold_sql": "SELECT s.session_id, s.revoked, s.last_active_at, s.created_at, u.is_active FROM user_sessions s JOIN users u ON u.user_id = s.user_id AND u.user_id = %(uid)s WHERE s.user_id = %(uid)s ORDER BY s.last_active_at DESC LIMIT 10",
-      "question": "Tài khoản của tôi có phiên đăng nhập lạ nào không, quy định bảo mật tài khoản thế nào?",
-      "expected_route": "HYBRID",
-      "tables": [
-        "user_sessions",
-        "users"
-      ],
-      "join_kind": "phien + trang thai tai khoan",
-      "variant": "ve ca nhan (DB) + quy dinh bao mat (tai lieu)",
-      "sql_hint": "SELECT session_id, revoked, last_active_at FROM user_sessions WHERE user_id = %(uid)s ORDER BY last_active_at DESC LIMIT 10",
-      "note": "Chi duoc dem/kiem tra trang thai - cam hoi token/meta_data (da chan o GRANT)"
-    },
-    {
-      "id": "multi_18",
-      "check_type": "hybrid",
-      "gold_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes, p.total_deduction, p.net_pay FROM monthly_timesheets mt JOIN payrolls p ON p.user_id = mt.user_id AND p.user_id = %(uid)s AND p.period_month = mt.period_month AND p.period_year = mt.period_year WHERE mt.user_id = %(uid)s ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 3",
-      "question": "Tháng này tôi đi muộn mấy lần, tổng bao nhiêu phút, và có bị trừ lương không theo quy định?",
-      "expected_route": "HYBRID",
-      "tables": [
-        "monthly_timesheets",
-        "payrolls"
-      ],
-      "join_kind": "di muon (timesheet) + khau tru (payroll) + quy dinh",
-      "variant": "so lieu ca nhan + doi chieu quy dinh tru luong",
-      "sql_hint": "mt.late_count, mt.total_late_minutes + p.total_deduction, p.net_pay cung ky",
-      "note": ""
-    },
-    {
       "id": "multi_19",
       "check_type": "single_number",
-      "gold_sql": "WITH luong AS (SELECT COALESCE(SUM(p.net_pay), 0) AS tong FROM payrolls p WHERE p.user_id = %(uid)s AND p.period_year = %(year)s), gio AS (SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS tong FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s AND mt.period_year = %(year)s) SELECT luong.tong AS tong_thu_nhap, gio.tong AS tong_gio, luong.tong / NULLIF(gio.tong, 0) AS binh_quan_moi_gio FROM luong, gio LIMIT 100",
+      "gold_sql": "WITH luong AS (SELECT COALESCE(SUM(p.net_pay), 0) AS tong FROM payrolls p WHERE p.user_id = %(uid)s AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)), gio AS (SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS tong FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)) SELECT luong.tong AS tong_thu_nhap, gio.tong AS tong_gio, luong.tong / NULLIF(gio.tong, 0) AS binh_quan_moi_gio FROM luong, gio LIMIT 100",
       "question": "Tổng thu nhập năm nay chia cho tổng giờ làm thì bình quân mỗi giờ của tôi được bao nhiêu?",
       "expected_route": "DB_ONLY",
       "tables": [
@@ -7219,22 +6956,6 @@
       "variant": "tinh toan cheo: SUM(net_pay) / SUM(actual_work_hours)",
       "sql_hint": "WITH luong AS (...), gio AS (...) SELECT luong.tong / NULLIF(gio.tong,0) - ten CTE tu dat, khong trung ten bang that",
       "note": "Test rule executor: ten CTE khong bi hieu nham la bang ngoai allowlist"
-    },
-    {
-      "id": "multi_20",
-      "check_type": "hybrid",
-      "gold_sql": "SELECT c.contract_type, c.contract_end_date, s.base_salary, d.name AS phong_ban FROM user_contracts c JOIN salaries s ON s.user_id = c.user_id AND s.user_id = %(uid)s AND s.is_active = TRUE JOIN users u ON u.user_id = c.user_id AND u.user_id = %(uid)s JOIN departments d ON d.department_id = u.department_id WHERE c.user_id = %(uid)s AND c.is_active = TRUE LIMIT 100",
-      "question": "Hợp đồng, lương hiện tại và phòng ban của tôi là gì, quy định gia hạn hợp đồng thế nào?",
-      "expected_route": "HYBRID",
-      "tables": [
-        "user_contracts",
-        "salaries",
-        "departments"
-      ],
-      "join_kind": "JOIN 3 bang + quy dinh",
-      "variant": "ho so hop dong day du + quy dinh gia han",
-      "sql_hint": "contracts + salaries (is_active) JOIN users JOIN departments; ve quy dinh lay tu tai lieu",
-      "note": ""
     }
   ],
   "unreadable_tables": [

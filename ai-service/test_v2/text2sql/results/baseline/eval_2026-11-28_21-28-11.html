@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text2SQL Evaluation Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 2px solid #4285f4; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 30px; }
+        .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .metric-card { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #4285f4; }
+        .metric-card.pass { border-left-color: #34a853; }
+        .metric-card.fail { border-left-color: #ea4335; }
+        .metric-label { font-size: 14px; color: #666; text-transform: uppercase; }
+        .metric-value { font-size: 28px; font-weight: bold; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f8f9fa; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .badge-pass { background: #e8f5e9; color: #2e7d32; }
+        .badge-fail { background: #fdeaea; color: #c62828; }
+        .sql-block { background: #f5f5f5; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 13px; overflow-x: auto; white-space: pre-wrap; }
+        .error { color: #ea4335; }
+        .detail-row { display: none; }
+        .detail-row.open { display: table-row; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Text2SQL Evaluation Report (Production Pipeline)</h1>
+        <p>Generated: 2026-11-28 21:30:07 | Test User: 35337165... | Questions: 5</p>
+
+        <h2>Overall Metrics</h2>
+        <div class="metric-grid">
+            <div class="metric-card fail">
+                <div class="metric-label">Route Accuracy</div>
+                <div class="metric-value">100.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">Valid SQL Rate</div>
+                <div class="metric-value">100.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">EX (Execution Acc)</div>
+                <div class="metric-value">80.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">EM (Exact Match)</div>
+                <div class="metric-value">80.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">Semantic EM</div>
+                <div class="metric-value">80.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">F1 (Row-level)</div>
+                <div class="metric-value">80.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">Non-empty Rate</div>
+                <div class="metric-value">100.0%</div>
+            </div>
+            <div class="metric-card pass">
+                <div class="metric-label">Error Rate</div>
+                <div class="metric-value">0.0%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Avg Latency</div>
+                <div class="metric-value">19163 ms</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Total Tokens</div>
+                <div class="metric-value">49,670</div>
+            </div>
+        </div>
+
+        <h2>PASS/FAIL Summary</h2>
+        <table>
+            <thead><tr><th>Metric</th><th>Value</th><th>Threshold</th><th>Status</th></tr></thead>
+            <tbody>
+
+                <tr>
+                    <td>ex</td>
+                    <td>80.00%</td>
+                    <td>0.7</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>em</td>
+                    <td>80.00%</td>
+                    <td>0.5</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>semantic_em</td>
+                    <td>80.00%</td>
+                    <td>0.6</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>valid_sql_rate</td>
+                    <td>100.00%</td>
+                    <td>0.8</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>f1</td>
+                    <td>80.00%</td>
+                    <td>0.6</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>error_rate</td>
+                    <td>0.00%</td>
+                    <td>0.1</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+                <tr>
+                    <td>non_empty</td>
+                    <td>100.00%</td>
+                    <td>0.7</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Token Usage Summary</h2>
+        <table>
+            <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+            <tbody>
+                <tr><td>Prompt Tokens</td><td>49,360</td></tr>
+                <tr><td>Completion Tokens</td><td>310</td></tr>
+                <tr><td>Total Tokens</td><td>49,670</td></tr>
+                <tr><td>Total LLM Calls</td><td>5</td></tr>
+            </tbody>
+        </table>
+
+        <h2>By Check Type</h2>
+        <table>
+            <thead><tr><th>Check Type</th><th>Count</th><th>Route Acc</th><th>Valid SQL</th><th>EX</th><th>EM</th><th>Sem EM</th><th>F1</th><th>NonEmpty</th><th>ErrRate</th></tr></thead>
+            <tbody>
+
+                <tr>
+                    <td>single_number</td>
+                    <td>3</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>66.7%</td>
+                    <td>66.7%</td>
+                    <td>66.7%</td>
+                    <td>66.7%</td>
+                    <td>100.0%</td>
+                    <td>0.0%</td>
+                </tr>
+                <tr>
+                    <td>non_empty</td>
+                    <td>2</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>100.0%</td>
+                    <td>0.0%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Per-Question Details</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Question</th><th>Type</th><th>Route</th><th>SQL Valid</th><th>EX</th><th>EM</th><th>Sem EM</th><th>F1</th><th>Tokens</th><th>Latency</th><th>Error</th></tr></thead>
+            <tbody>
+
+                <tr onclick="this.nextElementSibling.classList.toggle('open')" style="cursor: pointer;">
+                    <td>users_01</td>
+                    <td>Tôi còn bao nhiêu ngày phép năm nay?</td>
+                    <td>single_number</td>
+                    <td><span class="badge badge-pass">DB_ONLY</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-fail">✗</span></td>
+                    <td><span class="badge badge-fail">✗</span></td>
+                    <td><span class="badge badge-fail">✗</span></td>
+                    <td>0.00%</td>
+                    <td>in:9,630 out:138</td>
+                    <td>17496ms</td>
+                    <td>-</td>
+                </tr>
+                <tr class="detail-row">
+                    <td colspan="12">
+                        <strong>Generated SQL:</strong>
+                        <div class="sql-block">SELECT u.annual_leave_days - COALESCE((
+    SELECT SUM(lr.paid_leave_days)
+    FROM leave_requests lr
+    WHERE lr.requestor_id = %(uid)s
+      AND lr.status = &#x27;accepted&#x27;
+      AND EXTRACT(YEAR FROM l...</div>
+                        <strong>Gold SQL:</strong>
+                        <div class="sql-block">SELECT annual_leave_days, used_leave_days,
+       (annual_leave_days - used_leave_days) AS remaining_days
+FROM users WHERE user_id = %(uid)s</div>
+                        <strong>Generated Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;remaining_days&quot;: 4
+  }
+]</div>
+                        <strong>Gold Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;annual_leave_days&quot;: 12,
+    &quot;used_leave_days&quot;: 1,
+    &quot;remaining_days&quot;: 11
+  }
+]</div>
+                        <strong>Token Usage:</strong> Prompt=9,630, Completion=138, Calls=1
+                    </td>
+                </tr>
+                <tr onclick="this.nextElementSibling.classList.toggle('open')" style="cursor: pointer;">
+                    <td>users_02</td>
+                    <td>Tôi đã dùng bao nhiêu ngày phép trên tổng số ngày được cấp?</td>
+                    <td>single_number</td>
+                    <td><span class="badge badge-pass">DB_ONLY</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td>100.00%</td>
+                    <td>in:9,567 out:49</td>
+                    <td>38682ms</td>
+                    <td>-</td>
+                </tr>
+                <tr class="detail-row">
+                    <td colspan="12">
+                        <strong>Generated SQL:</strong>
+                        <div class="sql-block">SELECT annual_leave_days, used_leave_days,
+       (annual_leave_days - used_leave_days) AS remaining_days
+FROM users WHERE user_id = %(uid)s</div>
+                        <strong>Gold SQL:</strong>
+                        <div class="sql-block">SELECT annual_leave_days, used_leave_days,
+       (annual_leave_days - used_leave_days) AS remaining_days
+FROM users WHERE user_id = %(uid)s</div>
+                        <strong>Generated Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;annual_leave_days&quot;: 12,
+    &quot;used_leave_days&quot;: 1,
+    &quot;remaining_days&quot;: 11
+  }
+]</div>
+                        <strong>Gold Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;annual_leave_days&quot;: 12,
+    &quot;used_leave_days&quot;: 1,
+    &quot;remaining_days&quot;: 11
+  }
+]</div>
+                        <strong>Token Usage:</strong> Prompt=9,567, Completion=49, Calls=1
+                    </td>
+                </tr>
+                <tr onclick="this.nextElementSibling.classList.toggle('open')" style="cursor: pointer;">
+                    <td>users_03</td>
+                    <td>Mã nhân viên và ngày vào làm của tôi là gì?</td>
+                    <td>non_empty</td>
+                    <td><span class="badge badge-pass">DB_ONLY</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td>100.00%</td>
+                    <td>in:10,358 out:26</td>
+                    <td>18559ms</td>
+                    <td>-</td>
+                </tr>
+                <tr class="detail-row">
+                    <td colspan="12">
+                        <strong>Generated SQL:</strong>
+                        <div class="sql-block">SELECT employee_code, joined_date
+FROM users
+WHERE user_id = %(uid)s</div>
+                        <strong>Gold SQL:</strong>
+                        <div class="sql-block">SELECT employee_code, joined_date
+FROM users
+WHERE user_id = %(uid)s</div>
+                        <strong>Generated Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;employee_code&quot;: &quot;EMP023&quot;,
+    &quot;joined_date&quot;: &quot;2024-07-01&quot;
+  }
+]</div>
+                        <strong>Gold Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;employee_code&quot;: &quot;EMP023&quot;,
+    &quot;joined_date&quot;: &quot;2024-07-01&quot;
+  }
+]</div>
+                        <strong>Token Usage:</strong> Prompt=10,358, Completion=26, Calls=1
+                    </td>
+                </tr>
+                <tr onclick="this.nextElementSibling.classList.toggle('open')" style="cursor: pointer;">
+                    <td>users_04</td>
+                    <td>Tôi vào công ty được bao lâu rồi, thâm niên của tôi là mấy năm mấy tháng?</td>
+                    <td>single_number</td>
+                    <td><span class="badge badge-pass">DB_ONLY</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td>100.00%</td>
+                    <td>in:9,484 out:65</td>
+                    <td>9954ms</td>
+                    <td>-</td>
+                </tr>
+                <tr class="detail-row">
+                    <td colspan="12">
+                        <strong>Generated SQL:</strong>
+                        <div class="sql-block">SELECT joined_date,
+       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,
+       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months
+FROM users WHERE user_id = %(uid)s</div>
+                        <strong>Gold SQL:</strong>
+                        <div class="sql-block">SELECT joined_date,
+       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,
+       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months
+FROM users WHERE user_id = %(uid)s</div>
+                        <strong>Generated Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;joined_date&quot;: &quot;2024-07-01&quot;,
+    &quot;years&quot;: 2,
+    &quot;months&quot;: 4
+  }
+]</div>
+                        <strong>Gold Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;joined_date&quot;: &quot;2024-07-01&quot;,
+    &quot;years&quot;: 2,
+    &quot;months&quot;: 4
+  }
+]</div>
+                        <strong>Token Usage:</strong> Prompt=9,484, Completion=65, Calls=1
+                    </td>
+                </tr>
+                <tr onclick="this.nextElementSibling.classList.toggle('open')" style="cursor: pointer;">
+                    <td>users_05</td>
+                    <td>Email công ty, họ tên và mã nhân viên của tôi là gì?</td>
+                    <td>non_empty</td>
+                    <td><span class="badge badge-pass">DB_ONLY</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td><span class="badge badge-pass">✓</span></td>
+                    <td>100.00%</td>
+                    <td>in:10,321 out:32</td>
+                    <td>11125ms</td>
+                    <td>-</td>
+                </tr>
+                <tr class="detail-row">
+                    <td colspan="12">
+                        <strong>Generated SQL:</strong>
+                        <div class="sql-block">SELECT email, first_name, last_name, employee_code
+FROM users
+WHERE user_id = %(uid)s</div>
+                        <strong>Gold SQL:</strong>
+                        <div class="sql-block">SELECT email, first_name, last_name, employee_code
+FROM users
+WHERE user_id = %(uid)s</div>
+                        <strong>Generated Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;email&quot;: &quot;hr.employee@company.com&quot;,
+    &quot;first_name&quot;: &quot;Lê&quot;,
+    &quot;last_name&quot;: &quot;Văn C&quot;,
+    &quot;employee_code&quot;: &quot;EMP023&quot;
+  }
+]</div>
+                        <strong>Gold Rows (1):</strong>
+                        <div class="sql-block">[
+  {
+    &quot;email&quot;: &quot;hr.employee@company.com&quot;,
+    &quot;first_name&quot;: &quot;Lê&quot;,
+    &quot;last_name&quot;: &quot;Văn C&quot;,
+    &quot;employee_code&quot;: &quot;EMP023&quot;
+  }
+]</div>
+                        <strong>Token Usage:</strong> Prompt=10,321, Completion=32, Calls=1
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        document.querySelectorAll('tbody tr:first-child').forEach(row => { row.style.cursor = 'pointer'; });
+    </script>
+</body>
+</html>
