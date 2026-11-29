@@ -1,0 +1,70 @@
+{
+  "id": "PMS087",
+  "question": "Người phụ trách quản trị công ty không được là ai?",
+  "golden_answer": "(Căn cứ Khoản 2 Điều 32 Điều lệ công ty)\n\nNgười phụ trách quản trị công ty không được đồng thời làm việc cho tổ chức kiểm toán được chấp \nthuận đang thực hiện kiểm toán các báo cáo tài chính của Công ty",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 68. Tiêu chuẩn của Người phụ trách quản trị công ty",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 470,
+  "output_tokens": 58,
+  "total_tokens": 528,
+  "ttft_ms": 13313.6,
+  "generation_time_ms": 13313.6,
+  "total_latency_ms": 13313.6,
+  "generated_answer": "Người phụ trách quản trị công ty không được đồng thời làm việc cho tổ chức kiểm toán được chấp thuận đang thực hiện kiểm toán các báo cáo tài chính của Công ty.\n\nCăn cứ: Điều 68, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 37).",
+  "rewritten_query": "Người phụ trách quản trị công ty không được là ai?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 69. Việc bổ nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8426
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 68. Tiêu chuẩn của Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8028
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7967
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 70. Các trường hợp miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.787
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 72. Quyền và Nghĩa vụ của Người phụ trách quản trị Công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7627
+    }
+  ],
+  "error": null
+}

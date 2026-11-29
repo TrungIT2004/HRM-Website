@@ -1,0 +1,70 @@
+{
+  "id": "PMS014",
+  "question": "Công ty phải công bố thông tin về việc lập danh sách cổ đông ít nhất bao nhiêu ngày trước ngày đăng ký cuối cùng?",
+  "golden_answer": "quyền tham dự họp Đại hội đồng cổ đông\n\n(Căn cứ quy định tại điểm a Khoản 2 Điều 18 Điều lệ công ty; Quy chế thực hiện quyền của Tổng \ncông ty Lưu ký và Bù trừ chứng khoán Việt Nam)\n\n1. Công ty phải công bố thông tin về việc lập danh sách cổ đông có quyền tham dự họp Đại hội \nđồng cổ đông tối thiểu 20 ngày trước ngày đăng ký cuối cùng.\n\n2. Công ty thực hiện thủ tục lập danh sách cổ đông và các thủ tục liên quan theo quy định tại \nQuy chế thực hiện quyền của Tổng công ty Lưu ký và Bù trừ chứng khoán Việt Nam.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 5. Lập Danh sách cổ đông có quyền dự họp và thông báo về việc chốt danh sách cổ đông có",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 525,
+  "output_tokens": 170,
+  "total_tokens": 695,
+  "ttft_ms": 4648.3,
+  "generation_time_ms": 4648.3,
+  "total_latency_ms": 4648.3,
+  "generated_answer": "Công ty phải công bố thông tin về việc lập danh sách cổ đông có quyền tham dự họp Đại hội đồng cổ đông tối thiểu **20 ngày** trước ngày đăng ký cuối cùng.\n\nCăn cứ: \n- [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf > Chương 2 > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông (khoản 2a)\n- [TÀI LIỆU 2]: QuyCheQuanTri-Petrolimex-PMSC.pdf > Chương 2 > Điều 5. Lập Danh sách cổ đông có quyền dự họp và thông báo về việc chốt danh sách cổ đông có quyền tham dự họp Đại hội đồng cổ đông (khoản 1)\n- [TÀI LIỆU 3]: QuyCheQuanTri-Petrolimex-PMSC.pdf > Chương 2 > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý kiến bằng văn bản (khoản 1)",
+  "rewritten_query": "Công ty phải công bố thông tin về việc lập danh sách cổ đông ít nhất bao nhiêu ngày trước ngày đăng ký cuối cùng?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8711
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 5. Lập Danh sách cổ đông có quyền dự họp và thông báo về việc chốt danh sách cổ đông có",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8568
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8346
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.75
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 54. Cách thức giới thiệu ứng viên thành viên Hội đồng quản trị",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7386
+    }
+  ],
+  "error": null
+}

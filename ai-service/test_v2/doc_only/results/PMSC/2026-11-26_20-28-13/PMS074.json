@@ -1,0 +1,70 @@
+{
+  "id": "PMS074",
+  "question": "Ai có trách nhiệm xây dựng chính sách khen thưởng?",
+  "golden_answer": "1. HĐQT hoặc Tiểu ban Lương thưởng (nếu có) có trách nhiệm xây dựng chính sách khen thưởng. \nViệc khen thưởng được thực hiện dựa trên kết quả đánh giá hoạt động tại Điều 95 của Quy chế \nnày.\n\n2. Các hình thức khen thưởng: bằng tiền, bằng cổ phiếu (phát hành cổ phiếu theo chương trình lựa \nchọn cho người lao động trong công ty) hoặc các hình thức khác do HĐQT hoặc Tiểu ban Lương \nthưởng xây dựng. Các hình thức khen thưởng sẽ do Giám đốc phải lập kế hoạch trình HĐQT phê \nchuẩn, trường hợp vượt thẩm quyền sẽ trình Đại hội đồng cổ đông thông qua.\n\n3. Chế độ khen thưởng đối với đối tượng là thành viên HĐQT, kiểm soát viên sẽ do Đại hội đồng cổ \nđông quyết định..\n\n4. Đối với đối tượng là người điều hành doanh nghiệp: nguồn kinh phí thưởng được trích từ Quỹ \nkhen thưởng phúc lợi của Công ty và nguồn hợp pháp khác. Mức khen thưởng được căn cứ vào \nkết quả kinh doanh thực tế hàng năm, Giám đốc sẽ đề xuất HĐQT phê chuẩn, trường hợp vượt \nthẩm quyền sẽ trình Đại hội đồng cổ đông thông qua.",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 96. Khen thưởng",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 460,
+  "output_tokens": 46,
+  "total_tokens": 506,
+  "ttft_ms": 40015.4,
+  "generation_time_ms": 40015.4,
+  "total_latency_ms": 40015.4,
+  "generated_answer": "Trách nhiệm xây dựng chính sách khen thưởng thuộc về:\n- HĐQT hoặc Tiểu ban Lương thưởng (nếu có).\n\nCăn cứ: Điều 96. Khen thưởng (Khoản 1), QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 50).",
+  "rewritten_query": "Ai có trách nhiệm xây dựng chính sách khen thưởng?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 96. Khen thưởng",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7566
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 97. Kỷ luật",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6808
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 49,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.622
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 67. Các tiểu ban trực thuộc HĐQT",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6051
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 2. Những vấn đề cần xin ý kiến HĐQT:",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.5918
+    }
+  ],
+  "error": null
+}

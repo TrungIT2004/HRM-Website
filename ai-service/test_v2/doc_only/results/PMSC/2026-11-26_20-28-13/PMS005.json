@@ -1,0 +1,70 @@
+{
+  "id": "PMS005",
+  "question": "Đại biểu được hiểu là ai theo quy định tại Điều 2?",
+  "golden_answer": "7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+  "category": "quy_dinh_chung",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 475,
+  "output_tokens": 56,
+  "total_tokens": 531,
+  "ttft_ms": 87249.0,
+  "generation_time_ms": 87249.0,
+  "total_latency_ms": 87249.0,
+  "generated_answer": "Theo quy định tại Điều 2, đại biểu được hiểu là Cổ đông, người đại diện (người được cổ đông ủy quyền).\n\nCăn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf (CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7).",
+  "rewritten_query": "Đại biểu được hiểu là ai theo quy định tại Điều 2?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền) (Bảng biểu)",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.715
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6382
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6222
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 13,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6072
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.55
+    }
+  ],
+  "error": null
+}

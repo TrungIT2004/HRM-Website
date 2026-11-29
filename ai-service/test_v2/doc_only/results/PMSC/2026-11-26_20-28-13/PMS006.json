@@ -1,0 +1,70 @@
+{
+  "id": "PMS006",
+  "question": "Đại hội đồng cổ đông họp thường niên mỗi năm bao nhiêu lần và trong thời hạn bao nhiêu tháng?",
+  "golden_answer": "(Căn cứ quy định tại Điều 14 Điều lệ công ty)\n\n1. Thẩm quyền triệu tập Đại hội đồng cổ đông thường niên: Đại hội đồng cổ đông họp thường niên \nmỗi năm một lần và trong thời hạn bốn (04) tháng kể từ ngày kết thúc năm tài chính. Trừ trường \nhợp Điều lệ công ty có quy định khác, Hội đồng quản trị quyết định gia hạn họp Đại hội đồng cổ \nđông thường niên trong trường hợp cần thiết, nhưng không quá sáu (06) tháng kể từ ngày kết \nthúc năm tài chính.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 518,
+  "output_tokens": 132,
+  "total_tokens": 650,
+  "ttft_ms": 11416.7,
+  "generation_time_ms": 11416.7,
+  "total_latency_ms": 11416.7,
+  "generated_answer": "- Đại hội đồng cổ đông họp thường niên mỗi năm một (01) lần.\n- Thời hạn họp Đại hội đồng cổ đông thường niên là trong thời hạn bốn (04) tháng kể từ ngày kết thúc năm tài chính.\n- Hội đồng quản trị quyết định gia hạn họp Đại hội đồng cổ đông thường niên trong trường hợp cần thiết, nhưng không quá sáu (06) tháng kể từ ngày kết thúc năm tài chính (trừ trường hợp Điều lệ công ty có quy định khác).\n\n*Căn cứ:* QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông.",
+  "rewritten_query": "Đại hội đồng cổ đông họp thường niên mỗi năm bao nhiêu lần và trong thời hạn bao nhiêu tháng?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8358
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 57. Số lượng cuộc họp tối thiểu theo tháng/quý/năm",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8208
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7727
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông > 2. Thẩm quyền triệu tập Đại hội đồng cổ đông bất thường:",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7256
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 2. Đại hội đồng cổ đông bãi nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7023
+    }
+  ],
+  "error": null
+}

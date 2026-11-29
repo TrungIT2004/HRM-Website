@@ -1,0 +1,70 @@
+{
+  "id": "PMS004",
+  "question": "Người phụ trách quản trị công ty là ai theo quy định tại Điều 2?",
+  "golden_answer": "8. Người phụ trách quản trị công ty: là người có trách nhiệm và quyền hạn được quy định tại Điều \n281 Nghị định 155/2020/NĐ-CP.",
+  "category": "quy_dinh_chung",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 473,
+  "output_tokens": 88,
+  "total_tokens": 561,
+  "ttft_ms": 124015.2,
+  "generation_time_ms": 124015.2,
+  "total_latency_ms": 124015.2,
+  "generated_answer": "Theo Điều 2 (Giải thích thuật ngữ và chữ viết tắt) của Quy chế quản trị công ty, Người phụ trách quản trị công ty được định nghĩa là:\n- Người có trách nhiệm và quyền hạn được quy định tại Điều 281 Nghị định 155/2020/NĐ-CP.\n\nCăn cứ: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt (Khoản 8).",
+  "rewritten_query": "Người phụ trách quản trị công ty là ai theo quy định tại Điều 2?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 69. Việc bổ nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.786
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7775
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 72. Quyền và Nghĩa vụ của Người phụ trách quản trị Công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7604
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 68. Tiêu chuẩn của Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7121
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 81. Vai trò, trách nhiệm, quyền và nghĩa vụ của Giám đốc",
+      "page_number": 43,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6933
+    }
+  ],
+  "error": null
+}

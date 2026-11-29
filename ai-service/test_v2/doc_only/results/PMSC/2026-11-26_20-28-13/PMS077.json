@@ -1,0 +1,70 @@
+{
+  "id": "PMS077",
+  "question": "Quy chế này gồm bao nhiêu Chương và bao nhiêu Điều?",
+  "golden_answer": "1. Quy chế này gồm 08 Chương, 99 Điều, được Đại hội đồng cổ đông Công ty Cổ phần Cơ khí Xăng \ndầu  nhất trí thông qua ngày 15 tháng 04 năm 2021 và cùng chấp thuận hiệu lực toàn văn của quy \nđịnh này.",
+  "category": "hieu_luc",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 8 - NGÀY HIỆU LỰC > Điều 99. Ngày hiệu lực",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 526,
+  "output_tokens": 25,
+  "total_tokens": 551,
+  "ttft_ms": 367584.9,
+  "generation_time_ms": 367584.9,
+  "total_latency_ms": 367584.9,
+  "generated_answer": "Quy chế này gồm:\n- 08 Chương\n- 99 Điều\n\nCăn cứ: Điều 99, Chương 8, QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Quy chế này gồm bao nhiêu Chương và bao nhiêu Điều?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 8 - NGÀY HIỆU LỰC > Điều 99. Ngày hiệu lực",
+      "page_number": 52,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6728
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 1. Các vấn đề Giám đốc phải báo cáo, cung cấp thông tin và cách thức thông báo cho HĐQT",
+      "page_number": 47,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.5885
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Mục 1 – Quy định về phối hợp hoạt động giữa Hội đồng quản trị, Ban kiểm soát và Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.5869
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 49,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.5579
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 6. Thực hiện báo cáo các vấn đề khác theo yêu cầu của HĐQT.",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.555
+    }
+  ],
+  "error": null
+}

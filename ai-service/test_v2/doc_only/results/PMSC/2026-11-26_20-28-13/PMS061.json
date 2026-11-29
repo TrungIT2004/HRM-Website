@@ -1,0 +1,70 @@
+{
+  "id": "PMS061",
+  "question": "Số lượng thành viên Ban kiểm soát là bao nhiêu?",
+  "golden_answer": "(Căn cứ quy định tại Điều 168 Luật doanh nghiệp số 59/2020/QH14, Khoản 1 Điều 38 Điều lệ công \nty)\n\n1. Số lượng thành viên Ban kiểm soát của Công ty là 03 người.  \n2. Nhiệm kỳ của Kiểm soát viên không quá 05 năm và có thể được bầu lại với số nhiệm kỳ không \nhạn chế. \n3. Thành viên Ban kiểm soát không nhất thiết phải là cổ đông của công ty. \n4. Trưởng Ban kiểm soát do Ban kiểm soát bầu trong số các Kiểm soát viên; việc bầu, miễn nhiệm, \nbãi nhiệm theo nguyên tắc đa số. Quyền và nghĩa vụ của Trưởng Ban kiểm soát do Điều lệ công ty \nquy định. Ban kiểm soát phải có hơn một nửa số Kiểm soát viên thường trú tại Việt Nam. Trưởng",
+  "category": "bks",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 457,
+  "output_tokens": 40,
+  "total_tokens": 497,
+  "ttft_ms": 15651.4,
+  "generation_time_ms": 15651.4,
+  "total_latency_ms": 15651.4,
+  "generated_answer": "Số lượng thành viên Ban kiểm soát của Công ty là 03 người.\n\nCăn cứ: [TÀI LIỆU 1] - QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 39), CHƯƠNG 4 – BAN KIỂM SOÁT, Điều 74.",
+  "rewritten_query": "Số lượng thành viên Ban kiểm soát là bao nhiêu?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8561
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.75
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7496
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6957
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 77. Cách thức bầu thành viên Ban Kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6795
+    }
+  ],
+  "error": null
+}

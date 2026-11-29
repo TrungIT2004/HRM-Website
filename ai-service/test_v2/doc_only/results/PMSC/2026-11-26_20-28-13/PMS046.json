@@ -1,0 +1,70 @@
+{
+  "id": "PMS046",
+  "question": "Đại hội đồng cổ đông miễn nhiệm thành viên HĐQT trong trường hợp nào?",
+  "golden_answer": "a. Không có đủ tiêu chuẩn và điều kiện theo quy định tại Điều 155 của Luật Doanh nghiệp; \nb. Có đơn từ chức và được chấp thuận; \nc. Thôi đại diện phần vốn của cổ đông hoặc nhóm cổ đông.  \nd. Trường hợp khác quy định tại Điều lệ công ty.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 541,
+  "output_tokens": 100,
+  "total_tokens": 641,
+  "ttft_ms": 4214.4,
+  "generation_time_ms": 4214.4,
+  "total_latency_ms": 4214.4,
+  "generated_answer": "Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong các trường hợp sau đây:\n- Không có đủ tiêu chuẩn và điều kiện theo quy định tại Điều 155 của Luật Doanh nghiệp;\n- Có đơn từ chức và được chấp thuận;\n- Thôi đại diện phần vốn của cổ đông hoặc nhóm cổ đông;\n- Trường hợp khác quy định tại Điều lệ công ty.\n\nNguồn: QuyCheQuanTri-Petrolimex-PMSC.pdf (CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52)",
+  "rewritten_query": "Đại hội đồng cổ đông miễn nhiệm thành viên HĐQT trong trường hợp nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8607
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 2. Đại hội đồng cổ đông bãi nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8359
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 3. Cơ cấu thành viên HĐQT như sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8035
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 78. Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7561
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7521
+    }
+  ],
+  "error": null
+}

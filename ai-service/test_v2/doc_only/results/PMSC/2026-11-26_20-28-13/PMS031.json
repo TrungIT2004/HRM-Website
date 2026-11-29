@@ -1,0 +1,70 @@
+{
+  "id": "PMS031",
+  "question": "Nghị quyết và Biên bản họp Đại hội đồng cổ đông được công bố như thế nào?",
+  "golden_answer": "(Căn cứ quy định tại Điều 23 Điều lệ công ty)\n\nNghị quyết, Biên bản họp Đại hội đồng cổ đông, phụ lục danh sách cổ đông đăng ký dự họp, văn bản \nủy quyền tham dự họp, tất cả các tài liệu đính kèm Biên bản (nếu có) và tài liệu có liên quan kèm \ntheo thông báo mời họp phải lưu giữ tại trụ sở chính của Công ty.\n\nNghị quyết, Biên bản họp Đại hội đồng cổ đông và tài liệu kèm theo trong biên bản, nghị quyết phải \nđược công bố thông tin theo quy định pháp luật về công bố thông tin trên thị trường chứng khoán.\n\nII. \nQUY ĐỊNH ĐỐI VỚI ĐẠI HỘI ĐỒNG CỔ ĐÔNG THÔNG QUA NGHỊ QUYẾT \nBẰNG HÌNH THỨC LẤY Ý KIẾN BẰNG VĂN BẢN",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 20. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 530,
+  "output_tokens": 164,
+  "total_tokens": 694,
+  "ttft_ms": 10767.8,
+  "generation_time_ms": 10767.8,
+  "total_latency_ms": 10767.8,
+  "generated_answer": "Nghị quyết và Biên bản họp Đại hội đồng cổ đông được quy định công bố như sau:\n\n- **Nơi lưu giữ:** \n  - Nghị quyết, Biên bản họp Đại hội đồng cổ đông, phụ lục danh sách cổ đông đăng ký dự họp, văn bản ủy quyền tham dự họp, tất cả các tài liệu đính kèm Biên bản (nếu có) và tài liệu có liên quan kèm theo thông báo mời họp phải được lưu giữ tại trụ sở chính của Công ty.\n- **Công bố thông tin:** \n  - Nghị quyết, Biên bản họp Đại hội đồng cổ đông và tài liệu kèm theo trong biên bản, nghị quyết phải được công bố thông tin theo quy định pháp luật về công bố thông tin trên thị trường chứng khoán.\n\nCăn cứ: Điều 20 và Điều 35 QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Nghị quyết và Biên bản họp Đại hội đồng cổ đông được công bố như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG ----------------------------------------------------------------------8 > Điều 20. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông -------------------------------------------- 20",
+      "page_number": 2,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8531
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 20. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8091
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 35. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7594
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 5. Nghị quyết và Biên bản kiểm phiếu",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7455
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7205
+    }
+  ],
+  "error": null
+}

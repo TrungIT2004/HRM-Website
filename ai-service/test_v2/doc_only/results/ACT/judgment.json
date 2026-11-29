@@ -1,0 +1,981 @@
+{
+  "rows": [
+    {
+      "id": "D001",
+      "verdict": "GENERATED_BETTER",
+      "relevance": 5,
+      "informative": 5,
+      "hallucination": false,
+      "reason": "Covers golden's 16h00 N-1 plus the 4-hour rule, with citations."
+    },
+    {
+      "id": "D002",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both name Phòng Hành chính; GEN adds coordinating unit."
+    },
+    {
+      "id": "D003",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 4,
+      "informative": 3,
+      "hallucination": true,
+      "reason": "GEN wrong weekday (says Thự 5; golden Thự 4 = correct)."
+    },
+    {
+      "id": "D004",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both correct (effective from signing 08/09/2025); GEN adds citation."
+    },
+    {
+      "id": "D005",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 4 served needs."
+    },
+    {
+      "id": "D006",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 5 outsourcing conditions."
+    },
+    {
+      "id": "D007",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "System busy; no answer."
+    },
+    {
+      "id": "D008",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 6 months / per GD direction."
+    },
+    {
+      "id": "D009",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 1,
+      "hallucination": true,
+      "reason": "GEN quotes wrong decision number (917 vs 15/2023/QĐ)."
+    },
+    {
+      "id": "D010",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same legal basis."
+    },
+    {
+      "id": "D011",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same purpose."
+    },
+    {
+      "id": "D012",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 1,
+      "hallucination": true,
+      "reason": "GEN cites wrong company/laws (EVNFinance/securities)."
+    },
+    {
+      "id": "D013",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same salary/bonus factors."
+    },
+    {
+      "id": "D014",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 100% base salary."
+    },
+    {
+      "id": "D015",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN discusses monthly formula, not base-salary calculation."
+    },
+    {
+      "id": "D016",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 3 purposes."
+    },
+    {
+      "id": "D017",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same HQCV formula."
+    },
+    {
+      "id": "D018",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 2.2 / 2.0."
+    },
+    {
+      "id": "D019",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same level-A criteria."
+    },
+    {
+      "id": "D020",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "System busy; no answer."
+    },
+    {
+      "id": "D021",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same party occasions."
+    },
+    {
+      "id": "D022",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains (low confidence); doesn't give issue date."
+    },
+    {
+      "id": "D023",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same purpose."
+    },
+    {
+      "id": "D024",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both Decree 153/2016."
+    },
+    {
+      "id": "D025",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same piece-rate definition."
+    },
+    {
+      "id": "D026",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 2,000,000."
+    },
+    {
+      "id": "D027",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 3 allowances."
+    },
+    {
+      "id": "D028",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both negotiated in contract."
+    },
+    {
+      "id": "D029",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 1,000,000-2,000,000."
+    },
+    {
+      "id": "D030",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same formula."
+    },
+    {
+      "id": "D031",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 150/200/300%."
+    },
+    {
+      "id": "D032",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 450,000/day."
+    },
+    {
+      "id": "D033",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same raise conditions."
+    },
+    {
+      "id": "D034",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both achieve assigned revenue."
+    },
+    {
+      "id": "D035",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both QT.ACT.HC-05."
+    },
+    {
+      "id": "D036",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both QT.ACT.HC-05."
+    },
+    {
+      "id": "D037",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 120,000/person/month."
+    },
+    {
+      "id": "D038",
+      "verdict": "TIE",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "FIXED: Router now routes correctly (chunks 0->5), answer matches golden (BM02-QT.ACT.HC-05)."
+    },
+    {
+      "id": "D039",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 81,000."
+    },
+    {
+      "id": "D040",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 15,000."
+    },
+    {
+      "id": "D041",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 20,000."
+    },
+    {
+      "id": "D042",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 55,000."
+    },
+    {
+      "id": "D043",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 680,000."
+    },
+    {
+      "id": "D044",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 33,000."
+    },
+    {
+      "id": "D045",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 19,000."
+    },
+    {
+      "id": "D046",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 50,000."
+    },
+    {
+      "id": "D047",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 35,000."
+    },
+    {
+      "id": "D048",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 50,000."
+    },
+    {
+      "id": "D049",
+      "verdict": "GENERATED_BETTER",
+      "relevance": 5,
+      "informative": 5,
+      "hallucination": false,
+      "reason": "Same total 587,740 plus correct VAT breakdown."
+    },
+    {
+      "id": "D050",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both name Admin dept + Đỗ Thị Ánh Nguyễt."
+    },
+    {
+      "id": "D051",
+      "verdict": "GENERATED_BETTER",
+      "relevance": 5,
+      "informative": 5,
+      "hallucination": false,
+      "reason": "Same + correct details (36 articles, 10 chapters)."
+    },
+    {
+      "id": "D052",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 2 purposes."
+    },
+    {
+      "id": "D053",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists executives (GM, Deputy GM, Chief Accountant, Branch Director)."
+    },
+    {
+      "id": "D054",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 4 governance components."
+    },
+    {
+      "id": "D055",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 20 days."
+    },
+    {
+      "id": "D056",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both before adjournment."
+    },
+    {
+      "id": "D057",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 5-11 members."
+    },
+    {
+      "id": "D058",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 10 days + contents."
+    },
+    {
+      "id": "D059",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 10 days + contents."
+    },
+    {
+      "id": "D060",
+      "verdict": "GENERATED_BETTER",
+      "relevance": 5,
+      "informative": 5,
+      "hallucination": false,
+      "reason": "Same + extra GM standards."
+    },
+    {
+      "id": "D061",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both: Supervisory Board has no voting right."
+    },
+    {
+      "id": "D062",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "System busy; no answer."
+    },
+    {
+      "id": "D063",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Same 5 evaluation criteria."
+    },
+    {
+      "id": "D064",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 5 working days."
+    },
+    {
+      "id": "D065",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists regulation subjects."
+    },
+    {
+      "id": "D066",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 4,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN says 20 days vs golden 21 days."
+    },
+    {
+      "id": "D067",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN incomplete; misses authorization-letter details."
+    },
+    {
+      "id": "D068",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN discusses different voting mechanics; misses valid-ballot conditions."
+    },
+    {
+      "id": "D069",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 10-day buyback rule."
+    },
+    {
+      "id": "D070",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN says 5-year term vs golden 'not over 4 years'."
+    },
+    {
+      "id": "D071",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN vague; doesn't list the 6 dismissal cases."
+    },
+    {
+      "id": "D072",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 5 days + content."
+    },
+    {
+      "id": "D073",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives subcommittee standards."
+    },
+    {
+      "id": "D074",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives audit-committee composition."
+    },
+    {
+      "id": "D075",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 1,
+      "hallucination": true,
+      "reason": "GEN quotes wrong regulation (D060-style financial-exec standard)."
+    },
+    {
+      "id": "D076",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists 2 dismissal cases."
+    },
+    {
+      "id": "D077",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives max 5 years + reappointment."
+    },
+    {
+      "id": "D078",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN doesn't answer who can dismiss / conditions."
+    },
+    {
+      "id": "D079",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists legal bases."
+    },
+    {
+      "id": "D080",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN wrong discipline article (34 vs 97)."
+    },
+    {
+      "id": "D081",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists secretary duties."
+    },
+    {
+      "id": "D082",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN only day-of registration; misses advance form/channel."
+    },
+    {
+      "id": "D083",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden defines valid ballot."
+    },
+    {
+      "id": "D084",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 10-day written request."
+    },
+    {
+      "id": "D085",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN vague; doesn't give forms/requirements."
+    },
+    {
+      "id": "D086",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 3 online-proxy conditions."
+    },
+    {
+      "id": "D087",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN narrower (request info from execs); misses full rights to company/unit info."
+    },
+    {
+      "id": "D088",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 10 days."
+    },
+    {
+      "id": "D089",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 2,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN says counted when present; misses conflict-of-interest exclusion."
+    },
+    {
+      "id": "D090",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives min 2 subcommittee members."
+    },
+    {
+      "id": "D091",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "System busy; no answer."
+    },
+    {
+      "id": "D092",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden says Board nominates Director."
+    },
+    {
+      "id": "D093",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains/low-confidence; doesn't answer."
+    },
+    {
+      "id": "D094",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": true,
+      "reason": "GEN says no provision vs golden 7 days."
+    },
+    {
+      "id": "D095",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden defines employment."
+    },
+    {
+      "id": "D096",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden says appendix cannot modify term."
+    },
+    {
+      "id": "D097",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives void-contract resolution."
+    },
+    {
+      "id": "D098",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden defines collective bargaining."
+    },
+    {
+      "id": "D099",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 1-3 year term."
+    },
+    {
+      "id": "D100",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists 2 non-refusal overtime cases."
+    },
+    {
+      "id": "D101",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives deportation/expulsion."
+    },
+    {
+      "id": "D102",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives retirement ages."
+    },
+    {
+      "id": "D103",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 5-working-day transfer rule."
+    },
+    {
+      "id": "D104",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives strike-prohibition cases."
+    },
+    {
+      "id": "D105",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Wrongly refuses ('only your own data')."
+    },
+    {
+      "id": "D106",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 2,
+      "hallucination": false,
+      "reason": "GEN contradictory (2,000,000 vs 1,000,000 worker); golden 1,000,000."
+    },
+    {
+      "id": "D107",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 3 days."
+    },
+    {
+      "id": "D108",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both last salary payment of year."
+    },
+    {
+      "id": "D109",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 1 month base salary previous year (GEN adds alternative)."
+    },
+    {
+      "id": "D110",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 3 days full pay."
+    },
+    {
+      "id": "D111",
+      "verdict": "TIE",
+      "relevance": 4,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 2,000,000; GEN adds '2+ days' condition not in golden."
+    },
+    {
+      "id": "D112",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both 4 sets, Jan & Jul."
+    },
+    {
+      "id": "D113",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 3,
+      "informative": 3,
+      "hallucination": false,
+      "reason": "GEN different structure; misses the 4 evaluation forms."
+    },
+    {
+      "id": "D114",
+      "verdict": "TIE",
+      "relevance": 5,
+      "informative": 4,
+      "hallucination": false,
+      "reason": "Both at least 1."
+    },
+    {
+      "id": "D115",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 2 contract types."
+    },
+    {
+      "id": "D116",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists 2 no-notice termination cases."
+    },
+    {
+      "id": "D117",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden says employer cannot force spending."
+    },
+    {
+      "id": "D118",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden lists 4 dismissal cases."
+    },
+    {
+      "id": "D119",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 6 months / max 2 pre-birth."
+    },
+    {
+      "id": "D120",
+      "verdict": "GOLDEN_BETTER",
+      "relevance": 1,
+      "informative": 0,
+      "hallucination": false,
+      "reason": "Abstains; golden gives 1-year limit."
+    }
+  ],
+  "summary": {
+    "n": 120,
+    "verdict_counts": {
+      "GENERATED_BETTER": 4,
+      "TIE": 60,
+      "GOLDEN_BETTER": 56
+    },
+    "verdict_pct": {
+      "GENERATED_BETTER": 3.3,
+      "TIE": 50.0,
+      "GOLDEN_BETTER": 46.7
+    },
+    "relevance_mean": 3.32,
+    "informative_mean": 2.48,
+    "hallucination_count": 5,
+    "failures_relevance_le1": 41
+  }
+}

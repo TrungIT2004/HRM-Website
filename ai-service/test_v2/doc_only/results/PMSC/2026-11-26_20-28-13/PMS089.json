@@ -1,0 +1,70 @@
+{
+  "id": "PMS089",
+  "question": "Sau khi ban hành Nghị quyết/Quyết định HĐQT, Công ty có trách nhiệm công bố thông báo như thế nào?",
+  "golden_answer": "Sau khi ban hành Nghị quyết/Quyết định HĐQT, Công ty có trách nhiệm công bố thông tin trong nội \nbộ Công ty và cho các cơ quan hữu quan, trên các phương tiện thông tin đại chúng, trên trang website \ncủa Công ty theo trình tự và quy định của hiện hành.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 66. Thông báo nghị quyết, quyết định của Hội đồng quản trị",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 495,
+  "output_tokens": 102,
+  "total_tokens": 597,
+  "ttft_ms": 35831.7,
+  "generation_time_ms": 35831.7,
+  "total_latency_ms": 35831.7,
+  "generated_answer": "Sau khi ban hành Nghị quyết/Quyết định của HĐQT, Công ty có trách nhiệm công bố thông tin theo các quy định sau:\n- Công bố thông tin trong nội bộ Công ty và cho các cơ quan hữu quan.\n- Công bố trên các phương tiện thông tin đại chúng.\n- Công bố trên trang website của Công ty theo trình tự và quy định của hiện hành.\n\nCăn cứ: Điều 66, Chương 3 – Hội đồng quản trị, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 36).",
+  "rewritten_query": "Sau khi ban hành Nghị quyết/Quyết định HĐQT, Công ty có trách nhiệm công bố thông báo như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 66. Thông báo nghị quyết, quyết định của Hội đồng quản trị",
+      "page_number": 36,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8458
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 53. Thông báo về bầu, miễn nhiệm, bãi nhiệm thành viên Hội đồng quản trị",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8352
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 71. Thông báo bổ nhiệm, miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7984
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 85. Thông báo bổ nhiệm, miễn nhiệm, ký hợp đồng, chấm dứt hợp đồng đối với Giám đốc",
+      "page_number": 44,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7852
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7715
+    }
+  ],
+  "error": null
+}

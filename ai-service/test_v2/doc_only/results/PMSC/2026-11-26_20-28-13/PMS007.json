@@ -1,0 +1,70 @@
+{
+  "id": "PMS007",
+  "question": "HĐQT phải triệu tập họp Đại hội đồng cổ đông trong thời hạn bao nhiêu ngày khi thành viên HĐQT còn lại không đủ?",
+  "golden_answer": "a. HĐQT phải triệu tập họp Đại hội đồng cổ đông trong thời hạn sáu mươi (60) ngày kể từ ngày số\n\nthành viên HĐQT hoặc Kiểm soát viên còn lại như quy định tại điểm b khoản 3 Điều 14 Điều lệ \ncông ty hoặc nhận được yêu cầu quy định tại điểm c và điểm d khoản 3 Điều 14 Điều lệ công ty;\n\nHội đồng quản trị phải thông báo trường hợp thành viên độc lập Hội đồng quản trị không còn \nđáp ứng đủ các tiêu chuẩn và điều kiện tại cuộc họp Đại hội đồng cổ đông gần nhất hoặc triệu \ntập họp Đại hội đồng cổ đông để bầu bổ sung hoặc thay thế thành viên độc lập Hội đồng quản trị \ntrong thời hạn 06 tháng kể từ ngày nhận được thông báo của thành viên độc lập Hội đồng quản \ntrị có liên quan;\n\nb. Trường hợp HĐQT không triệu tập họp Đại hội đồng cổ đông theo quy định tại điểm a khoản 4\n\nĐiều 14 Điều lệ công ty thì trong thời hạn ba mươi (30) ngày tiếp theo, Ban kiểm soát phải thay \nthế HĐQT triệu tập họp Đại hội đồng cổ đông theo quy định tại khoản 3 Điều 140 Luật doanh \nnghiệp;\n\nc. Trường hợp Ban kiểm soát không triệu tập họp Đại hội đồng cổ đông theo quy định tại điểm b\n\nkhoản 4 Điều 14 Điều lệ công ty thì cổ đông hoặc nhóm cổ đông quy định tại điểm c khoản 3 \nĐiều 14 Điều lệ công ty có quyền yêu cầu đại diện Công ty triệu tập họp Đại hội đồng cổ đông \ntheo quy định tại Luật Doanh nghiệp.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông > 2. Thẩm quyền triệu tập Đại hội đồng cổ đông bất thường:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 545,
+  "output_tokens": 108,
+  "total_tokens": 653,
+  "ttft_ms": 23929.5,
+  "generation_time_ms": 23929.5,
+  "total_latency_ms": 23929.5,
+  "generated_answer": "Hội đồng quản trị phải triệu tập họp Đại hội đồng cổ đông trong thời hạn sáu mươi (60) ngày kể từ ngày số thành viên Hội đồng quản trị hoặc Kiểm soát viên còn lại như quy định tại điểm b khoản 3 Điều 14 Điều lệ công ty hoặc nhận được yêu cầu quy định tại điểm c và điểm d khoản 3 Điều 14 Điều lệ công ty.\n\nNguồn: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông",
+  "rewritten_query": "HĐQT phải triệu tập họp Đại hội đồng cổ đông trong thời hạn bao nhiêu ngày khi thành viên HĐQT còn lại không đủ?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông > 2. Thẩm quyền triệu tập Đại hội đồng cổ đông bất thường:",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.863
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 2. Đại hội đồng cổ đông bãi nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8381
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 60. Điều kiện tổ chức họp Hội đồng quản trị",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7924
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7891
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.763
+    }
+  ],
+  "error": null
+}

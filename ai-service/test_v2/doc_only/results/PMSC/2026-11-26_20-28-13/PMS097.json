@@ -1,0 +1,70 @@
+{
+  "id": "PMS097",
+  "question": "Cổ đông có thể gửi phiếu lấy ý kiến đã trả lời đến Công ty bằng hình thức nào?",
+  "golden_answer": "Trang 22\n\nb. Cổ đông có thể gửi phiếu lấy ý kiến đã trả lời đến Công ty bằng hình thức gửi thư, fax hoặc thư\n\nđiện tử theo quy định sau đây:\n\n- \nTrường hợp gửi thư, phiếu lấy ý kiến đã được trả lời phải có chữ ký của cổ đông là cá nhân, của \nngười đại diện theo ủy quyền hoặc người đại diện theo pháp luật của cổ đông là tổ chức. Phiếu lấy \ný kiến gửi về Công ty phải được đựng trong phong bì dán kín và không ai được quyền mở trước \nkhi kiểm phiếu; \n- \nTrường hợp gửi fax hoặc thư điện tử, phiếu lấy ý kiến gửi về Công ty phải được giữ bí mật đến \nthời điểm kiểm phiếu; \n- \nCác phiếu lấy ý kiến gửi về Công ty sau thời hạn đã xác định tại nội dung phiếu lấy ý kiến hoặc đã \nbị mở trong trường hợp gửi thư và bị tiết lộ trong trường hợp gửi fax, thư điện tử là không hợp lệ. \nPhiếu lấy ý kiến không được gửi về được coi là phiếu không tham gia biểu quyết.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 528,
+  "output_tokens": 204,
+  "total_tokens": 732,
+  "ttft_ms": 4975.6,
+  "generation_time_ms": 4975.6,
+  "total_latency_ms": 4975.6,
+  "generated_answer": "Cổ đông có thể gửi phiếu lấy ý kiến đã trả lời đến Công ty bằng các hình thức sau:\n- Gửi thư\n- Gửi fax\n- Gửi thư điện tử\n\nCác hình thức này phải tuân theo quy định:\n- **Trường hợp gửi thư:** Phiếu lấy ý kiến đã được trả lời phải có chữ ký của cổ đông là cá nhân, của người đại diện theo ủy quyền hoặc người đại diện theo pháp luật của cổ đông là tổ chức. Phiếu gửi về Công ty phải được đựng trong phong bì dán kín và không ai được quyền mở trước khi kiểm phiếu.\n- **Trường hợp gửi fax hoặc thư điện tử:** Phiếu lấy ý kiến gửi về Công ty phải được giữ bí mật đến thời điểm kiểm phiếu.\n\nCăn cứ: \n- Tài liệu: `QuyCheQuanTri-Petrolimex-PMSC.pdf` (Trang 22 - CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến)",
+  "rewritten_query": "Cổ đông có thể gửi phiếu lấy ý kiến đã trả lời đến Công ty bằng hình thức nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8161
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8157
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7985
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.777
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 6. Lưu tài liệu:",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7347
+    }
+  ],
+  "error": null
+}

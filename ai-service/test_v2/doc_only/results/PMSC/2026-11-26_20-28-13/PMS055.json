@@ -1,0 +1,70 @@
+{
+  "id": "PMS055",
+  "question": "Thành viên Hội đồng quản trị được coi là tham gia họp nếu làm gì?",
+  "golden_answer": "(Căn cứ Điều 30 Điều lệ công ty)\n\n1. Thành viên Hội đồng quản trị được coi là tham dự và biểu quyết tại cuộc họp trong trường hợp sau \nđây: \na. Tham dự và biểu quyết trực tiếp tại cuộc họp; \nb. Ủy quyền cho người khác đến dự họp và biểu quyết theo quy định tại khoản 11 Điều này; \nc. Tham dự và biểu quyết thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử\n\nkhác; \nd. Gửi phiếu biểu quyết đến cuộc họp thông qua thư, fax, thư điện tử; \ne. Gửi phiếu biểu quyết bằng phương tiện khác [theo quy định trong Điều lệ công ty]. \n2. Trường hợp gửi phiếu biểu quyết đến cuộc họp thông qua thư, phiếu biểu quyết phải đựng trong \nphong bì dán kín và phải được chuyển đến Chủ tịch Hội đồng quản trị chậm nhất là 01 giờ trước \nkhi khai mạc. Phiếu biểu quyết chỉ được mở trước sự chứng kiến của tất cả những người dự họp. \n3. Biểu quyết \na. Trừ quy định tại điểm b khoản 3 Điều này, mỗi thành viên Hội đồng quản trị hoặc người được ủy\n\nquyền theo quy định tại khoản 1 Điều này trực tiếp có mặt với tư cách cá nhân tại cuộc họp Hội \nđồng quản trị có một (01) phiếu biểu quyết; \nb. Thành viên Hội đồng quản trị không được biểu quyết về các hợp đồng, các giao dịch hoặc đề xuất",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 486,
+  "output_tokens": 150,
+  "total_tokens": 636,
+  "ttft_ms": 60799.4,
+  "generation_time_ms": 60799.4,
+  "total_latency_ms": 60799.4,
+  "generated_answer": "Thành viên Hội đồng quản trị được coi là tham dự và biểu quyết tại cuộc họp trong các trường hợp sau đây:\n- Tham dự và biểu quyết trực tiếp tại cuộc họp;\n- Ủy quyền cho người khác đến dự họp và biểu quyết theo quy định tại khoản 11 Điều này;\n- Tham dự và biểu quyết thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử khác;\n- Gửi phiếu biểu quyết đến cuộc họp thông qua thư, fax, thư điện tử;\n- Gửi phiếu biểu quyết bằng phương tiện khác [theo quy định trong Điều lệ công ty].\n\nCăn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết.",
+  "rewritten_query": "Thành viên Hội đồng quản trị được coi là tham gia họp nếu làm gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8339
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8275
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 59. Thông báo họp Hội đồng quản trị  và quyền dự họp Hội đồng quản trị của thành viên",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7683
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 47. Quyền và nghĩa vụ, trách nhiệm của thành viên HĐQT > 2. Thành viên Hội đồng quản trị có nghĩa vụ theo quy định tại Điều lệ công ty và các nghĩa vụ sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7432
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 63. Việc ủy quyền cho người khác dự họp của thành viên Hội đồng quản trị",
+      "page_number": 35,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.74
+    }
+  ],
+  "error": null
+}

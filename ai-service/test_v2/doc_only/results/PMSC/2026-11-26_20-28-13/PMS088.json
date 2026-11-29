@@ -1,0 +1,70 @@
+{
+  "id": "PMS088",
+  "question": "Trường hợp chủ tọa và/hoặc thư ký từ chối ký Biên bản họp Hội đồng quản trị thì sao?",
+  "golden_answer": "(Căn cứ quy định tại Điều 158 Luật doanh nghiệp số 59/2020/QH14)\n\nTrường hợp chủ tọa, người ghi biên bản từ chối ký biên bản họp nhưng nếu được tất cả thành viên \nkhác của Hội đồng quản trị tham dự họp ký và có đầy đủ nội dung theo quy định tại các điểm a, b, c, d, \nđ, e, g và h Điều 64 Quy chế này thì biên bản này có hiệu lực.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 65. Trường hợp chủ tọa và/hoặc thư ký từ chối ký Biên bản họp Hội đồng quản trị",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 469,
+  "output_tokens": 144,
+  "total_tokens": 613,
+  "ttft_ms": 4632.1,
+  "generation_time_ms": 4632.1,
+  "total_latency_ms": 4632.1,
+  "generated_answer": "Trường hợp chủ tọa, người ghi biên bản (hoặc thư ký) từ chối ký biên bản họp Hội đồng quản trị, biên bản vẫn có hiệu lực nếu đáp ứng các điều kiện sau:\n- Được tất cả thành viên khác của Hội đồng quản trị tham dự họp ký.\n- Có đầy đủ nội dung theo quy định tại các điểm a, b, c, d, đ, e, g và h Điều 64 Quy chế này.\n- Biên bản họp phải ghi rõ việc chủ tọa, thư ký từ chối ký biên bản họp (theo nội dung dẫn chiếu tại Điều 19 và Điều 65).\n\nCăn cứ: \n- Điều 65 (Chương 3) và Điều 64 (Chương 3) QuyCheQuanTri-Petrolimex-PMSC.pdf\n- Điều 19 (Chương 2) QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Trường hợp chủ tọa và/hoặc thư ký từ chối ký Biên bản họp Hội đồng quản trị thì quy trình xử lý như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 65. Trường hợp chủ tọa và/hoặc thư ký từ chối ký Biên bản họp Hội đồng quản trị",
+      "page_number": 36,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8743
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.836
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 19. Lập Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8111
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 64. Lập biên bản họp Hội đồng quản trị",
+      "page_number": 36,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8108
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 19. Lập Biên bản họp Đại hội đồng cổ đông",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7743
+    }
+  ],
+  "error": null
+}

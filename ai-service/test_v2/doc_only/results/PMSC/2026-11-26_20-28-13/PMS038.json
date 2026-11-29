@@ -1,0 +1,70 @@
+{
+  "id": "PMS038",
+  "question": "Việc thảo luận tại Đại hội đồng cổ đông trực tuyến được thực hiện trong thời gian nào?",
+  "golden_answer": "a.Nguyên tắc:\n\n- Việc thảo luận chỉ được thực hiện trong thời gian quy định và thuộc phạm vi các vấn đề trình bày\n\ntrong nội dung chương trình Đại hội đồng cổ đông; \n- Chỉ có Đại biểu mới Được tham gia thảo luận; \n- Đại biểu có ý kiến đăng ký nội dung thảo luận theo hình thức quy định cụ thể tại quy chế làm việc\n\ncủa đại hội; \n- Ban Thư ký sẽ sắp xếp các nội dung thảo luận của Đại biểu theo thứ tự đăng ký và chuyển lên cho\n\nChủ tọa.\n\nb.Giải đáp ý kiến của các Đại biểu:\n\n- Trên cơ sở nội dung thảo luận của Đại biểu, Chủ tọa hoặc thành viên do Chủ tọa chỉ định sẽ giải\n\nđáp ý kiến của Đại biểu;",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 29. Thảo luận tại Đại hội Đồng Cổ đông trực tuyến",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 488,
+  "output_tokens": 93,
+  "total_tokens": 581,
+  "ttft_ms": 4839.3,
+  "generation_time_ms": 4839.3,
+  "total_latency_ms": 4839.3,
+  "generated_answer": "Việc thảo luận tại Đại hội đồng cổ đông trực tuyến được thực hiện theo các nguyên tắc sau:\n- Việc thảo luận chỉ được thực hiện trong thời gian quy định và thuộc phạm vi các vấn đề trình bày trong nội dung chương trình Đại hội đồng cổ đông.\n\nCăn cứ: Điều 29. Thảo luận tại Đại hội Đồng Cổ đông trực tuyến (Chương 2 – Đại hội đồng cổ đông, QuyCheQuanTri-Petrolimex-PMSC.pdf).",
+  "rewritten_query": "Việc thảo luận tại Đại hội đồng cổ đông trực tuyến được thực hiện trong thời gian nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 29. Thảo luận tại Đại hội Đồng Cổ đông trực tuyến",
+      "page_number": 24,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7464
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 29. Thảo luận tại Đại hội Đồng Cổ đông trực tuyến",
+      "page_number": 25,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7027
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 27. Việc ủy quyền cho người đại diện dự họp Đại hội đồng cổ đông trực tuyến",
+      "page_number": 24,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6734
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 6. Lưu tài liệu:",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6601
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 31. Cách thức bỏ phiếu trực tuyến",
+      "page_number": 25,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6353
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "PMS063",
+  "question": "Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban kiểm soát là gì?",
+  "golden_answer": "(Căn cứ quy định tại Điều 174 Luật doanh nghiệp số 59/2020/QH14)\n\n1. Đại hội đồng cổ đông miễn nhiệm thành viên Ban Kiểm soát trong trường hợp sau đây: \na. Không còn đủ tiêu chuẩn và điều kiện làm thành viên Ban Kiểm soát theo quy định tại Điều\n\n169 của Luật Doanh nghiệp; \nb. Có đơn từ chức và được chấp thuận; \nc. Thôi đại diện phần vốn của cổ đông hoặc nhóm cổ đông.  \nd. Trường hợp khác do Điều lệ công ty quy định. \n2. Đại hội đồng cổ đông bãi nhiệm thành viên Ban Kiểm soát trong trường hợp sau đây: \na. Không hoàn thành nhiệm vụ, công việc được phân công; \nb. Không thực hiện quyền và nghĩa vụ của mình trong 06 tháng liên tục, trừ trường hợp bất khả\n\nkháng; \nc. Vi phạm nhiều lần, vi phạm nghiêm trọng nghĩa vụ của thành viên Ban Kiểm soát theo quy\n\nđịnh của Luật Doanh nghiệp và Điều lệ công ty; \nd. Trường hợp khác theo nghị quyết Đại hội đồng cổ đông.",
+  "category": "bks",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 78. Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 533,
+  "output_tokens": 248,
+  "total_tokens": 781,
+  "ttft_ms": 147185.0,
+  "generation_time_ms": 147185.0,
+  "total_latency_ms": 147185.0,
+  "generated_answer": "Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát được quy định như sau:\n\n**1. Các trường hợp Đại hội đồng cổ đông miễn nhiệm thành viên Ban Kiểm soát:**\n* Không còn đủ tiêu chuẩn và điều kiện làm thành viên Ban Kiểm soát theo quy định tại Điều 169 của Luật Doanh nghiệp.\n* Có đơn từ chức và được chấp thuận.\n* Thôi đại diện phần vốn của cổ đông hoặc nhóm cổ đông.\n* Trường hợp khác do Điều lệ công ty quy định.\n\n**2. Các trường hợp Đại hội đồng cổ đông bãi nhiệm thành viên Ban Kiểm soát:**\n* Không hoàn thành nhiệm vụ, công việc được phân công.\n* Không thực hiện quyền và nghĩa vụ của mình trong 06 tháng liên tục, trừ trường hợp bất khả kháng.\n* Vi phạm nhiều lần, vi phạm nghiêm trọng nghĩa vụ của thành viên Ban Kiểm soát theo quy định của Luật Doanh nghiệp và Điều lệ công ty.\n* Trường hợp khác theo nghị quyết Đại hội đồng cổ đông.\n\n*(Căn cứ: Điều 78. Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát, Chương 4 – Ban Kiểm soát, QuyCheQuanTri-Petrolimex-PMSC.pdf)*",
+  "rewritten_query": "Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban kiểm soát là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 78. Các trường hợp miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8608
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8139
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 2. Đại hội đồng cổ đông bãi nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7691
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7686
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 79. Thông báo về bầu, miễn nhiệm, bãi nhiệm thành viên Ban Kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.739
+    }
+  ],
+  "error": null
+}

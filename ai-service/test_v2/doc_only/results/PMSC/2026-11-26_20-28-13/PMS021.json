@@ -1,0 +1,70 @@
+{
+  "id": "PMS021",
+  "question": "Cuộc họp Đại hội đồng cổ đông được tiến hành khi có số cổ đông đại diện trên bao nhiêu phần trăm tổng số cổ phần có quyền biểu quyết?",
+  "golden_answer": "(Căn cứ quy định tại Điều 19 Điều lệ công ty)\n\n1. Cuộc họp Đại hội đồng cổ đông được tiến hành khi có số cổ đông dự họp đại diện đại diện \ntrên [50%] tổng số cổ phần có quyền biểu quyết .\n\n2. Trường hợp cuộc họp lần thứ nhất không đủ điều kiện tiến hành theo quy định tại khoản 1 \nĐiều này thì thông báo mời họp lần thứ hai được gửi trong thời hạn [30 ngày], kể từ ngày dự \nđịnh họp lần thứ nhất. Cuộc họp Đại hội đồng cổ đông lần thứ hai được tiến hành khi có số cổ \nđông dự họp đại diện từ [33%] tổng số cổ phần có quyền biểu quyết trở lên.\n\n3. Trường hợp cuộc họp lần thứ hai không đủ điều kiện tiến hành theo quy định tại khoản 2 \nĐiều này thì thông báo mời họp lần thứ ba phải được gửi trong thời hạn [20] ngày kể từ ngày \ndự định họp lần thứ hai. Cuộc họp Đại hội đồng cổ đông lần thứ ba được tiến hành không phụ \nthuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 491,
+  "output_tokens": 249,
+  "total_tokens": 740,
+  "ttft_ms": 7690.1,
+  "generation_time_ms": 7690.1,
+  "total_latency_ms": 7690.1,
+  "generated_answer": "Cuộc họp Đại hội đồng cổ đông được tiến hành khi đáp ứng các điều kiện về số cổ đông dự họp đại diện như sau:\n\n- Cuộc họp lần thứ nhất: Có số cổ đông dự họp đại diện trên [50%] tổng số cổ phần có quyền biểu quyết.\n- Cuộc họp lần thứ hai: Có số cổ đông dự họp đại diện từ [33%] tổng số cổ phần có quyền biểu quyết trở lên (với điều kiện thông báo mời họp lần thứ hai được gửi trong thời hạn [30 ngày] kể từ ngày dự định họp lần thứ lần thứ nhất).\n- Cuộc họp lần thứ ba: Được tiến hành không phụ thuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp (với điều kiện thông báo mời họp lần thứ ba phải được gửi trong thời hạn [20] ngày kể từ ngày dự định họp lần thứ hai).\n\n*Căn cứ trích dẫn:* \n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông (Trang 14)\n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu (Trang 10)",
+  "rewritten_query": "Cuộc họp Đại hội đồng cổ đông được tiến hành khi có số cổ đông đại diện trên bao nhiêu phần trăm tổng số cổ phần có quyền biểu quyết?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8426
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 18,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8211
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8106
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.767
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7613
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "PMS069",
+  "question": "Thủ tục, trình tự triệu tập, thông báo mời họp giữa HĐQT, Ban kiểm soát và Giám đốc được quy định tại Điều nào?",
+  "golden_answer": "Điều 87. Thủ tục, trình tự triệu tập, thông báo mời họp, ghi biên bản, thông báo kết quả họp \ngiữa HĐQT, Ban kiểm soát và Giám đốc\n\nThủ tục, trình tự triệu tập, thông báo mời họp, ghi biên bản, thông báo kết quả họp giữa HĐQT, Ban \nkiểm soát và Giám đốc được thực hiện theo thủ tục, trình tự triệu tập họp HĐQT được quy định tại \nMục 4 Chương 3 Quy chế này.",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Mục 1 – Quy định về phối hợp hoạt động giữa Hội đồng quản trị, Ban kiểm soát và Giám đốc",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 566,
+  "output_tokens": 45,
+  "total_tokens": 611,
+  "ttft_ms": 172058.5,
+  "generation_time_ms": 172058.5,
+  "total_latency_ms": 172058.5,
+  "generated_answer": "Thủ tục, trình tự triệu tập, thông báo mời họp giữa HĐQT, Ban kiểm soát và Giám đốc được quy định tại **Điều 87**.\n\nCăn cứ: Điều 87, Mục 1, Chương 6, QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Thủ tục, trình tự triệu tập, thông báo mời họp giữa HĐQT, Ban kiểm soát và Giám đốc được quy định tại Điều nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Mục 1 – Quy định về phối hợp hoạt động giữa Hội đồng quản trị, Ban kiểm soát và Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8752
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC ---------------------------------------------------------------------- 45 > Mục 1 – Quy định về phối hợp hoạt động giữa Hội đồng quản trị, Ban kiểm soát và Giám đốc --- 45",
+      "page_number": 5,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8697
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8513
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 1. Các trường hợp đề nghị triệu tập họp HĐQT",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8208
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC ---------------------------------------------------------------------- 45 > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc --------------------------------------- 45",
+      "page_number": 5,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7765
+    }
+  ],
+  "error": null
+}

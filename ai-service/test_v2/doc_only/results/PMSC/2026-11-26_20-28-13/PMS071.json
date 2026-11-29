@@ -1,0 +1,70 @@
+{
+  "id": "PMS071",
+  "question": "Giám đốc phải báo cáo những nội dung nào cho HĐQT?",
+  "golden_answer": "(Căn cứ quy định tại Phụ lục IV Thông tư số 96/2020/TT-BTC,  Khoản 4 Điều 35 Điều lệ công ty)\n\n1. Báo cáo về tình hình thực hiện NQ của HĐQT và Đại hội đồng cổ đông, kế hoạch kinh doanh và \nkế hoạch đầu tư của Công ty đã được HĐQT và Đại hội đồng cổ đông thông qua;\n\n2. Định kỳ hàng quý, hàng năm báo cáo đánh giá tình hình tài chính, tình hình hoạt động sản xuất \nkinh doanh của Công ty;",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 567,
+  "output_tokens": 275,
+  "total_tokens": 842,
+  "ttft_ms": 120590.8,
+  "generation_time_ms": 120590.8,
+  "total_latency_ms": 120590.8,
+  "generated_answer": "Theo quy chế của công ty, Giám đốc có nghĩa vụ báo cáo cho HĐQT các nội dung sau:\n\n- Báo cáo về tình hình thực hiện Nghị quyết của HĐQT và Đại hội đồng cổ đông, kế hoạch kinh doanh và kế hoạch đầu tư của Công ty đã được HĐQT và Đại hội đồng cổ đông thông qua.\n- Định kỳ hàng quý, hàng năm báo cáo đánh giá tình hình tài chính, tình hình hoạt động sản xuất kinh doanh của Công ty.\n- Báo cáo về những cải tiến về cơ cấu tổ chức, chính sách, quản lý.\n- Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường, cộng đồng, người lao động.\n- Báo cáo về tình hình thực hiện các nội dung được HĐQT và Đại hội đồng cổ đông ủy quyền khác.\n- Các nội dung theo Điều 90 quy chế.\n- Thông báo cho HĐQT các giao dịch giữa Công ty, công ty con, công ty khác do Công ty nắm quyền kiểm soát trên 50% trở lên vốn điều lệ với chính đối tượng đó hoặc với những người có liên quan của đối tượng đó theo quy định của pháp luật.\n\nCăn cứ: \n- Điều 91 (Chương 6 - Các hoạt động khác), QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 46, 47).\n- Điểm a Khoản 1 Điều 91, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 47).",
+  "rewritten_query": "Giám đốc phải báo cáo những nội dung nào cho HĐQT?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": true,
+  "cache_similarity": 0.9667,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 3. Báo cáo về những cải tiến về cơ cấu tổ chức, chính sách, quản lý;",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8771
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8736
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 49,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.857
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 3. Các vấn đề Giám đốc phải báo cáo, cung cấp thông tin và cách thức thông báo cho BKS",
+      "page_number": 47,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8104
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 1. Các vấn đề Giám đốc phải báo cáo, cung cấp thông tin và cách thức thông báo cho HĐQT",
+      "page_number": 47,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8015
+    }
+  ],
+  "error": null
+}

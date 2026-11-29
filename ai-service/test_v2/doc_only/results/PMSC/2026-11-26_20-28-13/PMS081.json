@@ -1,0 +1,70 @@
+{
+  "id": "PMS081",
+  "question": "Cách thức bỏ phiếu biểu quyết trực tuyến thực hiện như thế nào?",
+  "golden_answer": "a. Cách thức bỏ phiếu biểu quyết:\n\n- Đại biểu chọn lựa một trong ba phương án biểu quyết Tán thành, Không tán thành hoặc không ý\n\nkiến với mỗi vấn đề được đưa ra biểu quyết tại Đại hội đã được cài đặt tại hệ thống bỏ phiếu điện \ntử.  \n- Sau đó, Đại biểu tiến hành xác nhận biểu quyết để hệ thống bỏ phiếu điện tử ghi nhận kết quả.\n\nb.Cách thức bỏ phiếu bầu cử:\n\n- Bầu cử theo phương thức bầu dồn phiếu: Nếu điều lệ Công ty không có quy định khác việc biểu\n\nquyết bầu thành viên Hội đồng quản trị và Ban kiểm soát phải thực hiện theo phương thức bầu dồn \nphiếu (bầu dồn đều hoặc bầu ghi số). Theo đó, Đại biểu thực hiện việc bầu cử bằng cách đánh dấu \nvào ô “Bầu dồn phiếu” hoặc ghi rõ số phiếu bầu vào ô “Số phiếu bầu” của các ứng viên tương ứng \ntrên Phiếu bầu cử đã được cài đặt tại hệ thống bỏ phiếu điện tử. Sau đó, Đại biểu tiến hành xác \nnhận bầu cử để hệ thống bỏ phiếu điện tử ghi nhận kết quả. \n- Bầu cử theo phương thức biểu quyết (nếu có): Thực hiện theo quy định bỏ phiếu biểu quyết nêu\n\ntại Khoản a Điều này.\n\nc.Một số quy định khác khi thực hiện bỏ phiếu điện tử:\n\n- Trường hợp Đại biểu không thực hiện hết các vấn đề biểu quyết, bầu cử theo nội dung chương\n\ntrình Đại hội thì các vấn đề chưa được biểu quyết, bầu cử được xem như Đại biểu không tiến hành \nbỏ phiếu biểu quyết, bầu cử vấn đề đó. \n- Trong trường hợp phát sinh các vấn đề ngoài chương trình đại hội đã gửi, Đại biểu có thể biểu",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 31. Cách thức bỏ phiếu trực tuyến",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 455,
+  "output_tokens": 438,
+  "total_tokens": 893,
+  "ttft_ms": 16697.2,
+  "generation_time_ms": 16697.2,
+  "total_latency_ms": 16697.2,
+  "generated_answer": "Cách thức bỏ phiếu biểu quyết trực tuyến được thực hiện như sau:\n\n- Đại biểu chọn lựa một trong ba phương án biểu quyết: Tán thành, Không tán thành hoặc Không ý kiến với mỗi vấn đề được đưa ra biểu quyết tại Đại hội đã được cài đặt tại hệ thống bỏ phiếu điện tử.\n- Sau đó, Đại biểu tiến hành xác nhận biểu quyết để hệ thống bỏ phiếu điện tử ghi nhận kết quả.\n- Trường hợp Đại biểu không thực hiện hết các vấn đề biểu quyết, bầu cử theo nội dung chương trình Đại hội thì các vấn đề chưa được biểu quyết, bầu cử được xem như Đại biểu không tiến hành bỏ phiếu biểu quyết, bầu cử vấn đề đó.\n- Trong trường hợp phát sinh các vấn đề ngoài chương trình đại hội đã gửi, Đại biểu có thể biểu quyết, bầu cử bổ sung. Nếu Đại biểu không thực hiện biểu quyết, bầu cử với những vấn đề phát sinh thì xem như Đại biểu không tiến hành bỏ phiếu biểu quyết, bầu cử vấn đề phát sinh đó.\n- Đại biểu có thể thay đổi kết quả biểu quyết (nhưng không thể hủy kết quả biểu quyết), bao gồm cả kết quả biểu quyết bổ sung những vấn đề phát sinh ngoài chương trình Đại hội. Hệ thống trực tuyến chỉ ghi nhận kiểm phiếu đối với kết quả biểu quyết cuối cùng tại thời điểm kết thúc bỏ phiếu điện tử của từng đợt kiểm phiếu được quy định trong quy chế làm việc của đại hội.\n- Thời gian bỏ phiếu điện tử được quy định cụ thể trong quy chế làm việc tại đại hội. Đại biểu có thể truy cập hệ thống bỏ phiếu điện tử và thực hiện bỏ phiếu 24 giờ trong ngày và 07 ngày trong tuần trừ trường hợp bảo trì hệ thống hoặc lý do khác nằm ngoài tầm kiểm soát của Công ty. Kết thúc thời gian bỏ phiếu, hệ thống không ghi nhận thêm kết quả bỏ phiếu điện tử từ Đại biểu.\n\nCăn cứ: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 31. Cách thức bỏ phiếu trực tuyến (Trang 25, 26)",
+  "rewritten_query": "Cách thức bỏ phiếu biểu quyết trực tuyến thực hiện như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 32. Cách thức kiểm phiếu trực tuyến",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.826
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 31. Cách thức bỏ phiếu trực tuyến",
+      "page_number": 25,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7495
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 13. Cách thức bỏ phiếu biểu quyết > 1. Nguyên tắc chung",
+      "page_number": 16,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7453
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 31. Cách thức bỏ phiếu trực tuyến",
+      "page_number": 25,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7411
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 13. Cách thức bỏ phiếu biểu quyết > 2. Các hình thức bỏ phiếu biểu quyết",
+      "page_number": 17,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6989
+    }
+  ],
+  "error": null
+}

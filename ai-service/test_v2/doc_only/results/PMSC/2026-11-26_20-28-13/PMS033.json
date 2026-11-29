@@ -1,0 +1,70 @@
+{
+  "id": "PMS033",
+  "question": "HĐQT không được lấy ý kiến cổ đông bằng văn bản trong các trường hợp nào?",
+  "golden_answer": "HĐQT không được lấy ý kiến cổ đông bằng văn bản các vấn đề khác trừ những trường hợp quy định tại Khoản 1 Điều 22 Điều lệ Công ty và Điều 21 quy chế này.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản (Bảng biểu)",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 478,
+  "output_tokens": 279,
+  "total_tokens": 757,
+  "ttft_ms": 4557.5,
+  "generation_time_ms": 4557.5,
+  "total_latency_ms": 4557.5,
+  "generated_answer": "Hội đồng quản trị (HĐQT) không được lấy ý kiến cổ đông bằng văn bản đối với các vấn đề khác trừ những trường hợp quy định tại Khoản 1 Điều 22 Điều lệ Công ty và Điều 21 quy chế này. Đồng thời, HĐQT không được lấy ý kiến cổ đông bằng văn bản các vấn đề được quy định tại các điểm c, d, đ, e, g, h, i, j, k (cụ thể gồm: loại cổ phần và tổng số cổ phần của từng loại; bầu, miễn nhiệm, bãi nhiệm thành viên HĐQT và Ban kiểm soát; quyết định đầu tư hoặc bán số tài sản có giá trị bằng hoặc lớn hơn 35% tổng giá trị tài sản được ghi trong báo cáo tài chính gần nhất của công ty; thông qua báo cáo tài chính hằng năm; tổ chức lại, giải thể công ty; thay đổi ngành, nghề và lĩnh vực kinh doanh; thay đổi cơ cấu tổ chức quản lý công ty; phê duyệt, bổ sung, sửa đổi Quy chế nội bộ về quản trị công ty, Quy chế hoạt động Hội đồng quản trị, Quy chế hoạt động Ban kiểm soát; các vấn đề khác khi xét thấy cần thiết vì lợi ích của Công ty).\n\nCăn cứ:\n- Tài liệu: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 21) > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản (Bảng biểu và nội dung chi tiết).",
+  "rewritten_query": "HĐQT không được lấy ý kiến cổ đông bằng văn bản trong các trường hợp nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản (Bảng biểu)",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.8709
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8465
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8429
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 6. Lưu tài liệu:",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7609
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7515
+    }
+  ],
+  "error": null
+}

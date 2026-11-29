@@ -1,0 +1,70 @@
+{
+  "id": "PMS080",
+  "question": "Công ty phải công bố thông tin liên quan đến các ứng cử viên Hội đồng quản trị tối thiểu bao nhiêu ngày trước ngày khai mạc họp Đại hội đồng cổ đông?",
+  "golden_answer": "Trường hợp đã xác định được ứng cử viên Hội đồng quản trị, công ty phải công bố thông tin liên quan đến các ứng cử viên tối thiểu 10 ngày trước ngày khai mạc họp Đại hội đồng cổ đông trên trang thông tin điện tử của công ty để cổ đông có thể tìm hiểu về các ứng cử viên này trước khi bỏ phiếu, ứng cử viên Hội đồng quản trị phải có cam kết bằng văn bản về tính trung thực, chính xác của các thông tin cá nhân được công bố và phải cam kết thực hiện nhiệm vụ một cách trung thực, cẩn trọng và vì lợi ích cao nhất của công ty nếu được bầu làm thành viên Hội đồng quản trị.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 54. Cách thức giới thiệu ứng viên thành viên Hội đồng quản trị",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 565,
+  "output_tokens": 66,
+  "total_tokens": 631,
+  "ttft_ms": 15609.0,
+  "generation_time_ms": 15609.0,
+  "total_latency_ms": 15609.0,
+  "generated_answer": "- Công ty phải công bố thông tin liên quan đến các ứng cử viên Hội đồng quản trị tối thiểu **10 ngày** trước ngày khai mạc họp Đại hội đồng cổ đông trên trang thông tin điện tử của công ty.\n\n- Căn cứ: Điều 54, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 31).",
+  "rewritten_query": "Công ty phải công bố thông tin liên quan đến các ứng cử viên Hội đồng quản trị tối thiểu bao nhiêu ngày trước ngày khai mạc họp Đại hội đồng cổ đông?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 54. Cách thức giới thiệu ứng viên thành viên Hội đồng quản trị",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8757
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.822
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8102
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.808
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 5. Lập Danh sách cổ đông có quyền dự họp và thông báo về việc chốt danh sách cổ đông có",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7642
+    }
+  ],
+  "error": null
+}

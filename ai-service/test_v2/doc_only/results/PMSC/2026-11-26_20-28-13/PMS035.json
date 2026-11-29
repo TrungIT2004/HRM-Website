@@ -1,0 +1,70 @@
+{
+  "id": "PMS035",
+  "question": "Biên bản kiểm phiếu và nghị quyết phải được gửi đến các cổ đông trong thời hạn bao nhiêu ngày?",
+  "golden_answer": "a. \nBiên bản kiểm phiếu và nghị quyết phải được gửi đến các cổ đông trong thời hạn 15 ngày, kể từ \nngày kết thúc kiểm phiếu. Việc gửi biên bản kiểm phiếu và nghị quyết có thể thay thế bằng việc \nđăng tải trên trang thông tin điện tử của Công ty trong thời hạn 24 giờ, kể từ thời điểm kết thúc \nkiểm phiếu.\n\nb. Nghị quyết được thông qua theo hình thức lấy ý kiến cổ đông bằng văn bản có giá trị như nghị\n\nquyết được thông qua tại cuộc họp Đại hội đồng cổ đông.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 5. Nghị quyết và Biên bản kiểm phiếu",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 515,
+  "output_tokens": 110,
+  "total_tokens": 625,
+  "ttft_ms": 4565.5,
+  "generation_time_ms": 4565.5,
+  "total_latency_ms": 4565.5,
+  "generated_answer": "Biên bản kiểm phiếu và nghị quyết phải được gửi đến các cổ đông trong thời hạn **15 ngày**, kể từ ngày kết thúc kiểm phiếu. \n\n*(Lưu ý: Việc gửi biên bản kiểm phiếu và nghị quyết có thể thay thế bằng việc đăng tải trên trang thông tin điện tử của Công ty trong thời hạn 24 giờ, kể từ thời điểm kết thúc kiểm phiếu).*\n\n**Căn cứ:** \n- Tài liệu: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 22)\n- Chương 2 – Đại hội đồng cổ đông > Điều 23 (Khoản 5.a)",
+  "rewritten_query": "Biên bản kiểm phiếu và nghị quyết phải được gửi đến các cổ đông trong thời hạn bao nhiêu ngày?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8478
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 5. Nghị quyết và Biên bản kiểm phiếu",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8351
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 6. Lưu tài liệu:",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7368
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 18. Cách thức phản đối quyết định của Đại hội đồng cổ đông",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7318
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7248
+    }
+  ],
+  "error": null
+}

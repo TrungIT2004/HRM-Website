@@ -1,0 +1,70 @@
+{
+  "id": "PMS023",
+  "question": "Đại hội đồng cổ đông thông qua nghị quyết bằng những hình thức nào?",
+  "golden_answer": "Trang 15\n\n1. Đại hội đồng cổ đông thông qua nghị quyết thuộc thẩm quyền bằng hình thức biểu quyết tại cuộc \nhọp, lấy ý kiến bằng văn bản và các hình thức khác theo quy định của pháp luật hiện hành.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 10. Hình thức thông qua nghị quyết Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 512,
+  "output_tokens": 81,
+  "total_tokens": 593,
+  "ttft_ms": 6673.7,
+  "generation_time_ms": 6673.7,
+  "total_latency_ms": 6673.7,
+  "generated_answer": "Đại hội đồng cổ đông thông qua nghị quyết bằng các hình thức sau:\n- Biểu quyết tại cuộc họp, lấy ý kiến bằng văn bản và các hình thức khác theo quy định của pháp luật hiện hành.\n- Bỏ phiếu điện tử (đối với Đại hội đồng cổ đông trực tuyến).\n\n*(Căn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf - Điều 10 Chương 2 và Điều 30 Chương 2)*",
+  "rewritten_query": "Đại hội đồng cổ đông thông qua nghị quyết bằng những hình thức nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 10. Hình thức thông qua nghị quyết Đại hội đồng cổ đông",
+      "page_number": 15,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.9094
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 30. Hình thức thông qua Nghị quyết của Đại hội đồng cổ đông trực tuyến",
+      "page_number": 25,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8797
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 5. Nghị quyết và Biên bản kiểm phiếu",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7687
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 6. Lưu tài liệu:",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7547
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7454
+    }
+  ],
+  "error": null
+}

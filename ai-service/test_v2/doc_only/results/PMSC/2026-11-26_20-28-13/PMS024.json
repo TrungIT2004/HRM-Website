@@ -1,0 +1,70 @@
+{
+  "id": "PMS024",
+  "question": "Những nội dung nào được thông qua tại Đại hội đồng cổ đông?",
+  "golden_answer": "(Căn cứ quy định tại Điều 167 Luật doanh nghiệp số 59/2020/QH14; Điều 15 Điều lệ công ty)\na. Thông qua định hướng phát triển của Công ty;\nb. Xem xét, xử lý vi phạm của thành viên Hội đồng quản trị, thành viên Ban kiểm soát gây thiệt hại cho Công ty và cổ đông Công ty;\nc. Phê duyệt danh sách công ty kiểm toán được chấp thuận; quyết định công ty kiểm toán được chấp thuận thực hiện kiểm tra hoạt động của Công ty, bãi miễn kiểm toán viên được chấp thuận khi xét thấy cần thiết;\nd. Kế hoạch kinh doanh hằng năm của Công ty;\ne. Báo cáo tài chính hằng năm đã được kiểm toán;\nf. Báo cáo của Hội đồng quản trị về quản trị và kết quả hoạt động của Hội đồng quản trị và từng thành viên Hội đồng quản trị;\ng. Báo cáo của Ban kiểm soát về kết quả kinh doanh của Công ty, kết quả hoạt động của Hội đồng quản trị, Giám đốc;\nh. Báo cáo tự đánh giá kết quả hoạt động của Ban kiểm soát và thành viên Ban kiểm soát;\ni. Mức cổ tức đối với mỗi cổ phần của từng loại;\nj. Số lượng thành viên Hội đồng quản trị, Ban kiểm soát;\nk. Bầu, miễn nhiệm, bãi nhiệm thành viên Hội đồng quản trị, thành viên Ban kiểm soát;\nl. Quyết định ngân sách hoặc tổng mức thù lao, thưởng và lợi ích khác đối với Hội đồng quản trị, Ban kiểm soát;\nm. Phê duyệt danh sách công ty kiểm toán được chấp thuận; quyết định công ty kiểm toán được chấp thuận thực hiện kiểm tra các hoạt động của công ty khi xét thấy cần thiết;\nn. Bổ sung và sửa đổi Điều lệ công ty;\no. Loại cổ phần và số lượng cổ phần mới được phát hành đối với mỗi loại cổ phần và việc chuyển nhượng cổ phần của thành viên sáng lập trong vòng 03 năm đầu tiên kể từ ngày thành lập;\np. Chia, tách, hợp nhất, sáp nhập hoặc chuyển đổi Công ty;\nq. Tổ chức lại và giải thể (thanh lý) Công ty và chỉ định người thanh lý;\nr. Quyết định đầu tư hoặc bán số tài sản có giá trị từ [35%] tổng giá trị tài sản trở lên được ghi trong Báo cáo tài chính gần nhất của Công ty;\ns. Quyết định mua lại trên 10% tổng số cổ phần đã bán của mỗi loại;\nt. Công ty ký kết hợp đồng, giao dịch với những đối tượng được quy định tại khoản 1 Điều 167 Luật Doanh nghiệp với giá trị bằng hoặc lớn hơn 35% tổng giá trị tài sản của Công ty được ghi trong báo cáo tài chính gần nhất;\nu. Chấp thuận các giao dịch quy định tại khoản 4 Điều 293 Nghị định số 155/2020/NĐ-CP ngày 31 tháng 12 năm 2020 của Chính phủ quy định chi tiết thi hành một số điều của Luật Chứng khoán;\nv. Phê duyệt, bổ sung, sửa đổi Quy chế nội bộ về quản trị công ty, Quy chế hoạt động Hội đồng quản trị, Quy chế hoạt động Ban kiểm soát;\nw. Các vấn đề khác theo quy định của pháp luật và Điều lệ công ty.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 465,
+  "output_tokens": 640,
+  "total_tokens": 1105,
+  "ttft_ms": 9085.3,
+  "generation_time_ms": 9085.3,
+  "total_latency_ms": 9085.3,
+  "generated_answer": "Các nội dung được thông qua tại Đại hội đồng cổ đông bao gồm:\n\n- Thông qua định hướng phát triển của Công ty.\n- Xem xét, xử lý vi phạm của thành viên Hội đồng quản trị, thành viên Ban kiểm soát gây thiệt hại cho Công ty và cổ đông Công ty.\n- Phê duyệt danh sách công ty kiểm toán được chấp thuận; quyết định công ty kiểm toán được chấp thuận thực hiện kiểm tra hoạt động của Công ty, bãi miễn kiểm toán viên được chấp thuận khi xét thấy cần thiết.\n- Kế hoạch kinh doanh hằng năm của Công ty.\n- Báo cáo tài chính hằng năm đã được kiểm toán.\n- Báo cáo của Hội đồng quản trị về quản trị và kết quả hoạt động của Hội đồng quản trị và từng thành viên Hội đồng quản trị.\n- Báo cáo của Ban kiểm soát về kết quả kinh doanh của Công ty, kết quả hoạt động của Hội đồng quản trị, Giám đốc.\n- Báo cáo tự đánh giá kết quả hoạt động của Ban kiểm soát và thành viên Ban kiểm soát.\n- Mức cổ tức đối với mỗi cổ phần của từng loại.\n- Số lượng thành viên Hội đồng quản trị, Ban kiểm soát.\n- Bầu, miễn nhiệm, bãi nhiệm thành viên Hội đồng quản trị, thành viên Ban kiểm soát.\n- Quyết định ngân sách hoặc tổng mức thù lao, thưởng và lợi ích khác đối với Hội đồng quản trị, Ban kiểm soát.\n- Thuận thực hiện kiểm tra các hoạt động của công ty khi xét thấy cần thiết.\n- Bổ sung và sửa đổi Điều lệ công ty.\n- Loại cổ phần và số lượng cổ phần mới được phát hành đối với mỗi loại cổ phần và việc chuyển nhượng cổ phần của thành viên sáng lập trong vòng 03 năm đầu tiên kể từ ngày thành lập.\n- Chia, tách, hợp nhất, sáp nhập hoặc chuyển đổi Công ty.\n- Tổ chức lại và giải thể (thanh lý) Công ty và chỉ định người thanh lý.\n- Quyết định đầu tư hoặc bán số tài sản có giá trị từ 35% tổng giá trị tài sản trở lên được ghi trong Báo cáo tài chính gần nhất của Công ty.\n- Quyết định mua lại trên 10% tổng số cổ phần đã bán của mỗi loại.\n- Công ty ký kết hợp đồng, giao dịch với những đối tượng được quy định tại khoản 1 Điều 167 Luật Doanh nghiệp với giá trị bằng hoặc lớn hơn 35% tổng giá trị tài sản của Công ty được ghi trong báo cáo tài chính gần nhất.\n- Chấp thuận các giao dịch quy định tại khoản 4 Điều 293 Nghị định số 155/2020/NĐ-CP ngày 31 tháng 12 năm 2020 của Chính phủ quy định chi tiết thi hành một số điều của Luật Chứng khoán.\n- Phê duyệt, bổ sung, sửa đổi Quy chế nội bộ về quản trị công ty, Quy chế hoạt động Hội đồng quản trị, Quy chế hoạt động Ban kiểm soát.\n- Các vấn đề khác theo quy định của pháp luật và Điều lệ công ty.\n\nNguồn căn cứ: [TÀI LIỆU 1], [TÀI LIỆU 2] - Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông, Chương 2, QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Những nội dung nào được thông qua tại Đại hội đồng cổ đông?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông",
+      "page_number": 15,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7164
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông",
+      "page_number": 15,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6923
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 12. Biểu quyết thông qua các vấn đề tại đại hội > 1. Nguyên tắc chung",
+      "page_number": 16,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6597
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6352
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 18,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6314
+    }
+  ],
+  "error": null
+}

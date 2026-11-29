@@ -1,0 +1,70 @@
+{
+  "id": "PMS098",
+  "question": "Cuộc họp Đại hội đồng cổ đông lần thứ ba được tiến hành không phụ thuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp?",
+  "golden_answer": "(Căn cứ quy định tại Điều 19 Điều lệ công ty)\n\n1. Cuộc họp Đại hội đồng cổ đông được tiến hành khi có số cổ đông dự họp đại diện đại diện \ntrên [50%] tổng số cổ phần có quyền biểu quyết .\n\n2. Trường hợp cuộc họp lần thứ nhất không đủ điều kiện tiến hành theo quy định tại khoản 1 \nĐiều này thì thông báo mời họp lần thứ hai được gửi trong thời hạn [30 ngày], kể từ ngày dự \nđịnh họp lần thứ nhất. Cuộc họp Đại hội đồng cổ đông lần thứ hai được tiến hành khi có số cổ \nđông dự họp đại diện từ [33%] tổng số cổ phần có quyền biểu quyết trở lên.\n\n3. Trường hợp cuộc họp lần thứ hai không đủ điều kiện tiến hành theo quy định tại khoản 2 \nĐiều này thì thông báo mời họp lần thứ ba phải được gửi trong thời hạn [20] ngày kể từ ngày \ndự định họp lần thứ hai. Cuộc họp Đại hội đồng cổ đông lần thứ ba được tiến hành không phụ \nthuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 490,
+  "output_tokens": 76,
+  "total_tokens": 566,
+  "ttft_ms": 17122.7,
+  "generation_time_ms": 17122.7,
+  "total_latency_ms": 17122.7,
+  "generated_answer": "Đúng vậy. Cuộc họp Đại hội đồng cổ đông lần thứ ba được tiến hành không phụ thuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp.\n\nCăn cứ: [TÀI LIỆU 1] - QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 14) > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông (Khoản 3).",
+  "rewritten_query": "Cuộc họp Đại hội đồng cổ đông lần thứ ba được tiến hành không phụ thuộc vào tổng số phiếu biểu quyết của các cổ đông dự họp có đúng không?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 9. Các điều kiện tiến hành họp Đại hội đồng cổ đông",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8153
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7432
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7406
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 19. Lập Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7383
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7236
+    }
+  ],
+  "error": null
+}

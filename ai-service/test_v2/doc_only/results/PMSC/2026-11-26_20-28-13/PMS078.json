@@ -1,0 +1,70 @@
+{
+  "id": "PMS078",
+  "question": "Quy chế này có hiệu lực thi hành kể từ khi nào?",
+  "golden_answer": "1. Quy chế này gồm 08 Chương, 99 Điều, được Đại hội đồng cổ đông Công ty Cổ phần Cơ khí Xăng \ndầu  nhất trí thông qua ngày 15 tháng 04 năm 2021 và cùng chấp thuận hiệu lực toàn văn của quy \nđịnh này.",
+  "category": "hieu_luc",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 8 - NGÀY HIỆU LỰC > Điều 99. Ngày hiệu lực",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 465,
+  "output_tokens": 244,
+  "total_tokens": 709,
+  "ttft_ms": 5334.1,
+  "generation_time_ms": 5334.1,
+  "total_latency_ms": 5334.1,
+  "generated_answer": "Tùy thuộc vào quy chế hoặc văn bản cụ thể được đề cập, hiệu lực thi hành được quy định như sau:\n\n* **Đối với Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT (Quyết định số 917/QĐ-ACT):**\n  - Quy định có hiệu lực kể từ ngày ký (ngày 08 tháng 9 năm 2025) và thay thế tất cả các quy định cũ (nếu có) liên quan đến phân quyền và nguyên tắc sử dụng phương tiện vận chuyển.\n  - Được xem xét, cập nhật định kỳ 6 tháng/lần hoặc theo chỉ đạo của Tổng Giám đốc.\n\n* **Đối với Quy chế Quản trị của Công ty Cổ phần Cơ khí Xăng dầu (Petrolimex - PMSC):**\n  - Quy chế gồm 08 Chương, 99 Điều, được Đại hội đồng cổ đông nhất trí thông qua và có hiệu lực toàn văn ngày 15 tháng 04 năm 2021.\n\n* **Căn cứ trích dẫn:** \n  - Điều 6 Quy định ban hành kèm theo Quyết định số 917/QĐ-ACT; Điều 1, Điều 2 Quyết định số 917/QĐ-ACT của Công ty Cổ phần Viễn thông ACT.\n  - Điều 99, Chương 8 - Quy chế Quản trị Công ty Cổ phần Cơ khí Xăng dầu (Petrolimex - PMSC).",
+  "rewritten_query": "Quy chế này có hiệu lực thi hành kể từ khi nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "breadcrumb": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "page_number": null,
+      "file_url": "/api/ai/documents/9424926e-5fb2-47b3-a877-54d07c1ae9e8/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7682
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 8 - NGÀY HIỆU LỰC > Điều 99. Ngày hiệu lực",
+      "page_number": 52,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8534
+    },
+    {
+      "document_name": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "breadcrumb": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "page_number": 1,
+      "file_url": "/api/ai/documents/9424926e-5fb2-47b3-a877-54d07c1ae9e8/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7299
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương VIII > Điều 121. Hiệu lực của nội quy lao động",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7513
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương XVII > Điều 220. Hiệu lực thi hành",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7375
+    }
+  ],
+  "error": null
+}

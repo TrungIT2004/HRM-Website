@@ -1,0 +1,70 @@
+{
+  "id": "PMS085",
+  "question": "Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông trực tuyến thực hiện theo quy định tại Điều nào?",
+  "golden_answer": "Thực hiện theo quy định tại Điều 20 Quy chế này.\n\nIV. QUY ĐỊNH ĐỐI VỚI ĐẠI HỘI ĐỒNG CỔ ĐÔNG THÔNG QUA NGHỊ QUYẾT BẰNG\n\nHÌNH THỨC HỘI NGHỊ TRỰC TIẾP KẾT HỢP VỚI TRỰC TUYẾN",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 35. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 515,
+  "output_tokens": 46,
+  "total_tokens": 561,
+  "ttft_ms": 3670.0,
+  "generation_time_ms": 3670.0,
+  "total_latency_ms": 3670.0,
+  "generated_answer": "Việc công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông trực tuyến thực hiện theo quy định tại Điều 20 Quy chế này.\n\nCăn cứ: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 26, Điều 35).",
+  "rewritten_query": "Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông trực tuyến thực hiện theo quy định tại Điều nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG ----------------------------------------------------------------------8 > Điều 35. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông -------------------------------------------- 26",
+      "page_number": 3,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.88
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 35. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8679
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 24. Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8233
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 34. Lập biên bản họp Đại hội đồng cổ đông",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7976
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 20. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7868
+    }
+  ],
+  "error": null
+}

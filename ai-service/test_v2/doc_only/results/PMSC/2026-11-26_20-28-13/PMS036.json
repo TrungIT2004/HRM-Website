@@ -1,0 +1,70 @@
+{
+  "id": "PMS036",
+  "question": "Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến thực hiện theo quy định tại Điều nào?",
+  "golden_answer": "Thực hiện theo quy định tại Điều 6 Quy chế này.\n\nLưu ý: Phiếu biểu quyết/ bầu cử không cần gửi kèm thông báo mời họp.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 24. Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 484,
+  "output_tokens": 48,
+  "total_tokens": 532,
+  "ttft_ms": 149036.4,
+  "generation_time_ms": 149036.4,
+  "total_latency_ms": 149036.4,
+  "generated_answer": "Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến được thực hiện theo quy định tại Điều 6 của Quy chế quản trị (theo Điều 24).\n\nCăn cứ: Điều 24 và Điều 6, QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến thực hiện theo quy định tại Điều nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 24. Thông báo triệu tập họp Đại hội đồng cổ đông trực tuyến",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8708
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8036
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 34. Lập biên bản họp Đại hội đồng cổ đông",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7691
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 27. Việc ủy quyền cho người đại diện dự họp Đại hội đồng cổ đông trực tuyến",
+      "page_number": 24,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7413
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 26. Cung cấp thông tin đăng nhập và thực hiện bỏ phiếu điện tử",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7044
+    }
+  ],
+  "error": null
+}

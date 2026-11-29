@@ -1,0 +1,70 @@
+{
+  "id": "PMS051",
+  "question": "Số lượng cuộc họp HĐQT tối thiểu theo tháng/quý/năm là bao nhiêu?",
+  "golden_answer": "(Căn cứ quy định tại Điều 157 Luật doanh nghiệp số 59/2020/QH14; Điều 30 Điều lệ công ty)\n\n1. Chủ tịch Hội đồng quản trị được bầu trong cuộc họp đầu tiên của Hội đồng quản trị trong thời hạn \n07 ngày làm việc kể từ ngày kết thúc bầu cử Hội đồng quản trị đó. Cuộc họp này do thành viên có \nsố phiếu bầu cao nhất hoặc tỷ lệ phiếu bầu cao nhất triệu tập và chủ trì. Trường hợp có nhiều hơn \nmột thành viên có số phiếu bầu hoặc tỷ lệ phiếu bầu cao nhất và ngang nhau thì các thành viên bầu \ntheo nguyên tắc đa số để chọn 01 người trong số họ triệu tập họp Hội đồng quản trị. \n2. Hội đồng quản trị họp ít nhất mỗi quý một lần và có thể họp bất thường.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 57. Số lượng cuộc họp tối thiểu theo tháng/quý/năm",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 479,
+  "output_tokens": 56,
+  "total_tokens": 535,
+  "ttft_ms": 6432.0,
+  "generation_time_ms": 6432.0,
+  "total_latency_ms": 6432.0,
+  "generated_answer": "Số lượng cuộc họp Hội đồng quản trị tối thiểu là:\n- Hội đồng quản trị họp ít nhất mỗi quý một lần và có thể họp bất thường.\n\n*Căn cứ: [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 57.*",
+  "rewritten_query": "Số lượng cuộc họp HĐQT tối thiểu theo tháng/quý/năm là bao nhiêu?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 57. Số lượng cuộc họp tối thiểu theo tháng/quý/năm",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8084
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông > 2. Thẩm quyền triệu tập Đại hội đồng cổ đông bất thường:",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7369
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 3. Cơ cấu thành viên HĐQT như sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7355
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 60. Điều kiện tổ chức họp Hội đồng quản trị",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7232
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 67. Các tiểu ban trực thuộc HĐQT",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7031
+    }
+  ],
+  "error": null
+}

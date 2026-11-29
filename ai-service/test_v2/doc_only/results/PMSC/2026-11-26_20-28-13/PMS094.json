@@ -1,0 +1,70 @@
+{
+  "id": "PMS094",
+  "question": "Ban kiểm soát có quyền đề nghị triệu tập họp HĐQT trong những trường hợp nào?",
+  "golden_answer": "a. Ban kiểm soát có thể đề nghị triệu tập họp HĐQT trong các trường hợp sau:\n\n- \nKhi có yêu cầu của cổ đông/nhóm cổ đông theo quy định tại khoản 2 Điều 115 của Luật \ndoanh nghiệp.\n\n- \nKhi xét thấy quyền tiếp cận các thông tin và tài liệu liên quan đến tình hình hoạt động của \ncông ty của Kiểm soát viên không được thực hiện đầy đủ theo pháp luật hiện hành và Điều lệ \ncông ty;\n\n- \nKhi phát hiện hành vi vi phạm pháp luật hoặc vi phạm Điều lệ công ty của thành viên HĐQT, \nGiám đốc và người điều hành doanh nghiệp khác sau khi đã thực hiện thông báo bằng văn bản \nvới HĐQT theo quy định tại Khoản 1 Điều 38 Điều lệ công ty nhưng người có hành vi vi \nphạm chưa chấm dứt vi phạm hoặc có giải pháp khắc phục hậu quả;\n\nb. Giám đốc có thể đề nghị triệu tập họp HĐQT trong các trường hợp sau:\n\n- \nKhi xét thấy các quyền của Giám đốc theo quy định tại Điều 35 Điều lệ công ty không được \nthực thi;\n\n- \nKhi phát hiện hành vi vi phạm pháp luật hoặc vi phạm Điều lệ công ty của những người điều \nhành doanh nghiệp khác sau khi đã thực hiện thông báo bằng văn bản với HĐQT nhưng \nngười có hành vi vi phạm chưa chấm dứt vi phạm hoặc có giải pháp khắc phục hậu quả;",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 1. Các trường hợp đề nghị triệu tập họp HĐQT",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 529,
+  "output_tokens": 195,
+  "total_tokens": 724,
+  "ttft_ms": 12847.6,
+  "generation_time_ms": 12847.6,
+  "total_latency_ms": 12847.6,
+  "generated_answer": "Ban kiểm soát có thể đề nghị triệu tập họp Hội đồng quản trị (HĐQT) trong các trường hợp sau:\n\n- Khi có yêu cầu của cổ đông/nhóm cổ đông theo quy định tại khoản 2 Điều 115 của Luật doanh nghiệp.\n- Khi xét thấy quyền tiếp cận các thông tin và tài liệu liên quan đến tình hình hoạt động của công ty của Kiểm soát viên không được thực hiện đầy đủ theo pháp luật hiện hành và Điều lệ công ty.\n- Khi phát hiện hành vi vi phạm pháp luật hoặc vi phạm Điều lệ công ty của thành viên HĐQT, Giám đốc và người điều hành doanh nghiệp khác sau khi đã thực hiện thông báo bằng văn bản với HĐQT theo quy định tại Khoản 1 Điều 38 Điều lệ công ty nhưng người có hành vi vi phạm chưa chấm dứt vi phạm hoặc có giải pháp khắc phục hậu quả.\n\nCăn cứ: Điều 89, Chương 6, QuyCheQuanTri-Petrolimex-PMSC.pdf.",
+  "rewritten_query": "Ban kiểm soát có quyền đề nghị triệu tập họp HĐQT trong những trường hợp nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 1. Các trường hợp đề nghị triệu tập họp HĐQT",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.9347
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC ---------------------------------------------------------------------- 45 > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc --------------------------------------- 45",
+      "page_number": 5,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8704
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8326
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 58. Các trường hợp phải triệu tập họp Hội đồng quản trị bất thường",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.829
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 3. Thẩm quyền triệu tập Đại hội đồng cổ đông > 2. Thẩm quyền triệu tập Đại hội đồng cổ đông bất thường:",
+      "page_number": 8,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8247
+    }
+  ],
+  "error": null
+}

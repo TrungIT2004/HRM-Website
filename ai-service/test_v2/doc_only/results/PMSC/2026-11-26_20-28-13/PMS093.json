@@ -1,0 +1,70 @@
+{
+  "id": "PMS093",
+  "question": "Thành viên HĐQT, Kiểm soát viên, người điều hành khi vi phạm sẽ bị xử lý như thế nào?",
+  "golden_answer": "Trang 51\n\n3. Thành viên HĐQT, Kiểm soát viên, người điều hành doanh nghiệp khi thực hiện nhiệm vụ \nmà có hành vi vi phạm quy định pháp luật hoặc quy định của Công ty thì tuỳ theo mức độ vi \nphạm mà bị xử lý kỷ luật, vi phạm hành chính hoặc truy cứu trách nhiệm hình sự theo quy \nđịnh của pháp luật và Điều lệ công ty. Trường hợp gây thiệt hại đến lợi ích của Công ty, cổ \nđông hoặc người khác sẽ phải bồi thường theo quy định của pháp luật.",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 97. Kỷ luật",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 512,
+  "output_tokens": 237,
+  "total_tokens": 749,
+  "ttft_ms": 22904.3,
+  "generation_time_ms": 22904.3,
+  "total_latency_ms": 22904.3,
+  "generated_answer": "Thành viên Hội đồng quản trị (HĐQT), Kiểm soát viên, người điều hành doanh nghiệp khi vi phạm quy định pháp luật hoặc quy định của Công ty sẽ bị xử lý như sau:\n\n- **Hình thức xử lý kỷ luật:** Tùy theo mức độ vi phạm mà bị xử lý kỷ luật (với hình thức kỷ luật cao nhất là bãi nhiệm, cách chức do HĐQT xây dựng dựa trên tính chất và mức độ vi phạm), vi phạm hành chính hoặc truy cứu trách nhiệm hình sự theo quy định của pháp luật và Điều lệ công ty.\n- **Trách nhiệm bồi thường thiệt hại:** Trường hợp gây thiệt hại đến lợi ích của Công ty, cổ đông hoặc người khác thì phải bồi thường theo quy định của pháp luật.\n- **Trách nhiệm cá nhân:** Thành viên HĐQT, Kiểm soát viên, người điều hành doanh nghiệp không hoàn thành nhiệm vụ của mình so với yêu cầu với sự trung thực, siêng năng, cẩn trọng sẽ phải chịu trách nhiệm cá nhân về những thiệt hại do mình gây ra.\n\nCăn cứ: Điều 97 (Kỷ luật) - Chương 6, Quy chế Quản trị Petrolimex-PMSC (Trang 50 - 51).",
+  "rewritten_query": "Thành viên HĐQT, Kiểm soát viên, người điều hành khi vi phạm sẽ bị xử lý như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 97. Kỷ luật",
+      "page_number": 51,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8799
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 97. Kỷ luật",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8212
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 1. Phối hợp hoạt động giữa BKS và HĐQT:",
+      "page_number": 48,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7901
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC ---------------------------------------------------------------------- 45 > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao ------- 46",
+      "page_number": 5,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7897
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 1. Các trường hợp đề nghị triệu tập họp HĐQT",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7549
+    }
+  ],
+  "error": null
+}

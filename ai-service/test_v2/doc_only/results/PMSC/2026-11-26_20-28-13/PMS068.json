@@ -1,0 +1,70 @@
+{
+  "id": "PMS068",
+  "question": "Tiền lương và lợi ích khác của Giám đốc được HĐQT quyết định dựa trên gì?",
+  "golden_answer": "(Căn cứ Khoản 2, Khoản 3 Điều 34 Điều lệ công ty)\n\n1. Giám đốc được trả lương và thưởng. Tiền lương và thưởng của Giám đốc do Hội đồng quản trị \nquyết định. \n2. Tiền lương của người điều hành được tính vào chi phí kinh doanh của Công ty theo quy định của \npháp luật về thuế thu nhập doanh nghiệp, được thể hiện thành mục riêng trong báo cáo tài chính \nhằng năm của Công ty và phải báo cáo Đại hội đồng cổ đông tại cuộc họp thường niên.",
+  "category": "giam_doc",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 86. Tiền lương và lợi ích khác của Giám đốc",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 469,
+  "output_tokens": 95,
+  "total_tokens": 564,
+  "ttft_ms": 8117.2,
+  "generation_time_ms": 8117.2,
+  "total_latency_ms": 8117.2,
+  "generated_answer": "Căn cứ vào Quy chế quản trị của công ty, tiền lương và lợi ích khác của Giám đốc do Hội đồng quản trị quyết định. Tài liệu không nêu cụ thể Giám đốc được quyết định dựa trên tiêu chí hay căn cứ chi tiết nào ngoài thẩm quyền quyết định thuộc về Hội đồng quản trị.\n\nCăn cứ: \n- Điều 86. Tiền lương và lợi ích khác của Giám đốc, Chương 5, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 44).",
+  "rewritten_query": "Tiền lương và lợi ích khác của Giám đốc được HĐQT quyết định dựa trên gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 86. Tiền lương và lợi ích khác của Giám đốc",
+      "page_number": 44,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8352
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 81. Vai trò, trách nhiệm, quyền và nghĩa vụ của Giám đốc",
+      "page_number": 43,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7877
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 2. Những vấn đề cần xin ý kiến HĐQT:",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7717
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 96. Khen thưởng",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7673
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 95. Quy định về việc đánh giá hoạt động của Thành viên HĐQT, Kiểm soát viên, Giám",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6701
+    }
+  ],
+  "error": null
+}

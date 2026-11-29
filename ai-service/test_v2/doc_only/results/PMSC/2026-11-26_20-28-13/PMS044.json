@@ -1,0 +1,70 @@
+{
+  "id": "PMS044",
+  "question": "Cơ cấu Hội đồng quản trị phải đảm bảo tối thiểu bao nhiêu phần trăm tổng số thành viên?",
+  "golden_answer": "a. Cơ cấu Hội đồng quản trị của công ty phải đảm bảo tối thiểu 1/3 tổng số thành viên Hội đồng quản\n\ntrị là thành viên không điều hành. Công ty hạn chế tối đa thành viên Hội đồng quản trị kiêm nhiệm \nchức danh điều hành của Công ty để đảm bảo tính độc lập của Hội đồng quản trị.\n\nSố thành viên độc lập Hội đồng quản trị có tối thiểu 01 thành viên độc lập\n\nQuyền, nghĩa vụ và cách thức tổ chức và phối hợp hoạt động của các thành viên Hội đồng quản trị \nđộc lập sẽ được quy định cụ thể tại Quy chế hoạt động của Hội đồng quản trị.\n\na. Thành viên Hội đồng quản trị không còn tư cách thành viên Hội đồng quản trị trong trường hợp bị\n\nĐại hội đồng cổ đông miễn nhiệm, bãi nhiệm, thay thế theo quy định tại Điều 160 Luật Doanh \nnghiệp.\n\nb. Việc bổ nhiệm thành viên Hội đồng quản trị phải được công bố thông tin theo quy định pháp luật\n\nvề công bố thông tin trên thị trường chứng khoán.\n\nc. Thành viên Hội đồng quản trị không nhất thiết phải là cổ đông của Công ty.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 3. Cơ cấu thành viên HĐQT như sau:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 493,
+  "output_tokens": 77,
+  "total_tokens": 570,
+  "ttft_ms": 7862.8,
+  "generation_time_ms": 7862.8,
+  "total_latency_ms": 7862.8,
+  "generated_answer": "Cơ cấu Hội đồng quản trị của công ty phải đảm bảo tối thiểu **1/3 tổng số thành viên Hội đồng quản trị** là thành viên không điều hành.\n\nCăn cứ: [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 29) > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT.",
+  "rewritten_query": "Cơ cấu Hội đồng quản trị phải đảm bảo tối thiểu bao nhiêu phần trăm tổng số thành viên?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 3. Cơ cấu thành viên HĐQT như sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.863
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 1. Số lượng thành viên Hội đồng quản trị là 05 người.",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7698
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 67. Các tiểu ban trực thuộc HĐQT",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.761
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7444
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 60. Điều kiện tổ chức họp Hội đồng quản trị",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7413
+    }
+  ],
+  "error": null
+}

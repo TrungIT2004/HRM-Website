@@ -1,0 +1,70 @@
+{
+  "id": "PMS010",
+  "question": "Đoàn Chủ tọa gồm bao nhiêu người và bao gồm những ai?",
+  "golden_answer": "không quá 03 ngày làm việc kể từ ngày cuộc họp dự định khai mạc và chỉ được hoãn cuộc họp \nhoặc thay đổi địa điểm họp trong trường hợp sau đây:\n\n Địa điểm họp không có đủ chỗ ngồi thuận tiện cho tất cả người dự họp; \n Phương tiện thông tin tại địa điểm họp không bảo đảm cho cổ đông dự họp tham gia, thảo\n\nluận và biểu quyết; \n Có người dự họp cản trở, gây rối trật tự, có nguy cơ làm cho cuộc họp không được tiến hành\n\nmột cách công bằng và hợp pháp.\n\nf. Một số quyền và nghĩa vụ khác của Chủ tọa theo quy định của luật hiện hành.\n\ng. Đoàn Chủ tọa gồm 03 người, bao gồm 01 Chủ tịch và 02 Thành viên.\n\nh. Nhiệm vụ của Đoàn Chủ tọa:\n\n Điều hành các hoạt động của Đại hội đồng cổ đông Công ty theo chương trình dự kiến của\n\nHĐQT đã được Đại hội đồng cổ đông thông qua;\n\n Hướng dẫn các đại biểu và Đại hội thảo luận các nội dung có trong chương trình;\n\n Trình dự thảo, kết luận những vấn đề cần thiết để Đại hội biểu quyết;",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 476,
+  "output_tokens": 61,
+  "total_tokens": 537,
+  "ttft_ms": 5876.4,
+  "generation_time_ms": 5876.4,
+  "total_latency_ms": 5876.4,
+  "generated_answer": "Theo quy chế của công ty, Đoàn Chủ tọa gồm 03 người, bao gồm:\n- 01 Chủ tịch\n- 02 Thành viên\n\nCăn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 9, CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa).",
+  "rewritten_query": "Đoàn Chủ tọa gồm bao nhiêu người và bao gồm những ai?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7134
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa:",
+      "page_number": 9,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7111
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.683
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa:",
+      "page_number": 9,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6681
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa: (Bảng biểu)",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.6599
+    }
+  ],
+  "error": null
+}
