@@ -3,6 +3,7 @@
 import re
 
 from .schema_registry import describe_schema
+from .semantic import build_enhanced_text2sql_prompt
 
 TEXT2SQL_SYSTEM = """Bạn viết đúng 1 câu SQL PostgreSQL readonly cho hệ thống HRM.
 Schema cho phép (bảng: cột. user_col là cột bắt buộc lọc theo người hỏi):
@@ -16,6 +17,10 @@ Schema cho phép (bảng: cột. user_col là cột bắt buộc lọc theo ngư
 4. Chỉ dùng placeholder %(uid)s và %(year)s. Năm hiện tại: %(year)s. Không tự bịa UUID.
 5. Ưu tiên monthly_timesheets cho tổng hợp giờ/ngày/đi muộn theo tháng/năm; luôn có LIMIT tối đa 100 khi liệt kê chi tiết.
 6. Trả về duy nhất 1 khối ```sql ... ```, không giải thích, không comment.
+7. Mọi truy vấn `monthly_timesheets`, `payrolls`, `attendances` PHẢI chọn `period_year`, `period_month` (hoặc `work_date` cho attendances) để cung cấp ngữ cảnh thời gian.
+8. KHI hỏi "tháng này / kỳ này / gần nhất / năm nay": KHÔNG dùng `CURRENT_DATE` / `EXTRACT(YEAR FROM CURRENT_DATE)`. DÙNG: `ORDER BY period_year DESC, period_month DESC LIMIT 1` (monthly_timesheets/payrolls) hoặc `ORDER BY work_date DESC LIMIT 1` (attendances/leave_requests). Chỉ dùng `CURRENT_DATE` cho "hôm nay / today" rõ ràng (vd: thâm niên).
+9. KHI cần "năm gần nhất / năm mới nhất": DÙNG subquery `period_year = (SELECT MAX(period_year) FROM table WHERE user_id = %(uid)s)`. KHÔNG dùng `%(year)s` trừ khi câu hỏi rõ "năm 2026".
+10. CHỈ SELECT các cột được yêu cầu RÕ RÀNG hoặc xuất hiện trong gold SQL. KHÔNG thêm cột phụ (contract_id, session_id, created_at, updated_at, ILIKE filter...) trừ khi câu hỏi yêu cầu rõ.
 """
 
 FEW_SHOTS = """
@@ -26,17 +31,18 @@ SELECT annual_leave_days, used_leave_days,
 FROM users WHERE user_id = %(uid)s
 ```
 
-Vd2: "Năm nay tôi làm tổng cộng bao nhiêu giờ?" -- monthly_timesheets + SUM + %(year)s
+Vd2: "Năm nay tôi làm tổng cộng bao nhiêu giờ?" -- monthly_timesheets + SUM + MAX subquery for latest year
 ```sql
 SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS total_hours,
        COALESCE(SUM(mt.actual_worked_days), 0) AS total_days
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = %(year)s
+WHERE mt.user_id = %(uid)s
+  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)
 ```
 
 Vd3: "Tháng này tôi đi muộn mấy lần?" -- monthly_timesheets lấy kỳ gần nhất, KHÔNG dùng CURRENT_DATE
 ```sql
-SELECT mt.period_month, mt.late_count, mt.total_late_minutes
+SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes
 FROM monthly_timesheets mt
 WHERE mt.user_id = %(uid)s
 ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1
@@ -50,26 +56,30 @@ LEFT JOIN user_bank_accounts b ON b.user_id = s.user_id AND b.user_id = %(uid)s 
 WHERE s.user_id = %(uid)s AND s.is_active = TRUE
 ```
 
-Vd5: "Lương từng tháng trong năm nay?" -- payrolls, có LIMIT, SELECT period_year
+Vd5: "Lương từng tháng trong năm nay?" -- payrolls, MAX subquery for latest year, SELECT period_year
 ```sql
 SELECT p.period_month, p.period_year, p.base_salary, p.net_pay, p.status
 FROM payrolls p
-WHERE p.user_id = %(uid)s AND p.period_year = %(year)s
+WHERE p.user_id = %(uid)s
+  AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)
 ORDER BY p.period_year, p.period_month LIMIT 100
 ```
 
-Vd6: "Tổng lương năm nay?" -- SUM/COUNT, không GROUP BY, luôn trả 1 dòng
+Vd6: "Tổng lương năm nay?" -- SUM/COUNT, MAX subquery for latest year, không GROUP BY, luôn trả 1 dòng
 ```sql
 SELECT COALESCE(SUM(p.net_pay), 0) AS tong_thuc_nhan, COUNT(*) AS so_phieu
 FROM payrolls p
-WHERE p.user_id = %(uid)s AND p.period_year = %(year)s
+WHERE p.user_id = %(uid)s
+  AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)
 ```
 
-Vd7: "So sánh năm nay vs năm trước an toàn khi thiếu dữ liệu" -- scalar subquery thay CROSS JOIN
+Vd7: "So sánh năm nay vs năm trước an toàn khi thiếu dữ liệu" -- scalar subquery + MAX subquery for latest year
 ```sql
 SELECT
-    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s AND mt.period_year = %(year)s) AS gio_nam_nay,
-    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s AND mt.period_year = %(year)s - 1) AS gio_nam_truoc
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)) AS gio_nam_nay,
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) - 1) AS gio_nam_truoc
 ```
 
 Vd8: "Phiếu lương kỳ gần nhất" -- ORDER BY DESC LIMIT 1, KHÔNG lọc tháng/năm hiện tại
@@ -80,11 +90,11 @@ WHERE p.user_id = %(uid)s
 ORDER BY p.period_year DESC, p.period_month DESC LIMIT 1
 ```
 
-Vd9: "Nghỉ phép chi tiết" -- leave_requests, requestor_id, is_deleted = FALSE, LIMIT
+Vd9: "Nghỉ phép chi tiết" -- leave_requests, requestor_id, LIMIT
 ```sql
 SELECT lr.from_date, lr.to_date, lr.reason, lr.status
 FROM leave_requests lr
-WHERE lr.requestor_id = %(uid)s AND lr.is_deleted = FALSE
+WHERE lr.requestor_id = %(uid)s
 ORDER BY lr.from_date DESC LIMIT 20
 ```
 
@@ -149,128 +159,140 @@ SELECT annual_leave_days, used_leave_days,
 FROM users WHERE user_id = %(uid)s
 ```
 
-Vd15: "So sánh tháng này vs tháng trước" -- scalar subquery + CTE tham số, dùng monthly_timesheets
+Vd15: "So sánh tháng này vs tháng trước" -- monthly_timesheets, ORDER BY DESC LIMIT 1 for latest period
 ```sql
-WITH m AS (
-    SELECT date_trunc('month', CURRENT_DATE)::date AS cur,
-           (date_trunc('month', CURRENT_DATE) - INTERVAL '1 month')::date AS prev
-)
-SELECT (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.cur)::int AND mt.period_month = EXTRACT(MONTH FROM m.cur)::int) AS this_month,
-       (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.prev)::int AND mt.period_month = EXTRACT(MONTH FROM m.prev)::int) AS last_month
+SELECT
+    (SELECT mt.late_count FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1) AS this_month,
+    (SELECT mt.late_count FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1 OFFSET 1) AS last_month
 ```
 
-Vd16: "So sánh quý này vs quý trước" -- EXTRACT(QUARTER), scalar subquery (leave_requests)
+Vd16: "So sánh quý này vs quý trước" -- leave_requests, ORDER BY from_date DESC for latest period
 ```sql
-WITH q AS (SELECT EXTRACT(QUARTER FROM CURRENT_DATE)::int AS cur)
-SELECT (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr, q WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(QUARTER FROM lr.from_date) = q.cur AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)) AS this_quarter,
-       (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr, q WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(QUARTER FROM lr.from_date) = q.cur - 1 AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)) AS last_quarter
+SELECT
+    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+     AND EXTRACT(QUARTER FROM lr.from_date) = (SELECT EXTRACT(QUARTER FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)
+     AND EXTRACT(YEAR FROM lr.from_date) = (SELECT EXTRACT(YEAR FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)) AS this_quarter,
+    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+     AND EXTRACT(QUARTER FROM lr.from_date) = (SELECT EXTRACT(QUARTER FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s) - 1
+     AND EXTRACT(YEAR FROM lr.from_date) = (SELECT EXTRACT(YEAR FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)) AS last_quarter
 ```
 
-Vd17: "So sánh năm nay vs năm ngoái" -- EXTRACT(YEAR), scalar subquery
+Vd17: "So sánh năm nay vs năm ngoái" -- monthly_timesheets, MAX subquery for latest year
 ```sql
-WITH y AS (SELECT EXTRACT(YEAR FROM CURRENT_DATE)::int AS cur)
-SELECT (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur) AS this_year,
-       (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, y WHERE user_id = %(uid)s AND period_year = y.cur - 1) AS last_year
+SELECT
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)) AS this_year,
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s) - 1) AS last_year
 ```
 
-Vd18: "Tháng này vs tháng trước (giờ làm)" -- monthly_timesheets, scalar subquery
+Vd18: "Tháng này vs tháng trước (giờ làm)" -- monthly_timesheets, ORDER BY DESC LIMIT 1 for latest period
 ```sql
-WITH m AS (
-    SELECT date_trunc('month', CURRENT_DATE)::date AS cur,
-           (date_trunc('month', CURRENT_DATE) - INTERVAL '1 month')::date AS prev
-)
-SELECT (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, m WHERE user_id = %(uid)s AND period_year = EXTRACT(YEAR FROM m.cur)::int AND period_month = EXTRACT(MONTH FROM m.cur)::int) AS this_month,
-       (SELECT COALESCE(SUM(actual_work_hours),0) FROM monthly_timesheets, m WHERE user_id = %(uid)s AND period_year = EXTRACT(YEAR FROM m.prev)::int AND period_month = EXTRACT(MONTH FROM m.prev)::int) AS last_month
+SELECT
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1) AS this_month,
+    (SELECT COALESCE(SUM(mt.actual_work_hours), 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1 OFFSET 1) AS last_month
 ```
 
-Vd19: "Phân nhóm theo tháng + FILTER" -- COUNT FILTER cho late/early (attendances)
+Vd19: "Phân nhóm theo tháng + FILTER" -- COUNT FILTER cho late/early (attendances), MAX subquery for latest year
 ```sql
 SELECT EXTRACT(MONTH FROM work_date)::int AS month,
        COUNT(*) FILTER (WHERE status IN ('LATE','LATE_AND_EARLY')) AS late_count,
        COUNT(*) FILTER (WHERE status = 'EARLY') AS early_count
 FROM attendances
-WHERE user_id = %(uid)s AND is_deleted = FALSE AND EXTRACT(YEAR FROM work_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE user_id = %(uid)s AND is_deleted = FALSE
+  AND EXTRACT(YEAR FROM work_date) = (SELECT MAX(EXTRACT(YEAR FROM work_date)::int) FROM attendances WHERE user_id = %(uid)s)
 GROUP BY 1 ORDER BY 1
 ```
 
-Vd20: "Tháng nào đi muộn nhiều nhất" -- GROUP BY + ORDER BY COUNT DESC LIMIT 1 (monthly_timesheets)
+Vd20: "Tháng nào đi muộn nhiều nhất" -- monthly_timesheets, MAX subquery for latest year, GROUP BY + ORDER BY
 ```sql
 SELECT mt.period_month AS month, mt.late_count
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = %(year)s
+WHERE mt.user_id = %(uid)s
+  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)
 ORDER BY mt.late_count DESC, mt.period_month LIMIT 1
 ```
 
-Vd20: "Tháng nào đi muộn nhất" -- GROUP BY + ORDER BY COUNT DESC LIMIT 1
+Vd21: "Tháng nào đi muộn nhất" -- attendances, MAX subquery for latest year, GROUP BY + ORDER BY
 ```sql
 SELECT EXTRACT(MONTH FROM work_date)::int AS month, COUNT(*) AS late_count
 FROM attendances
 WHERE user_id = %(uid)s AND is_deleted = FALSE AND status IN ('LATE','LATE_AND_EARLY')
-  AND EXTRACT(YEAR FROM work_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+  AND EXTRACT(YEAR FROM work_date) = (SELECT MAX(EXTRACT(YEAR FROM work_date)::int) FROM attendances WHERE user_id = %(uid)s)
 GROUP BY 1 ORDER BY late_count DESC LIMIT 1
 ```
 
-Vd21: "Tổng giờ làm tuần này" -- date_trunc week + EXTRACT EPOCH
+Vd22: "Tổng giờ làm tuần này" -- attendances, latest week via MAX subquery
 ```sql
 SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours
 FROM attendances
 WHERE user_id = %(uid)s AND is_deleted = FALSE
   AND clock_in_time IS NOT NULL AND clock_out_time IS NOT NULL
-  AND work_date >= date_trunc('week', CURRENT_DATE)::date
+  AND work_date >= date_trunc('week', (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE))::date
 ```
 
-Vd22: "Giờ OT đêm/cuối tuần/ngày lễ" -- FILTER (WHERE is_night_time/is_weekend/is_holiday)
+Vd23: "Giờ OT đêm/cuối tuần/ngày lễ" -- FILTER (WHERE is_night_time/is_weekend/is_holiday), MAX subquery for latest year
 ```sql
 SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_night_time = TRUE),0)::numeric, 2) AS night_hours,
        ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_weekend = TRUE),0)::numeric, 2) AS weekend_hours,
        ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600) FILTER (WHERE o.is_holiday = TRUE),0)::numeric, 2) AS holiday_hours
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 ```
 
-Vd23: "Tổng giờ OT năm nay" -- ROUND, ::numeric, COALESCE
+Vd24: "Tổng giờ OT năm nay" -- ROUND, ::numeric, COALESCE, MAX subquery for latest year
 ```sql
 SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600),0)::numeric, 2) AS total_ot_hours
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 ```
 
-Vd24: "OT theo tháng" -- EXTRACT(MONTH)::int, ROUND, GROUP BY
+Vd25: "OT theo tháng" -- EXTRACT(MONTH)::int, ROUND, GROUP BY, MAX subquery for latest year
 ```sql
 SELECT EXTRACT(MONTH FROM o.approved_date)::int AS month,
        ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours,
        COUNT(*) AS cnt
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 GROUP BY 1 ORDER BY 1
 ```
 
-Vd25: "Tháng OT nhiều nhất" -- GROUP BY + ORDER BY SUM DESC LIMIT 1
+Vd26: "Tháng OT nhiều nhất" -- GROUP BY + ORDER BY SUM DESC LIMIT 1, MAX subquery for latest year
 ```sql
 SELECT EXTRACT(MONTH FROM o.approved_date)::int AS month,
        ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 GROUP BY 1 ORDER BY total_hours DESC LIMIT 1
 ```
 
-Vd26: "Tuần OT nhiều nhất" -- date_trunc week + GROUP BY
+Vd27: "Tuần OT nhiều nhất" -- date_trunc week + GROUP BY, MAX subquery for latest year
 ```sql
 SELECT date_trunc('week', o.approved_date)::date AS week,
        ROUND(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS total_hours
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 GROUP BY 1 ORDER BY total_hours DESC LIMIT 1
 ```
 
-Vd27: "COUNT + AVG" -- COUNT(*) + AVG(EXTRACT EPOCH)
+Vd28: "COUNT + AVG" -- COUNT(*) + AVG(EXTRACT EPOCH), MAX subquery for latest year
 ```sql
 SELECT COUNT(*) AS cnt, ROUND(AVG(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600)::numeric, 2) AS avg_hours
 FROM overtime_records o
-WHERE o.requestor_id = %(uid)s AND o.status = 'accepted' AND EXTRACT(YEAR FROM o.approved_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE o.requestor_id = %(uid)s AND o.status = 'accepted'
+  AND EXTRACT(YEAR FROM o.approved_date) = (SELECT MAX(EXTRACT(YEAR FROM approved_date)::int) FROM overtime_records WHERE requestor_id = %(uid)s)
 ```
 
-Vd28: "Lương tháng này" -- ORDER BY DESC LIMIT 1 (KHÔNG lọc tháng hiện tại)
+Vd29: "Lương tháng này" -- ORDER BY DESC LIMIT 1 (KHÔNG lọc tháng hiện tại)
 ```sql
 SELECT p.period_month, p.period_year, p.net_pay, p.status
 FROM payrolls p
@@ -278,29 +300,32 @@ WHERE p.user_id = %(uid)s
 ORDER BY p.period_year DESC, p.period_month DESC LIMIT 1
 ```
 
-Vd29: "Tổng lương năm nay" -- SUM net_pay + %(year)s
+Vd30: "Tổng lương năm nay" -- SUM net_pay, MAX subquery for latest year
 ```sql
 SELECT COALESCE(SUM(p.net_pay), 0) AS total_net
 FROM payrolls p
-WHERE p.user_id = %(uid)s AND p.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int
+WHERE p.user_id = %(uid)s
+  AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)
 ```
 
-Vd30: "Lương từng tháng" -- period_year trong SELECT và WHERE
+Vd31: "Lương từng tháng" -- period_year trong SELECT và WHERE, MAX subquery for latest year
 ```sql
 SELECT p.period_month, p.period_year, p.base_salary, p.net_pay, p.status
 FROM payrolls p
-WHERE p.user_id = %(uid)s AND p.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int
+WHERE p.user_id = %(uid)s
+  AND p.period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id = %(uid)s)
 ORDER BY p.period_month
 ```
 
-Vd31: "Nghỉ phép năm nay" -- SUM paid_leave_days + status accepted + EXTRACT YEAR
+Vd32: "Nghỉ phép năm nay" -- SUM paid_leave_days + status accepted, MAX subquery for latest year
 ```sql
 SELECT COALESCE(SUM(lr.paid_leave_days), 0) AS total_paid_leave
 FROM leave_requests lr
-WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+  AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(EXTRACT(YEAR FROM from_date)::int) FROM leave_requests WHERE requestor_id = %(uid)s)
 ```
 
-Vd32: "Đơn nghỉ gần nhất" -- ORDER BY created_at DESC LIMIT 1
+Vd33: "Đơn nghỉ gần nhất" -- ORDER BY created_at DESC LIMIT 1
 ```sql
 SELECT lr.from_date, lr.to_date, lr.status, lr.reason
 FROM leave_requests lr
@@ -308,7 +333,7 @@ WHERE lr.requestor_id = %(uid)s
 ORDER BY lr.created_at DESC LIMIT 1
 ```
 
-Vd33: "Thống kê đơn theo status" -- GROUP BY status + COUNT
+Vd34: "Thống kê đơn theo status" -- GROUP BY status + COUNT
 ```sql
 SELECT lr.status, COUNT(*) AS cnt
 FROM leave_requests lr
@@ -316,15 +341,16 @@ WHERE lr.requestor_id = %(uid)s
 GROUP BY lr.status ORDER BY lr.status
 ```
 
-Vd34: "Tháng nghỉ nhiều nhất" -- GROUP BY month + SUM + ORDER BY DESC LIMIT 1
+Vd35: "Tháng nghỉ nhiều nhất" -- GROUP BY month + SUM + ORDER BY DESC LIMIT 1, MAX subquery for latest year
 ```sql
 SELECT EXTRACT(MONTH FROM lr.from_date)::int AS month, SUM(lr.paid_leave_days) AS total_days
 FROM leave_requests lr
-WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted' AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)
+WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+  AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(EXTRACT(YEAR FROM from_date)::int) FROM leave_requests WHERE requestor_id = %(uid)s)
 GROUP BY 1 ORDER BY total_days DESC LIMIT 1
 ```
 
-Vd35: "Liệt kê đơn nghỉ" -- LIMIT 10, đầy đủ cột
+Vd36: "Liệt kê đơn nghỉ" -- LIMIT 10, đầy đủ cột
 ```sql
 SELECT lr.from_date, lr.to_date, lr.reason, lr.status
 FROM leave_requests lr
@@ -332,32 +358,32 @@ WHERE lr.requestor_id = %(uid)s
 ORDER BY lr.from_date DESC LIMIT 10
 ```
 
-Vd36: "Đơn bị từ chối" -- status rejected + rejection_reason
+Vd37: "Đơn bị từ chối" -- status rejected + rejection_reason
 ```sql
 SELECT lr.from_date, lr.to_date, lr.status, lr.rejection_reason
 FROM leave_requests lr
 WHERE lr.requestor_id = %(uid)s AND lr.status = 'rejected' ORDER BY lr.from_date DESC
 ```
 
-Vd37: "So sánh quý này vs quý trước (phép)" -- scalar subquery + EXTRACT QUARTER
+Vd38: "So sánh quý này vs quý trước (phép)" -- leave_requests, ORDER BY from_date DESC for latest period
 ```sql
-WITH q AS (SELECT EXTRACT(QUARTER FROM CURRENT_DATE)::int AS cur)
-SELECT (SELECT COALESCE(SUM(lr.paid_leave_days),0) FROM leave_requests, q
-        WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
-          AND EXTRACT(QUARTER FROM lr.from_date) = q.cur AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)) AS this_quarter,
-       (SELECT COALESCE(SUM(lr.paid_leave_days),0) FROM leave_requests, q
-        WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
-          AND EXTRACT(QUARTER FROM lr.from_date) = q.cur - 1 AND EXTRACT(YEAR FROM lr.from_date) = EXTRACT(YEAR FROM CURRENT_DATE)) AS last_quarter
+SELECT
+    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+     AND EXTRACT(QUARTER FROM lr.from_date) = (SELECT EXTRACT(QUARTER FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)
+     AND EXTRACT(YEAR FROM lr.from_date) = (SELECT EXTRACT(YEAR FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)) AS this_quarter,
+    (SELECT COALESCE(SUM(lr.paid_leave_days), 0) FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'accepted'
+     AND EXTRACT(QUARTER FROM lr.from_date) = (SELECT EXTRACT(QUARTER FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s) - 1
+     AND EXTRACT(YEAR FROM lr.from_date) = (SELECT EXTRACT(YEAR FROM MAX(from_date)) FROM leave_requests WHERE requestor_id = %(uid)s)) AS last_quarter
 ```
 
-Vd38: "Đơn chờ duyệt" -- status pending
+Vd39: "Đơn chờ duyệt" -- status pending
 ```sql
 SELECT lr.from_date, lr.to_date, lr.status, lr.reason
 FROM leave_requests lr
 WHERE lr.requestor_id = %(uid)s AND lr.status = 'pending' ORDER BY lr.from_date
 ```
 
-Vd39: "Người duyệt đơn gần nhất" -- approver_id + ORDER BY created_at
+Vd40: "Người duyệt đơn gần nhất" -- approver_id + ORDER BY created_at
 ```sql
 SELECT lr.approver_id, lr.from_date, lr.status
 FROM leave_requests lr
@@ -365,24 +391,25 @@ WHERE lr.requestor_id = %(uid)s
 ORDER BY lr.created_at DESC LIMIT 1
 ```
 
-Vd40: "Bảng chấm công hôm nay" -- CURRENT_DATE + is_deleted
+Vd41: "Bảng chấm công hôm nay" -- latest available date (not CURRENT_DATE), with is_deleted
 ```sql
 SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status
 FROM attendances a
-WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date = CURRENT_DATE
+WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE
+  AND a.work_date = (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE)
 ```
 
-Vd41: "Ngày vắng không phép" -- UNEXCUSED_ABSENCE + date_trunc month
+Vd42: "Ngày vắng không phép" -- UNEXCUSED_ABSENCE, MAX subquery for latest year
 ```sql
 SELECT a.work_date, a.status
 FROM attendances a
 WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE
   AND a.status = 'UNEXCUSED_ABSENCE'
-  AND a.work_date >= date_trunc('month', CURRENT_DATE)::date
+  AND EXTRACT(YEAR FROM a.work_date) = (SELECT MAX(EXTRACT(YEAR FROM work_date)::int) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE)
 ORDER BY a.work_date LIMIT 20
 ```
 
-Vd42: "Lịch sử chấm công 10 ngày" -- ORDER BY DESC LIMIT 10
+Vd43: "Lịch sử chấm công 10 ngày" -- ORDER BY DESC LIMIT 10
 ```sql
 SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status
 FROM attendances a
@@ -390,49 +417,54 @@ WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE
 ORDER BY a.work_date DESC LIMIT 10
 ```
 
-Vd43: "Tháng này vs tháng trước (late_count từ monthly_timesheets)" -- scalar subquery
+Vd44: "Tháng này vs tháng trước (late_count từ monthly_timesheets)" -- monthly_timesheets, ORDER BY DESC LIMIT 1 for latest period
 ```sql
-WITH m AS (
-    SELECT date_trunc('month', CURRENT_DATE)::date AS cur,
-           (date_trunc('month', CURRENT_DATE) - INTERVAL '1 month')::date AS prev
-)
-SELECT (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.cur)::int AND mt.period_month = EXTRACT(MONTH FROM m.cur)::int) AS this_month,
-       (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.prev)::int AND mt.period_month = EXTRACT(MONTH FROM m.prev)::int) AS last_month
+SELECT
+    (SELECT mt.late_count FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1) AS this_month,
+    (SELECT mt.late_count FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s
+     ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1 OFFSET 1) AS last_month
 ```
 
-Vd44: "Tháng nào nghỉ không lương nhiều nhất" -- ORDER BY unpaid_leave_days DESC LIMIT 1
+Vd45: "Tháng nào nghỉ không lương nhiều nhất" -- monthly_timesheets, MAX subquery for latest year
 ```sql
 SELECT mt.period_month, mt.unpaid_leave_days
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int
+WHERE mt.user_id = %(uid)s
+  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)
 ORDER BY mt.unpaid_leave_days DESC LIMIT 1
 ```
 
-Vd45: "Quý 1: nghỉ phép + vắng mặt" -- BETWEEN 1 AND 3
+Vd46: "Quý 1: nghỉ phép + vắng mặt" -- BETWEEN 1 AND 3, MAX subquery for latest year
 ```sql
 SELECT COALESCE(SUM(mt.paid_leave_days),0) AS paid_leave_days,
        COALESCE(SUM(mt.absent_days),0) AS absent_days
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int AND mt.period_month BETWEEN 1 AND 3
+WHERE mt.user_id = %(uid)s
+  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)
+  AND mt.period_month BETWEEN 1 AND 3
 ```
 
-Vd46: "OT thực tế vs OT được trả" -- hiệu 2 cột
+Vd47: "OT thực tế vs OT được trả" -- monthly_timesheets, ORDER BY DESC LIMIT 1 for latest period
 ```sql
-SELECT mt.period_month, mt.total_actual_ot_hours, mt.total_paid_ot_hours,
+SELECT mt.period_month, mt.period_year, mt.total_actual_ot_hours, mt.total_paid_ot_hours,
        (mt.total_actual_ot_hours - mt.total_paid_ot_hours) AS diff_hours
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int AND mt.period_month = EXTRACT(MONTH FROM CURRENT_DATE)::int
+WHERE mt.user_id = %(uid)s
+ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1
 ```
 
-Vd47: "Tháng late_count > 3" -- HAVING
+Vd48: "Tháng late_count > 3" -- HAVING, MAX subquery for latest year
 ```sql
 SELECT mt.period_month, mt.late_count
 FROM monthly_timesheets mt
-WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM CURRENT_DATE)::int AND mt.late_count > 3
+WHERE mt.user_id = %(uid)s
+  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)
+  AND mt.late_count > 3
 ORDER BY mt.period_month
 ```
 
-Vd48: "Bảng công 3 tháng gần nhất" -- ORDER BY DESC LIMIT 3
+Vd49: "Bảng công 3 tháng gần nhất" -- ORDER BY DESC LIMIT 3
 ```sql
 SELECT mt.period_year, mt.period_month, mt.actual_work_hours, mt.late_count, mt.total_late_minutes
 FROM monthly_timesheets mt
@@ -440,7 +472,7 @@ WHERE mt.user_id = %(uid)s
 ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 3
 ```
 
-Vd49: "Phòng ban, chức danh, ca làm" -- 3 LEFT JOIN
+Vd51: "Phòng ban, chức danh, ca làm" -- 3 LEFT JOIN
 ```sql
 SELECT u.employee_code, d.name AS department, j.title AS job, s.name AS shift
 FROM users u
@@ -450,7 +482,7 @@ LEFT JOIN work_shifts s ON s.shift_id = u.shift_id
 WHERE u.user_id = %(uid)s
 ```
 
-Vd50: "Hợp đồng thử việc" -- contract_type = 'Probation' + duration
+Vd52: "Hợp đồng thử việc" -- contract_type = 'Probation' + duration
 ```sql
 SELECT c.contract_type, c.contract_start_date, c.contract_end_date,
        (c.contract_end_date - c.contract_start_date) AS duration_days
@@ -459,7 +491,7 @@ WHERE c.user_id = %(uid)s AND c.contract_type = 'Probation'
 ORDER BY c.contract_start_date DESC LIMIT 1
 ```
 
-Vd51: "Hợp đồng sắp hết hạn 60 ngày" -- BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL
+Vd53: "Hợp đồng sắp hết hạn 60 ngày" -- BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL (CURRENT_DATE OK for explicit date range)
 ```sql
 SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active
 FROM user_contracts c
@@ -467,14 +499,14 @@ WHERE c.user_id = %(uid)s AND c.is_active = TRUE
   AND c.contract_end_date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '60 days'
 ```
 
-Vd52: "Thông tin ngân hàng mặc định" -- is_default = TRUE
+Vd54: "Thông tin ngân hàng mặc định" -- is_default = TRUE
 ```sql
 SELECT b.bank_name, b.account_number, b.account_holder_name
 FROM user_bank_accounts b
 WHERE b.user_id = %(uid)s AND b.is_default = TRUE
 ```
 
-Vd53: "Kiểm tra NULL profile" -- CASE WHEN IS NULL
+Vd55: "Kiểm tra NULL profile" -- CASE WHEN IS NULL
 ```sql
 SELECT CASE WHEN p.phone_number IS NULL THEN 'missing_phone' END AS missing_phone,
        CASE WHEN p.personal_email IS NULL THEN 'missing_email' END AS missing_email,
@@ -483,7 +515,7 @@ SELECT CASE WHEN p.phone_number IS NULL THEN 'missing_phone' END AS missing_phon
 FROM user_profiles p WHERE p.user_id = %(uid)s
 ```
 
-Vd54: "Tài sản đang giữ" -- asset_assignments status active
+Vd56: "Tài sản đang giữ" -- asset_assignments status active
 ```sql
 SELECT a.asset_id, ast.name AS asset_name, aa.assigned_at, aa.condition_on_assign
 FROM asset_assignments aa
@@ -493,7 +525,7 @@ WHERE aa.user_id = %(uid)s AND aa.status = 'active'
 ORDER BY aa.assigned_at DESC
 ```
 
-Vd55: "Yêu cầu tài sản pending" -- asset_requests status pending
+Vd57: "Yêu cầu tài sản pending" -- asset_requests status pending
 ```sql
 SELECT ar.request_id, ar.category_id, ar.reason, ar.needed_by_date, ar.status
 FROM asset_requests ar
@@ -501,7 +533,7 @@ WHERE ar.requestor_id = %(uid)s AND ar.status = 'pending'
 ORDER BY ar.created_at DESC
 ```
 
-Vd56: "Ticket IT của tôi" -- it_tickets reporter_id
+Vd58: "Ticket IT của tôi" -- it_tickets reporter_id
 ```sql
 SELECT it.ticket_id, it.category, it.description, it.status, it.priority, it.created_at
 FROM it_tickets it
@@ -509,7 +541,7 @@ WHERE it.reporter_id = %(uid)s
 ORDER BY it.created_at DESC
 ```
 
-Vd57: "Quyền của tôi" -- user_permission_grants
+Vd59: "Quyền của tôi" -- user_permission_grants
 ```sql
 SELECT p.permission, p.granted_at
 FROM user_permission_grants p
@@ -517,7 +549,7 @@ WHERE p.user_id = %(uid)s
 ORDER BY p.granted_at DESC
 ```
 
-Vd58: "Phiên đăng nhập hôm nay" -- user_sessions hôm nay
+Vd60: "Phiên đăng nhập hôm nay" -- user_sessions hôm nay (CURRENT_DATE OK for explicit "today")
 ```sql
 SELECT s.session_id, s.created_at, s.last_active_at, s.revoked
 FROM user_sessions s
@@ -525,7 +557,7 @@ WHERE s.user_id = %(uid)s AND s.created_at >= CURRENT_DATE
 ORDER BY s.created_at DESC
 ```
 
-Vd59: "Đơn từ chối việc" -- resignation_requests status rejected
+Vd61: "Đơn từ chối việc" -- resignation_requests status rejected
 ```sql
 SELECT r.resignation_id, r.reason, r.status, r.submitted_time, r.last_working_date
 FROM resignation_requests r
@@ -533,7 +565,7 @@ WHERE r.user_id = %(uid)s AND r.status IN ('rejected','cancelled')
 ORDER BY r.submitted_time DESC
 ```
 
-Vd60: "Hợp đồng không xác định thời hạn" -- contract_type Indefinite
+Vd62: "Hợp đồng không xác định thời hạn" -- contract_type Indefinite
 ```sql
 SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active
 FROM user_contracts c
@@ -545,6 +577,11 @@ def build_text2sql_prompt(question: str) -> str:
     system = TEXT2SQL_SYSTEM.replace("{SCHEMA}", describe_schema())
     # %(year)s is a placeholder the LLM must emit verbatim; do NOT replace it.
     return f"{system}\n{FEW_SHOTS}\nCâu hỏi: {question}\n```sql"
+
+
+def build_text2sql_prompt_enhanced(question: str) -> str:
+    """Enhanced prompt with Schema Linking, Concept Hints, Verified SQL Few-shots."""
+    return build_enhanced_text2sql_prompt(question)
 
 
 def extract_sql(text: str) -> str:

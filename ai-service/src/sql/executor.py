@@ -10,7 +10,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from .schema_registry import (
     ALLOWED_TABLES, SCOPED_USER_COL, GLOBAL_TABLES, scoped_tables_in,
 )
-from .text2sql import build_text2sql_prompt, extract_sql
+from .text2sql import build_text2sql_prompt, build_text2sql_prompt_enhanced, extract_sql
+from .semantic import analyze_db_error
 from src.db.session import get_hrm_connection
 
 FORBIDDEN = re.compile(
@@ -56,6 +57,16 @@ def validate_sql(sql: str) -> Tuple[bool, str, str]:
         "current_date", "current_timestamp", "current_time", "now", "today",
         "date_trunc", "coalesce", "nullif", "extract", "case", "when", "then",
         "else", "end", "greatest", "least",
+        # Common column names that appear in EXTRACT/FROM expressions
+        "approved_date", "from_date", "to_date", "work_date", "clock_in_time",
+        "clock_out_time", "created_at", "updated_at", "submitted_time",
+        "last_working_date", "joined_date", "birth_date", "contract_start_date",
+        "contract_end_date", "approved_start_time", "approved_end_time",
+        "needed_by_date", "expected_return_date", "assigned_at", "returned_at",
+        "checked_at", "sent_at", "last_active_at", "resolved_at",
+        "manager_approved_at", "hr_approved_at", "self_at", "period_month",
+        "period_year", "day_of_week", "start_time", "end_time", "rest_start_time",
+        "rest_end_time",
     }
     tables = set(FROM_JOIN.findall(s.lower())) - {"select"} - not_a_table
     unknown = {t for t in tables if t not in ALLOWED_TABLES}
@@ -144,13 +155,19 @@ def _shape_ok(question: str, columns) -> bool:
     return has_date and (len(cols) >= 3 or any("status" in c for c in cols))
 
 
+# Feature flag: set to True to enable Semantic Layer (Schema Linking + Concept Hints + Verified SQL RAG)
+USE_ENHANCED_PROMPT = True
+
+
 def _freeform_rows(llm_complete, question, user_id):
-    """Loop freeform cu (2 calls): loi -> hint loi; rong/sai-hinh -> hint rieng.
-    Dung lam fallback khi plan khong goi duoc."""
+    """Loop freeform (2 calls): error -> specific DB error hint; empty/shape -> generic hints.
+    Uses semantic_layer.analyze_db_error for precise Postgres error feedback.
+    Uses enhanced prompt (Schema Linking + Concept Hints + Verified SQL) when enabled."""
     last_err = ""
     pending_hint = ""
     for attempt in range(2):
-        prompt = build_text2sql_prompt(question)
+        # Use enhanced prompt with semantic layer features
+        prompt = build_text2sql_prompt_enhanced(question) if USE_ENHANCED_PROMPT else build_text2sql_prompt(question)
         if last_err:
             prompt += f"\nLần trước SQL lỗi: {last_err}. Sửa lại cho đúng luật."
         elif pending_hint:
@@ -162,7 +179,8 @@ def _freeform_rows(llm_complete, question, user_id):
         try:
             result = run_hrm_query(sql, user_id)
         except (ValueError, RuntimeError) as e:
-            last_err = str(e)
+            # Enhanced: use semantic_layer.analyze_db_error for specific hint
+            last_err = analyze_db_error(e, sql)
             print(f"[Text2SQL] attempt {attempt} failed: {e}")
             continue
         last_err = ""

@@ -1,0 +1,321 @@
+# Business Concept Dictionary for HRM Text-to-SQL
+# Maps Vietnamese business concepts to tables, columns, filters, and formulas
+# Source of truth for semantic layer — version controlled, synced to DB at deploy
+
+concepts:
+  # === PHÉP / NGHỈ ===
+  "nghỉ phép năm":
+    tables: ["leave_requests"]
+    description: "Tổng ngày nghỉ phép năm đã được duyệt trong năm"
+    filters:
+      status: "accepted"
+      # requestor_id = %(uid)s (luôn có)
+    metrics:
+      total_days: "SUM(paid_leave_days)"
+    formula: "SUM(paid_leave_days) WHERE status='accepted' AND requestor_id=%(uid)s AND EXTRACT(YEAR FROM from_date) = latest_year"
+    tags: ["leave", "aggregation", "yearly"]
+
+  "nghỉ phép tháng này":
+    tables: ["leave_requests", "monthly_timesheets"]
+    description: "Ngày nghỉ phép trong kỳ lương gần nhất"
+    filters:
+      status: "accepted"
+    metrics:
+      paid_leave_days: "paid_leave_days"
+    formula: "monthly_timesheets.paid_leave_days WHERE period_year/period_month = latest_period"
+    tags: ["leave", "monthly", "timesheet"]
+
+  "nghỉ không lương":
+    tables: ["leave_requests", "monthly_timesheets"]
+    description: "Ngày nghỉ không lương (unpaid leave)"
+    filters:
+      status: "accepted"
+    metrics:
+      unpaid_days: "unpaid_leave_days"
+    formula: "SUM(unpaid_leave_days) FROM monthly_timesheets WHERE user_id=%(uid)s AND period_year=latest_year"
+    tags: ["leave", "unpaid", "aggregation"]
+
+  "đơn nghỉ phép":
+    tables: ["leave_requests"]
+    description: "Chi tiết các đơn xin nghỉ phép"
+    filters:
+      requestor_id: "%(uid)s"
+    metrics:
+      list: ["from_date", "to_date", "reason", "status", "paid_leave_days"]
+    formula: "SELECT from_date, to_date, reason, status, paid_leave_days FROM leave_requests WHERE requestor_id=%(uid)s ORDER BY from_date DESC LIMIT 20"
+    tags: ["leave", "detail", "listing"]
+
+  "đơn chờ duyệt":
+    tables: ["leave_requests"]
+    description: "Các đơn nghỉ phép đang chờ duyệt"
+    filters:
+      status: "pending"
+      requestor_id: "%(uid)s"
+    formula: "SELECT from_date, to_date, reason, status FROM leave_requests WHERE requestor_id=%(uid)s AND status='pending'"
+    tags: ["leave", "pending"]
+
+  "đơn bị từ chối":
+    tables: ["leave_requests"]
+    description: "Các đơn nghỉ phép bị từ chối"
+    filters:
+      status: "rejected"
+      requestor_id: "%(uid)s"
+    formula: "SELECT from_date, to_date, rejection_reason FROM leave_requests WHERE requestor_id=%(uid)s AND status='rejected'"
+    tags: ["leave", "rejected"]
+
+  # === CHẤM CÔNG / GIỜ LÀM ===
+  "tổng giờ làm năm":
+    tables: ["monthly_timesheets"]
+    description: "Tổng giờ làm thực tế trong năm gần nhất có dữ liệu"
+    metrics:
+      total_hours: "SUM(actual_work_hours)"
+      total_days: "SUM(actual_worked_days)"
+    formula: "SELECT COALESCE(SUM(actual_work_hours),0), COALESCE(SUM(actual_worked_days),0) FROM monthly_timesheets WHERE user_id=%(uid)s AND period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id=%(uid)s)"
+    tags: ["attendance", "aggregation", "yearly", "hours"]
+
+  "giờ làm tháng này":
+    tables: ["monthly_timesheets"]
+    description: "Giờ làm và ngày làm trong kỳ lương gần nhất"
+    metrics:
+      hours: "actual_work_hours"
+      days: "actual_worked_days"
+      late_count: "late_count"
+      late_minutes: "total_late_minutes"
+    formula: "SELECT actual_work_hours, actual_worked_days, late_count, total_late_minutes FROM monthly_timesheets WHERE user_id=%(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    tags: ["attendance", "monthly", "timesheet"]
+
+  "đi muộn":
+    tables: ["monthly_timesheets", "attendances"]
+    description: "Số lần đi muộn và tổng phút muộn"
+    metrics:
+      monthly: ["late_count", "total_late_minutes"]
+      daily: "COUNT(*) FILTER (WHERE status IN ('LATE','LATE_AND_EARLY'))"
+    formula_monthly: "SELECT late_count, total_late_minutes FROM monthly_timesheets WHERE user_id=%(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    formula_daily: "SELECT work_date, clock_in_time, status FROM attendances WHERE user_id=%(uid)s AND is_deleted=FALSE AND status IN ('LATE','LATE_AND_EARLY') AND EXTRACT(YEAR FROM work_date)=latest_year ORDER BY work_date DESC LIMIT 20"
+    tags: ["attendance", "late", "monthly", "daily"]
+
+  "về sớm":
+    tables: ["monthly_timesheets", "attendances"]
+    description: "Số lần về sớm"
+    metrics:
+      monthly: "early_departure_count"
+      daily: "COUNT(*) FILTER (WHERE status = 'EARLY')"
+    tags: ["attendance", "early", "monthly", "daily"]
+
+  "vắng mặt":
+    tables: ["attendances", "monthly_timesheets"]
+    description: "Ngày vắng không phép (UNEXCUSED_ABSENCE) và absent_days từ timesheet"
+    metrics:
+      unexcused: "COUNT(*) FILTER (WHERE status='UNEXCUSED_ABSENCE')"
+      absent_days: "absent_days"
+    tags: ["attendance", "absent", "unexcused"]
+
+  "chấm công hôm nay":
+    tables: ["attendances"]
+    description: "Bản ghi chấm công ngày mới nhất có dữ liệu"
+    formula: "SELECT work_date, clock_in_time, clock_out_time, status FROM attendances WHERE user_id=%(uid)s AND is_deleted=FALSE AND work_date = (SELECT MAX(work_date) FROM attendances WHERE user_id=%(uid)s AND is_deleted=FALSE)"
+    tags: ["attendance", "today", "latest"]
+
+  "lịch sử chấm công":
+    tables: ["attendances"]
+    description: "10 bản ghi chấm công gần nhất"
+    formula: "SELECT work_date, clock_in_time, clock_out_time, status FROM attendances WHERE user_id=%(uid)s AND is_deleted=FALSE ORDER BY work_date DESC LIMIT 10"
+    tags: ["attendance", "history", "listing"]
+
+  # === TĂNG CA (OT) ===
+  "tăng ca":
+    tables: ["overtime_records", "monthly_timesheets"]
+    description: "Tổng giờ OT và chi tiết theo loại (đêm, cuối tuần, lễ)"
+    metrics:
+      total: "SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)"
+      night: "FILTER (WHERE is_night_time=TRUE)"
+      weekend: "FILTER (WHERE is_weekend=TRUE)"
+      holiday: "FILTER (WHERE is_holiday=TRUE)"
+      actual_vs_paid: ["total_actual_ot_hours", "total_paid_ot_hours"]
+    formula_yearly: "SELECT ROUND(COALESCE(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600),0)::numeric,2) FROM overtime_records WHERE requestor_id=%(uid)s AND status='accepted' AND EXTRACT(YEAR FROM approved_date)=latest_year"
+    formula_monthly: "SELECT EXTRACT(MONTH FROM approved_date)::int AS month, ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric,2) AS total_hours FROM overtime_records WHERE requestor_id=%(uid)s AND status='accepted' AND EXTRACT(YEAR FROM approved_date)=latest_year GROUP BY 1 ORDER BY 1"
+    formula_by_type: "SELECT ROUND(COALESCE(SUM(...) FILTER (WHERE is_night_time),0)::numeric,2) AS night_hours, ... FROM overtime_records WHERE requestor_id=%(uid)s AND status='accepted' AND EXTRACT(YEAR FROM approved_date)=latest_year"
+    tags: ["overtime", "aggregation", "yearly", "monthly", "by_type"]
+
+  "ot chi tiết":
+    tables: ["overtime_records"]
+    description: "Chi tiết các bản ghi OT đã duyệt"
+    formula: "SELECT approved_date, approved_start_time, approved_end_time, reason, status, EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600 AS gio_ot FROM overtime_records WHERE requestor_id=%(uid)s AND status='accepted' ORDER BY approved_date DESC LIMIT 20"
+    tags: ["overtime", "detail", "listing"]
+
+  # === LƯƠNG / PHIẾU LƯƠNG ===
+  "lương tháng này":
+    tables: ["payrolls"]
+    description: "Phiếu lương kỳ gần nhất"
+    formula: "SELECT period_month, period_year, net_pay, status FROM payrolls WHERE user_id=%(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    tags: ["payroll", "salary", "latest", "monthly"]
+
+  "lương từng tháng":
+    tables: ["payrolls"]
+    description: "Tất cả phiếu lương trong năm gần nhất"
+    formula: "SELECT period_month, period_year, base_salary, net_pay, status FROM payrolls WHERE user_id=%(uid)s AND period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id=%(uid)s) ORDER BY period_month"
+    tags: ["payroll", "salary", "monthly", "listing"]
+
+  "tổng lương năm":
+    tables: ["payrolls"]
+    description: "Tổng thực lĩnh năm gần nhất"
+    formula: "SELECT COALESCE(SUM(net_pay),0) AS tong_thuc_nhan, COUNT(*) AS so_phieu FROM payrolls WHERE user_id=%(uid)s AND period_year = (SELECT MAX(period_year) FROM payrolls WHERE user_id=%(uid)s)"
+    tags: ["payroll", "salary", "aggregation", "yearly"]
+
+  "lương cơ bản":
+    tables: ["salaries"]
+    description: "Mức lương cơ bản đang hiệu lực"
+    formula: "SELECT base_salary, pay_frequency, work_days FROM salaries WHERE user_id=%(uid)s AND is_active=TRUE"
+    tags: ["salary", "base", "active"]
+
+  "khấu trừ lương":
+    tables: ["payrolls"]
+    description: "Chi tiết khấu trừ (BHXH, TNCN, khác) từ phiếu lương gần nhất"
+    formula: "SELECT insurance_deduction, tax_deduction, other_deduction, total_deduction FROM payrolls WHERE user_id=%(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    tags: ["payroll", "deduction", "detail"]
+
+  "thông tin ngân hàng":
+    tables: ["user_bank_accounts"]
+    description: "Tài khoản nhận lương mặc định"
+    formula: "SELECT bank_name, account_number, account_holder_name FROM user_bank_accounts WHERE user_id=%(uid)s AND is_default=TRUE"
+    tags: ["bank", "salary", "account"]
+
+  # === HỢP ĐỒNG / THÔNG TIN CÁ NHÂN ===
+  "hợp đồng":
+    tables: ["user_contracts"]
+    description: "Hợp đồng lao động hiện tại"
+    formula: "SELECT contract_type, contract_start_date, contract_end_date, is_active FROM user_contracts WHERE user_id=%(uid)s AND is_active=TRUE ORDER BY contract_start_date DESC LIMIT 1"
+    tags: ["contract", "current"]
+
+  "hợp đồng thử việc":
+    tables: ["user_contracts"]
+    description: "Hợp đồng thử việc (Probation)"
+    formula: "SELECT contract_type, contract_start_date, contract_end_date, (contract_end_date - contract_start_date) AS duration_days FROM user_contracts WHERE user_id=%(uid)s AND contract_type='Probation' ORDER BY contract_start_date DESC LIMIT 1"
+    tags: ["contract", "probation"]
+
+  "hợp đồng không thời hạn":
+    tables: ["user_contracts"]
+    description: "Hợp đồng không xác định thời hạn (Indefinite)"
+    formula: "SELECT contract_type, contract_start_date, contract_end_date, is_active FROM user_contracts WHERE user_id=%(uid)s AND contract_type='Indefinite' ORDER BY contract_start_date DESC LIMIT 1"
+    tags: ["contract", "indefinite"]
+
+  "hợp đồng sắp hết hạn":
+    tables: ["user_contracts"]
+    description: "Hợp đồng hết hạn trong 60 ngày tới"
+    formula: "SELECT contract_type, contract_start_date, contract_end_date, is_active FROM user_contracts WHERE user_id=%(uid)s AND is_active=TRUE AND contract_end_date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '60 days'"
+    tags: ["contract", "expiring"]
+
+  "thâm niên":
+    tables: ["users"]
+    description: "Số năm/tháng làm việc tính từ joined_date"
+    formula: "SELECT joined_date, EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years, EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months FROM users WHERE user_id=%(uid)s"
+    tags: ["profile", "seniority", "tenure"]
+
+  "thông tin cá nhân":
+    tables: ["users", "departments", "jobs", "work_shifts", "user_profiles", "user_bank_accounts"]
+    description: "Hồ sơ nhân viên: phòng ban, chức danh, ca, SĐT, email cá nhân, ngân hàng"
+    formula: "SELECT u.employee_code, u.first_name, u.last_name, u.email, u.gender, u.birth_date, u.joined_date, u.annual_leave_days, u.used_leave_days, d.name AS department, j.title AS job, s.name AS shift, p.phone_number, p.personal_email, p.place_of_birth, p.nationality, p.marital_status, b.bank_name, b.account_number FROM users u LEFT JOIN departments d ON d.department_id=u.department_id LEFT JOIN jobs j ON j.job_id=u.job_id LEFT JOIN work_shifts s ON s.shift_id=u.shift_id LEFT JOIN user_profiles p ON p.user_id=u.user_id LEFT JOIN user_bank_accounts b ON b.user_id=u.user_id AND b.is_default=TRUE WHERE u.user_id=%(uid)s"
+    tags: ["profile", "full", "directory"]
+
+  "phòng ban chức danh":
+    tables: ["users", "departments", "jobs", "work_shifts"]
+    description: "Phòng ban, chức danh, ca làm việc của mình"
+    formula: "SELECT u.employee_code, d.name AS department, j.title AS job, s.name AS shift FROM users u LEFT JOIN departments d ON d.department_id=u.department_id LEFT JOIN jobs j ON j.job_id=u.job_id LEFT JOIN work_shifts s ON s.shift_id=u.shift_id WHERE u.user_id=%(uid)s"
+    tags: ["profile", "department", "job", "shift"]
+
+  "trưởng phòng":
+    tables: ["users", "jobs"]
+    description: "Trưởng phòng trực tiếp (Department Head) của mình"
+    formula: "SELECT m.first_name, m.last_name, m.email, j.title AS chuc_danh FROM users me JOIN users m ON m.department_id=me.department_id LEFT JOIN jobs j ON j.job_id=m.job_id WHERE me.user_id=%(uid)s AND m.user_id<>me.user_id AND m.is_active=TRUE AND j.title LIKE 'Department Head%' LIMIT 1"
+    tags: ["directory", "manager", "self"]
+
+  # === TÀI SẢN ===
+  "tài sản đang giữ":
+    tables: ["asset_assignments", "assets", "asset_categories"]
+    description: "Danh sách tài sản đang được giao (status=active)"
+    formula: "SELECT a.asset_id, ast.name AS asset_name, a.asset_code, aa.assigned_at, aa.condition_on_assign FROM asset_assignments aa JOIN assets a ON a.asset_id=aa.asset_id JOIN asset_categories ast ON ast.category_id=a.category_id WHERE aa.user_id=%(uid)s AND aa.status='active' ORDER BY aa.assigned_at DESC"
+    tags: ["asset", "holding", "active"]
+
+  "yêu cầu tài sản":
+    tables: ["asset_requests", "asset_categories"]
+    description: "Đơn yêu cầu cấp tài sản đang chờ duyệt"
+    formula: "SELECT ar.request_id, ac.name AS category, ar.reason, ar.needed_by_date, ar.status FROM asset_requests ar JOIN asset_categories ac ON ac.category_id=ar.category_id WHERE ar.requestor_id=%(uid)s AND ar.status='pending' ORDER BY ar.created_at DESC"
+    tags: ["asset", "request", "pending"]
+
+  # === TICKET IT ===
+  "ticket it":
+    tables: ["it_tickets"]
+    description: "Các ticket IT đã báo"
+    formula: "SELECT ticket_id, category, description, status, priority, created_at FROM it_tickets WHERE reporter_id=%(uid)s ORDER BY created_at DESC"
+    tags: ["it", "ticket", "listing"]
+
+  # === ĐÁNH GIÁ HIỆU SUẤT ===
+  "đánh giá hiệu suất":
+    tables: ["performance_reviews", "performance_scores"]
+    description: "Kết quả đánh giá hiệu suất"
+    formula: "SELECT pr.period_year, pr.period_month, pr.period_type, pr.avg_self, pr.avg_manager, pr.overall_summary, pr.status FROM performance_reviews pr WHERE pr.user_id=%(uid)s ORDER BY pr.period_year DESC, pr.period_month DESC"
+    tags: ["performance", "review", "rating"]
+
+  # === QUYỀN HẠN / PHIÊN ===
+  "quyền của tôi":
+    tables: ["user_permission_grants"]
+    description: "Các quyền đặc biệt được cấp"
+    formula: "SELECT permission, granted_at FROM user_permission_grants WHERE user_id=%(uid)s ORDER BY granted_at DESC"
+    tags: ["permission", "grants"]
+
+  "phiên đăng nhập":
+    tables: ["user_sessions"]
+    description: "Các phiên đăng nhập hôm nay"
+    formula: "SELECT session_id, created_at, last_active_at, revoked FROM user_sessions WHERE user_id=%(uid)s AND created_at >= CURRENT_DATE ORDER BY created_at DESC"
+    tags: ["session", "login", "today"]
+
+  # === NGHỈ VIỆC ===
+  "đơn thôi việc":
+    tables: ["resignation_requests"]
+    description: "Đơn xin nghỉ việc / thôi việc"
+    formula: "SELECT resignation_id, reason, status, submitted_time, last_working_date FROM resignation_requests WHERE user_id=%(uid)s ORDER BY submitted_time DESC"
+    tags: ["resignation", "listing"]
+
+  # === NGÀY LỄ ===
+  "ngày lễ":
+    tables: ["holidays"]
+    description: "Ngày lễ toàn công ty năm hiện tại"
+    formula: "SELECT date, description FROM holidays WHERE EXTRACT(YEAR FROM date) = %(year)s ORDER BY date"
+    tags: ["holiday", "global", "yearly"]
+
+# === DATE ANCHOR RULES (Neo thời gian) ===
+# Quy tắc chọn mốc thời gian đúng cho từng loại bảng
+date_anchor_rules:
+  "monthly_timesheets":
+    anchor: "ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    description: "Kỳ lương gần nhất - dùng period_year/period_month, KHÔNG dùng CURRENT_DATE"
+  "payrolls":
+    anchor: "ORDER BY period_year DESC, period_month DESC LIMIT 1"
+    description: "Phiếu lương gần nhất - dùng period_year/period_month, KHÔNG dùng CURRENT_DATE"
+  "attendances":
+    anchor: "ORDER BY work_date DESC LIMIT 1"
+    description: "Chấm công gần nhất - dùng work_date, KHÔNG dùng CURRENT_DATE"
+  "leave_requests":
+    anchor: "ORDER BY from_date DESC LIMIT 1"
+    description: "Đơn nghỉ gần nhất - dùng from_date, KHÔNG dùng CURRENT_DATE"
+  "overtime_records":
+    anchor: "ORDER BY approved_date DESC LIMIT 1"
+    description: "OT gần nhất - dùng approved_date, KHÔNG dùng CURRENT_DATE"
+  "user_sessions":
+    anchor: "CURRENT_DATE"
+    description: "Phiên hôm nay - dùng CURRENT_DATE (câu hỏi rõ 'hôm nay')"
+  "user_contracts":
+    anchor: "CURRENT_DATE"
+    description: "Hợp đồng sắp hết hạn - dùng CURRENT_DATE (câu hỏi rõ '60 ngày tới')"
+  "social_insurance":
+    anchor: "CURRENT_DATE"
+    description: "Thâm niên/BHXH - dùng CURRENT_DATE (tính tuổi/thâm niên)"
+
+# === GLOBAL TABLES (không gắn user) ===
+# departments, jobs, work_shifts, work_shift_schedules, holidays, asset_categories
+# Luôn include trong schema linking khi câu hỏi liên quan đến lookup tên/phòng/ca
+
+# === METADATA ===
+version: "1.0"
+last_updated: "2026-11-28"
+source: "schema_registry.py + business rules from FEW_SHOTS + executor.py guards"
