@@ -229,7 +229,7 @@ ai-service/tests/results/
 ai-service/tests/_archive/
 ai-service/tests/baselines-120b/
 ai-service/tests/retrieval_db_only/results/
-ai-service/test_v2/**/results/
+# ai-service/test_v2/**/results/  <-- COMMENTED OUT: track benchmark results
 **/generated_testset.*
 
 # Ad-hoc AI-service run scripts & outputs (not source, regenerable)
@@ -259,3 +259,5 @@ opencode.json
 Nginx/
 init-db/Postman Collections/
 init-db/Testing Docs/
+
+GLOSSARY.md

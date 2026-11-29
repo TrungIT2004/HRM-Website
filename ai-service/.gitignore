@@ -35,6 +35,10 @@ documents/
 checkpoints/
 models/
 
+# Evaluation outputs
+out/
+eval_runs/
+
 # Test fixtures exception (do not ignore test files)
 !tests/*.docx
 !tests/*.xlsx
