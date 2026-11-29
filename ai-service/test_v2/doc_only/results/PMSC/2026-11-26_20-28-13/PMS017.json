@@ -1,0 +1,70 @@
+{
+  "id": "PMS017",
+  "question": "Kiến nghị vấn đề đưa vào chương trình họp phải được gửi đến Công ty chậm nhất bao nhiêu ngày làm việc trước ngày khai mạc?",
+  "golden_answer": "quản trị, thành viên Ban kiểm soát; \nc. Phiếu biểu quyết/bầu cử; \nd. Dự thảo nghị quyết đối với từng vấn đề trong chương trình họp. \n4. Cổ đông hoặc nhóm cổ đông theo quy định tại khoản 2 Điều 12 Điều lệ công ty có quyền kiến \nnghị vấn đề đưa vào chương trình họp Đại hội đồng cổ đông. Kiến nghị phải bằng văn bản và \nphải được gửi đến Công ty chậm nhất [03 ngày] làm việc trước ngày khai mạc cuộc họp.  \nKiến nghị phải ghi rõ tên cổ đông, số lượng từng loại cổ phần của cổ đông, địa chỉ liên lạc, \nquốc tịch, số Thẻ căn cước công dân, Giấy chứng minh nhân dân, Hộ chiếu hoặc chứng thực \ncá nhân hợp pháp khác đối với cổ đông là cá nhân; tên, mã số doanh nghiệp hoặc số quyết \nđịnh thành lập, địa chỉ trụ sở chính đối với cổ đông là tổ chức; số lượng và loại cổ phần cổ \nđông đó nắm giữ, và vấn đề kiến nghị đưa vào chương trình họp. \n5. Người triệu tập họp Đại hội đồng cổ đông có quyền từ chối kiến nghị quy định tại khoản 4 \nĐiều này nếu thuộc một trong các trường hợp sau: \na. Kiến nghị được gửi đến không đúng quy định tại khoản 4 Điều này; \nb. Vào thời điểm kiến nghị, cổ đông hoặc nhóm cổ đông không nắm giữ đủ từ [5%] cổ phần phổ",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 556,
+  "output_tokens": 61,
+  "total_tokens": 617,
+  "ttft_ms": 11647.1,
+  "generation_time_ms": 11647.1,
+  "total_latency_ms": 11647.1,
+  "generated_answer": "Kiến nghị vấn đề đưa vào chương trình họp Đại hội đồng cổ đông phải được gửi đến Công ty chậm nhất [03 ngày] làm việc trước ngày khai mạc cuộc họp.\n\n*Căn cứ:* QuyCheQuanTri-Petrolimex-PMSC.pdf (CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7, Khoản 4).",
+  "rewritten_query": "Kiến nghị vấn đề đưa vào chương trình họp phải được gửi đến Công ty chậm nhất bao nhiêu ngày làm việc trước ngày khai mạc?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7946
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 59. Thông báo họp Hội đồng quản trị  và quyền dự họp Hội đồng quản trị của thành viên",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7724
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7709
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 49,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7502
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7337
+    }
+  ],
+  "error": null
+}

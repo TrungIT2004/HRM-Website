@@ -1,0 +1,70 @@
+{
+  "id": "PMS013",
+  "question": "Ban kiểm tra tư cách cổ đông/đại biểu gồm bao nhiêu người?",
+  "golden_answer": "a. Chủ tọa cử một hoặc một số người làm trong Ban kiểm tra tư cách cổ đông/Đại biểu phục vụ\n\ncuộc họp. Ban kiểm tra tư cách đại biểu của Đại hội gồm 03 người, bao gồm 01 Trưởng Ban \nvà 02 thành viên.\n\nb. Nhiệm vụ của Ban kiểm tra cổ đông/đại biểu:\n\n \nKiểm tra tư cách và tình hình cổ đông, đại diện cổ đông đến dự họp.\n\n Trưởng Ban kiển tra tư cách đại biểu báo cáo với Đại hội đồng cổ đông tình hình cổ đông\n\ndự họp. Nếu cuộc họp có đủ số lượng cổ đông và đại diện được ủy quyền có quyền dự họp \nđại diện trên [50%] tổng số phiếu biểu quyết thì cuộc họp Đại hội đồng cổ đông Công ty \nđược tổ chức tiến hành.\n\n Tham gia kiểm phiếu các nội dung khác trước khi thành lập Ban kiểm phiếu.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 474,
+  "output_tokens": 64,
+  "total_tokens": 538,
+  "ttft_ms": 6743.4,
+  "generation_time_ms": 6743.4,
+  "total_latency_ms": 6743.4,
+  "generated_answer": "Ban kiểm tra tư cách đại biểu của Đại hội gồm 03 người, bao gồm:\n- 01 Trưởng Ban\n- 02 thành viên\n\n(Căn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu)",
+  "rewritten_query": "Ban kiểm tra tư cách cổ đông/đại biểu gồm bao nhiêu người?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8669
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu: (Bảng biểu)",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.8186
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7222
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7206
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 3. Ban kiểm phiếu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6833
+    }
+  ],
+  "error": null
+}

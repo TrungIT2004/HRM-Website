@@ -1,0 +1,70 @@
+{
+  "id": "PMS028",
+  "question": "Điều kiện để nghị quyết được thông qua là gì?",
+  "golden_answer": "(Căn cứ quy định tại Điều 21 Điều lệ công ty)\n\n1. Nghị quyết về nội dung sau đây được thông qua nếu được số cổ đông đại diện từ [65%] tổng số \nphiếu biểu quyết trở lên của tất cả cổ đông dự họp tán thành, trừ trường hợp quy định tại các \nkhoản 3, 4 và 6 Điều 148 Luật Doanh nghiệp:\n\na. Loại cổ phần và tổng số cổ phần của từng loại;\n\nb. Thay đổi ngành, nghề và lĩnh vực kinh doanh;\n\nc. Thay đổi cơ cấu tổ chức quản lý công ty;\n\nd. Dự án đầu tư hoặc bán tài sản có giá trị bằng hoặc lớn hơn 35% tổng giá trị tài sản được ghi\n\ntrong báo cáo tài chính gần nhất của công ty;\n\ne. Tổ chức lại, giải thể công ty;\n\nf. Gia hạn hoạt động công ty;\n\ng. [Vấn đề khác do Điều lệ công ty quy định].",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 469,
+  "output_tokens": 439,
+  "total_tokens": 908,
+  "ttft_ms": 28945.9,
+  "generation_time_ms": 28945.9,
+  "total_latency_ms": 28945.9,
+  "generated_answer": "Các điều kiện để nghị quyết được thông qua tùy thuộc vào thẩm quyền ban hành như sau:\n\n**1. Đối với Nghị quyết của Hội đồng quản trị (HĐQT):**\n* Nghị quyết, quyết định của Hội đồng quản trị được thông qua nếu được đa số thành viên dự họp tán thành.\n* Trường hợp số phiếu ngang nhau thì quyết định cuối cùng thuộc về phía có ý kiến của Chủ tịch Hội đồng quản trị.\n\n**2. Đối với Nghị quyết của Đại hội đồng cổ đông (ĐHĐCĐ):**\n* **Các nghị quyết thông thường:** Được thông qua khi được số cổ đông sở hữu trên [50%] tổng số phiếu biểu quyết của tất cả cổ đông dự họp tán thành, trừ trường hợp quy định tại các khoản 1 Điều 16 và khoản 3, 4 và 6 Điều 148 Luật Doanh nghiệp.\n* **Các nghị quyết về nội dung đặc biệt:** Được thông qua nếu được số cổ đông đại diện từ [65%] tổng số phiếu biểu quyết trở lên của tất cả cổ đông dự họp tán thành (trừ trường hợp quy định tại các khoản 3, 4 và 6 Điều 148 Luật Doanh nghiệp), bao gồm các vấn đề:\n  - Loại cổ phần và tổng số cổ phần của từng loại.\n  - Thay đổi ngành, nghề và lĩnh vực kinh doanh.\n  - Thay đổi cơ cấu tổ chức quản lý công ty.\n  - Dự án đầu tư hoặc bán tài sản có giá trị bằng hoặc lớn hơn 35% tổng giá trị tài sản được ghi trong báo cáo tài chính gần nhất của công ty.\n  - Tổ chức lại, giải thể công ty.\n  - Gia hạn hoạt động công ty.\n  - [Vấn đề khác do Điều lệ công ty quy định].\n* **Trường hợp đặc biệt:** Các Nghị quyết Đại hội đồng cổ đông được thông qua bằng 100% tổng số cổ phần có quyền biểu quyết là hợp pháp và có hiệu lực ngay cả khi trình tự, thủ tục triệu tập họp và thông qua nghị quyết đó vi phạm quy định của Luật Doanh nghiệp và Điều lệ công ty.\n\nCăn cứ: \n- Điều 62, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 35)\n- Điều 16, Chương 2, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 18, 19)",
+  "rewritten_query": "Điều kiện để nghị quyết được thông qua là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 62. Cách thức thông qua nghị quyết của Hội đồng quản trị",
+      "page_number": 35,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7682
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7624
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua (Bảng biểu)",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.745
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 5. Nghị quyết và Biên bản kiểm phiếu",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6998
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 18,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6958
+    }
+  ],
+  "error": null
+}

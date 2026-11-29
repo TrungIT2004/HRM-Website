@@ -1,0 +1,70 @@
+{
+  "id": "PMS012",
+  "question": "Nhiệm vụ của Ban kiểm phiếu là gì?",
+  "golden_answer": "a. Đại hội đồng cổ đông bầu một hoặc một số người vào ban kiểm phiếu theo đề nghị của chủ\n\ntọa cuộc họp;\n\nb. Nhiệm vụ của Ban kiểm phiếu:\n\n \nPhổ biến nguyên tắc, thể lệ, hướng dẫn cách thức biểu quyết.\n\n \nKiểm và ghi nhận phiếu biểu quyết, lập biên bản kiểm phiếu, công bố kết quả; chuyển biên \nbản cho Chủ tọa phê chuẩn kết quả biểu quyết.\n\n \nNhanh chóng thông báo kết quả biểu quyết cho thư ký.\n\n \nXem xét và báo cáo Đại hội những trường hợp vi phạm thể lệ biểu quyết hoặc đơn thư \nkhiếu nại về kết quả biểu quyết.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 3. Ban kiểm phiếu:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 437,
+  "output_tokens": 142,
+  "total_tokens": 579,
+  "ttft_ms": 3792.6,
+  "generation_time_ms": 3792.6,
+  "total_latency_ms": 3792.6,
+  "generated_answer": "Nhiệm vụ của Ban kiểm phiếu bao gồm:\n- Phổ biến nguyên tắc, thể lệ, hướng dẫn cách thức biểu quyết.\n- Kiểm và ghi nhận phiếu biểu quyết, lập biên bản kiểm phiếu, công bố kết quả; chuyển biên bản cho Chủ tọa phê chuẩn kết quả biểu quyết.\n- Nhanh chóng thông báo kết quả biểu quyết cho thư ký.\n- Xem xét và báo cáo Đại hội những trường hợp vi phạm thể lệ biểu quyết hoặc đơn thư khiếu nại về kết quả biểu quyết.\n\nCăn cứ: [TÀI LIỆU 1] - QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 10, CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 3. Ban kiểm phiếu).",
+  "rewritten_query": "Nhiệm vụ của Ban kiểm phiếu là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 3. Ban kiểm phiếu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8379
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 4. Ban kiểm tra tư cách cổ đông/đại biểu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7642
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7062
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 33. Thông báo kết quả kiểm phiếu",
+      "page_number": 26,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6612
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 17. Thông báo kết quả kiểm phiếu",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6556
+    }
+  ],
+  "error": null
+}

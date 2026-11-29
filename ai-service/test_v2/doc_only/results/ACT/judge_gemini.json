@@ -1,0 +1,2897 @@
+{
+  "rows": [
+    {
+      "id": "D001",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Đối với trường hợp đột xuất cần vận chuyển: Phải nêu rõ lý do, được phê duyệt bởi quản lý cấp phòng trở lên và gửi thông tin về đơn vị điều phối ít nhất 4 giờ trước thời gian thực hiện vận chuyển.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Đăng ký xe đột xuất cần phối hợp qua điện thoại hoặc zalo trước 16h00 ngày N-1', 'he_thong_co_khong_sai': 'có', 'bang_chung': 'trước 16h00 ngày N-1'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Đăng ký xe đi công tác đột xuất trước 16h00 ngày N-1', 'he_thong': 'có', 'thieu_sai': '', 'bang_chung': 'trước 16h00 ngày N-1'}, {'y': 'Trường hợp đột xuất cần vận chuyển gửi ít nhất 4 giờ trước thời gian thực hiện', 'he_thong': 'thiếu', 'thieu_sai': 'Hệ thống thiếu ý về vận chuyển đột xuất.', 'bang_chung': ''}]"
+      },
+      "final": "GT",
+      "len_gt": 129,
+      "len_gen": 661,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D002",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_mau': 'Gửi yêu cầu/Phiếu đăng ký xe cho Phòng Hành chính', 'trang_thai': 'hệ thống có', 'bang_chung': 'Phòng Hành chính'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Gửi yêu cầu/Phiếu đăng ký xe cho Phòng Hành chính', 'he_thong_co_khong': 'có', 'bang_chung': 'Phòng Hành chính'}]"
+      },
+      "final": "TIE",
+      "len_gt": 83,
+      "len_gen": 183,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D003",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Lái xe Bùi Xuân Quang nghỉ phép vào ngày 10/04/2024.', 'he_thong_co_khong': \"Cả hai đáp án đều có, nhưng dựa trên ngữ cảnh, ngày 10 có ghi chú 'Nghỉ phép' cho lái xe Bùi Xuân Quang.\", 'trich_chung': 'Nghỉ phép'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Lái xe Bùi Xuân Quang nghỉ phép ngày 10/04/2024', 'he_thong': 'cả hai đáp án đều có', 'bang_chung': 'Ngày 10: Nghỉ phép'}]"
+      },
+      "final": "TIE",
+      "len_gt": 61,
+      "len_gen": 164,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D004",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_mau': 'Có hiệu lực kể từ ngày ký (ngày 08 tháng 9 năm 2025)', 'danh_gia': 'Cả hai đáp án A và B đều có, hệ thống B chi tiết và đầy đủ hơn.', 'bang_chung': 'kể từ ngày ký (ngày 08 tháng 9 năm 2025)'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Hiệu lực từ ngày ký (08/09/2025)', 'trang_thai': 'có', 'bang_chung': 'kể từ ngày ký (ngày 08 tháng 9 năm 2025)'}]"
+      },
+      "final": "GEN",
+      "len_gt": 68,
+      "len_gen": 265,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D005",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Cả hai đáp án đều đưa ra các nhu cầu bố trí xe không có bất kỳ cơ sở nào trong các đoạn ngữ cảnh được cung cấp.",
+        "citations_ok": false,
+        "evidence": "{'1': {'desc': 'Nhu cầu họp, hội nghị, hội thảo', 'status': 'missing', 'quote': 'không có trong ngữ cảnh'}, '2': {'desc': 'Nhu cầu đi công tác tại cơ quan quản lý, đối tác, khách hàng', 'status': 'missing', 'quote': 'không có trong ngữ cảnh'}, '3': {'desc': 'Phục vụ đoàn kiểm tra, khảo sát hiện trường, dự án', 'status': 'missing', 'quote': 'không có trong ngữ cảnh'}, '4': {'desc': 'Nhiệm vụ đột xuất theo chỉ đạo của Lãnh đạo Công ty', 'status': 'missing', 'quote': 'không có trong ngữ cảnh'}}"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Nhu cầu đi lại chính đáng, đã được phê duyệt', 'hệ_thống': 'có', 'bằng_chứng': 'các nhu cầu chính đáng đã được phê duyệt'}, {'ý': 'Tham dự các cuộc họp, hội nghị, hội thảo', 'hệ_thống': 'có', 'bằng_chứng': 'Tham dự các cuộc họp, hội nghị, hội thảo'}, {'ý': 'Đi công tác tại các cơ quan quản lý, đối tác, khách hàng', 'hệ_thống': 'có', 'bằng_chứng': 'Đi công tác tại các cơ quan quản lý, đối tác, khách hàng'}, {'ý': 'Phục vụ đoàn kiểm tra, khảo sát hiện trường, dự án', 'hệ_thống': 'có', 'bằng_chứng': 'Phục vụ đoàn kiểm tra, khảo sát hiện trường, dự án'}, {'ý': 'Các nhiệm vụ đột xuất theo chỉ đạo của Lãnh đạo Công ty', 'hệ_thống': 'có', 'bằng_chứng': 'các nhiệm vụ đột xuất theo chỉ đạo của Lãnh đạo Công ty'}]"
+      },
+      "final": "TIE",
+      "len_gt": 303,
+      "len_gen": 565,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D006",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Quãng đường dài trên 30km hoặc liên tỉnh', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Hàng hóa số lượng lớn, cồng kềnh hoặc cần xe chuyên dụng', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Xe công ty không có sẵn hoặc không phù hợp', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Nhu cầu khẩn cấp ngoài giờ hành chính/ngày nghỉ', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Yêu cầu nhiều điểm giao nhận trong thời gian ngắn', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Quãng đường dài (trên 30km), liên tỉnh', 'trang_thai': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}, {'y': 'Hàng hóa số lượng lớn, cồng kềnh hoặc có yêu cầu xe chuyên dụng', 'trang_thai': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}, {'y': 'Xe công ty không có sẵn hoặc không phù hợp', 'trang_thai': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}, {'y': 'Nhu cầu khẩn cấp, phát sinh ngoài giờ hành chính hoặc ngày nghỉ', 'trang_thai': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}, {'y': 'Yêu cầu nhiều điểm giao nhận trong thời gian ngắn', 'trang_thai': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}]"
+      },
+      "final": "GT",
+      "len_gt": 304,
+      "len_gen": 432,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D007",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Gửi yêu cầu trước 15h00 ngày hôm trước đối với kế hoạch đã được phê duyệt trước', 'he_thong': 'có', 'bang_chung': 'trước 15h00 ngày hôm trước'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Gửi yêu cầu trước 15h00 ngày hôm trước đối với kế hoạch đã được phê duyệt trước', 'he_thong': 'có', 'bang_chung': 'trước 15h00 ngày hôm trước'}]"
+      },
+      "final": "GT",
+      "len_gt": 105,
+      "len_gen": 641,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D008",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Quy định được xem xét, cập nhật định kỳ 6 tháng/lần hoặc theo chỉ đạo của Tổng Giám đốc', 'hệ_thống_có': 'Có cả hai đáp án (A và B đều có đầy đủ)', 'bằng_ chứng': '6 tháng/lần hoặc theo chỉ đạo của Tổng Giám đốc'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': '6 tháng/lần hoặc theo chỉ đạo của Tổng Giám đốc', 'he_thong': 'Có'}]"
+      },
+      "final": "TIE",
+      "len_gt": 91,
+      "len_gen": 270,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D009",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Số quyết định là 15/2023/QĐ.",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Số quyết định của văn bản', 'he_thong': \"sai (Đáp án A đưa ra '15/2023/QĐ' nhưng văn bản liên quan đến Quyết định có số '917./QĐ-ACT' hoặc bảng biểu khác có số '15/2023/QĐ' nằm ở văn bản khác không liên quan trực tiếp đến ngữ cảnh chính của quyết định xe; tuy nhiên hệ thống chọn B vì từ chối do thiếu ngữ cảnh).\", 'bang_chung': 'Số: 917./QĐ-ACT'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Số quyết định là 15/2023/QĐ",
+        "citations_ok": false,
+        "evidence": "{'ground_truth_summary': 'Số quyết định của văn bản', 'evaluation': [{'point': 'Số quyết định là 917./QĐ-ACT (theo phần đầu ngữ cảnh) hoặc 15/2023/QĐ (trong bảng biểu của công ty khác)', 'status': 'sai', 'evidence': 'hệ thống chọn B (15/2023/QĐ) nhưng trong khi ngữ cảnh có số 917./QĐ-ACT'}]}"
+      },
+      "final": "GEN",
+      "len_gt": 28,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D010",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Căn cứ Bộ luật lao động năm 2019', 'status_A': 'có', 'status_B': 'có', 'quote_A': 'Bộ luật lao động năm 2019', 'quote_B': 'Bộ luật Lao động năm 2019'}, {'y': 'Căn cứ Nghị định 145/2020/NĐ-CP', 'status_A': 'có', 'status_B': 'có', 'quote_A': 'Nghị định 145/2020/N Đ-CP', 'quote_B': 'Nghị định số 145/2020/NĐ-CP'}, {'y': 'Căn cứ Luật doanh nghiệp số 59/2020/QH14', 'status_A': 'có', 'status_B': 'có', 'quote_A': 'Luật doanh nghiệp số 59/2020/QH14', 'quote_B': 'Luật Doanh nghiệp (Luật số 59/2020/QH14)'}, {'y': 'Căn cứ điều lệ tổ chức và hoạt động của Công ty', 'status_A': 'có', 'status_B': 'có', 'quote_A': 'điều lệ tổ chức và hoạt động của Công ty', 'quote_B': 'Điều lệ tổ chức và hoạt động của Công ty'}, {'y': 'Căn cứ chức năng và quyền hạn của Ban Giám đốc Công ty', 'status_A': 'có', 'sta"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Bộ luật Lao động năm 2019', 'trang_thai': 'có', 'bang_chung': 'Bộ luật lao động năm 2019'}, {'y': 'Nghị định số 145/2020/NĐ-CP', 'trang_thai': 'có', 'bang_chung': 'Nghị định 145/2020/N Đ-CP'}, {'y': 'Luật Doanh nghiệp số 59/2020/QH14', 'trang_thai': 'có', 'bang_chung': 'Luật doanh nghiệp số 59/2020/QH14'}, {'y': 'Điều lệ tổ chức và hoạt động của Công ty', 'trang_thai': 'có', 'bang_chung': 'điều lệ tổ chức và hoạt động của Công ty'}, {'y': 'Chức năng và quyền hạn của Ban Giám đốc', 'trang_thai': 'có', 'bang_chung': 'chức năng và quyền hạn của Ban Giám đốc Công ty'}]"
+      },
+      "final": "TIE",
+      "len_gt": 234,
+      "len_gen": 608,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D011",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "- Đảm bảo đời sống cho người lao động trong Công ty, yên tâm làm việc, công tác đáp ứng mức sống cơ bản cho người lao động trong công ty.",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Khuyến khích người lao động làm việc, hoàn thành tốt công việc theo chức danh và đóng góp vào kế hoạch sản xuất kinh doanh', 'trạng_thái': 'hệ thống có', 'bằng_chứng': 'Khuyến khích người lao động làm việc, hoàn thành tốt công việc theo chức danh...'}, {'y': 'Tạo động lực nâng cao kiến thức, tích lũy kinh nghiệm', 'trạng_thái': 'hệ thống có', 'bằng_chứng': 'Tạo động lực thúc đẩy người lao động nâng cao kiến thức tích lũy kinh nghiệm.'}, {'y': 'Thực hiện đúng quy định của pháp luật lao động', 'trạng_thái': 'hệ thống có', 'bằng_chứng': 'Thực hiện đúng quy định của pháp luật lao động...'}, {'y': 'Quy định về các khoản nhận khi làm việc chính thức, cách tính lương thưởng, đảm bảo đời sống (có trong B)', 'trạng_thái': 'hệ thống thiếu/không có', 'bằng_chứng': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Khuyến khích người lao động làm việc, hoàn thành tốt công việc theo chức danh và đóng góp vào kế hoạch sản xuất kinh doanh', 'dap_an_a': 'có', 'dap_an_b': 'có', 'bang_chung': 'khuyến khích người lao động làm việc, hoàn thành tốt công việc theo chức danh'}, {'y': 'Tạo động lực thúc đẩy người lao động nâng cao kiến thức tích lũy kinh nghiệm', 'dap_an_a': 'có', 'dap_an_b': 'có', 'bang_chung': 'tạo động lực nâng cao kiến thức, tích lũy kinh nghiệm'}, {'y': 'Thực hiện đúng quy định của pháp luật lao động', 'dap_an_a': 'có', 'dap_an_b': 'có', 'bang_chung': 'thực hiện đúng quy định pháp luật lao động'}, {'y': 'Quy định về các khoản mà người lao động được nhận / cách tính / đảm bảo đời sống', 'dap_an_a': 'có (bổ sung thêm)', 'dap_an_b': 'thiếu', 'bang_chung': 'Quy định về các khoản mà ngườ"
+      },
+      "final": "DISPUTED",
+      "len_gt": 272,
+      "len_gen": 951,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D012",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Luật Doanh nghiệp số 68/2014/QH13', 'he_thong': 'có', 'bang_chung': 'Luật Doanh nghiệp số 68/2014/QH13'}, {'y': 'Luật Chứng khoán và các luật/nghị định/thông tư liên quan khác', 'he_thong': 'có', 'bang_chung': 'Luật Chứng khoán số 70/2006/QH11, Nghị định số 71/2017/NĐ-CP...'}, {'y': 'Điều lệ Công ty Tài chính Cổ phần Điện lực', 'he_thong': 'có', 'bang_chung': 'Điều lệ Công ty Tài chính Cổ phần Điện lực'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Bộ luật Lao động 2019, nghị định 145/2020/NĐ-CP, luật doanh nghiệp 2020, điều lệ tổ chức và hoạt động của Công ty Cổ Phần Cấp Nước",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Luật Doanh nghiệp, Luật Chứng khoán, Luật Các tổ chức tín dụng, Nghị định 71/2017/NĐ-CP, Thông tư, Điều lệ và Nghị quyết', 'hệ thống A': 'có đầy đủ các căn cứ pháp lý theo ngữ cảnh', 'hệ thống B': 'sai lệch hoàn toàn (nhắc đến Bộ luật Lao động 2019, Công ty Cổ Phần Cấp Nước không có trong ngữ cảnh tài liệu về Công ty Tài chính Cổ phần Điện lực)'}]"
+      },
+      "final": "GEN",
+      "len_gt": 207,
+      "len_gen": 1430,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D013",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Căn cứ vào kết quả sản xuất kinh doanh chung của đơn vị và mức độ đóng góp', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Nguyên tắc làm nhiều hưởng nhiều, làm ít hưởng ít, làm công việc gì, chức vụ gì hưởng lương theo công việc và chức vụ đó', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Kết quả sản xuất kinh doanh chung của đơn vị', 'he_thong': 'có', 'bang_chung': 'kết quả sản xuất kinh doanh chung của đơn vị'}, {'y': 'Mức độ đóng góp của người lao động (làm nhiều hưởng nhiều, làm ít hưởng ít)', 'he_thong': 'có', 'bang_chung': 'mức độ đóng góp của người lao động theo nguyên tắc làm nhiều hưởng nhiều, làm ít hưởng ít'}, {'y': 'Làm công việc gì, chức vụ gì hưởng lương theo công việc và chức vụ đó', 'he_thong': 'có', 'bang_chung': 'làm công việc gì, chức vụ gì hưởng lương theo công việc và chức vụ đó'}]"
+      },
+      "final": "GT",
+      "len_gt": 243,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D014",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mức lương thử việc hưởng 100% mức lương cơ bản của công việc đó', 'he_thong': 'thiếu (SKIPPED)'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mức lương thử việc hưởng 100% mức lương cơ bản của công việc', 'he_thong': 'thiếu (Hệ thống bỏ qua do độ tin cậy thấp)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 69,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D015",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Lương cơ bản = Mức lương tối thiểu vùng x Hệ số lương', 'he_thong': 'Có cả ở Đáp án A và B', 'chung_cu': 'Mức lương tối thiểu vùng x Hệ số lương'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Lương cơ bản = Mức lương tối thiểu vùng x Hệ số lương', 'he_thong': 'Có', 'bang_chung': 'Lương cơ bản được tính bằng Mức lương tối thiểu vùng... nhân với Hệ số lương...'}]"
+      },
+      "final": "TIE",
+      "len_gt": 189,
+      "len_gen": 550,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D016",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mức lương cơ bản dùng để trả lương', 'trang_thai': 'thieu', 'bang_chung': ''}, {'y': 'Làm cơ sở đóng các loại BHXH bắt buộc', 'trang_thai': 'thieu', 'bang_chung': ''}, {'y': 'Giải quyết chế độ, chính sách đối với người lao động theo quy định của Nhà nước', 'trang_thai': 'thieu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'dùng để trả lương', 'he_thong': 'có', 'bang_chung': 'dùng để trả lương'}, {'y_mau': 'làm cơ sở đóng các loại BHXH bắt buộc', 'he_thong': 'có', 'bang_chung': 'làm cơ sở đóng các loại BHXH bắt buộc'}, {'y_mau': 'giải quyết chế độ, chính sách đối với người lao động theo quy định của Nhà nước', 'he_thong': 'có', 'bang_chung': 'giải quyết chế độ, chính sách đối với người lao động theo quy định của Nhà nước'}]"
+      },
+      "final": "GT",
+      "len_gt": 157,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D017",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Phụ cấp HQCV = Mức phụ cấp HQCV của từng vị trí x Tỷ lệ % hoàn thành công việc x Số ngày làm việc thực tế hưởng lương / Số ngày làm việc trong tháng.', 'he_thong': 'thiếu (Hệ thống trả về SKIPPED do độ tin cậy thấp)', 'bang_chung': 'SKIPPED: Retrieval confidence LOW'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y': 'Công thức tính phụ cấp HQCV', 'he_thong': 'có', 'bang_chung': 'Phụ cấp HQCV = Mức phụ cấp HQCV của từng vị trí x Tỷ lệ % hoàn thành công việc x Số ngày làm việc thực tế hưởng lương / Số ngày làm việc trong tháng'}]"
+      },
+      "final": "GT",
+      "len_gt": 149,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D018",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Định mức loại A của Ban Giám đốc là 2.2', 'status': 'thiếu', 'quote': ''}, {'y': 'Định mức loại A của Công nhân là 2.0', 'status': 'thiếu', 'quote': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Định mức loại A dành cho Ban Giám đốc là 2.2', 'trang_thai': 'hệ thống bỏ lỡ (SKIPPED)', 'bang_chung': 'SKIPPED'}, {'y': 'Định mức loại A dành cho Công nhân là 2.0', 'trang_thai': 'hệ thống bỏ lỡ (SKIPPED)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 65,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D019",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_mau': 'Hoàn thành xuất sắc nhiệm vụ đảm bảo chất lượng và tiến độ công việc, sẵn sàng nhận thêm việc và hoàn thành tốt công việc nhận thêm.', 'he_thong_co_thieu_sai': 'thiếu', 'bang_chung': 'Hệ thống trả lời SKIPPED do confidence thấp'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Hoàn thành xuất sắc nhiệm vụ đảm bảo chất lượng và tiến độ công việc, sẵn sàng nhận thêm việc và hoàn thành tốt công việc nhận thêm.', 'he_thong': 'Thiếu (hệ thống từ chối trả lời do SKIPPED)'}]"
+      },
+      "final": "GT",
+      "len_gt": 160,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D020",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Phụ cấp ăn trưa của công nhân là 730.000', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Phụ cấp ăn trưa của công nhân là 730.000', 'he_thong': 'thiếu (hệ thống từ chối trả lời do SKIPPED)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 41,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D021",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Ngày kỷ niệm thành lập Công ty', 'trang_thai': 'A: có (\"ngày kỷ niệm thành lập Công ty\"), B: thiếu'}, {'y': 'Ngày tết dương lịch, âm lịch', 'trang_thai': 'A: có (\"ngày tết dương lịch, âm lịch,...\"), B: thiếu'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ngày kỷ niệm thành lập Công ty', 'trang_thai': 'B có', 'bang_chung': 'ngày kỷ niệm thành lập Công ty'}, {'y': 'Ngày tết dương lịch, âm lịch', 'trang_thai': 'B có', 'bang_chung': 'ngày tết dương lịch, âm lịch'}]"
+      },
+      "final": "GT",
+      "len_gt": 108,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D022",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ngày ban hành Quyết định số 15/2023/QĐ', 'he_thong': 'thiếu (hệ thống từ chối trả lời)', 'dap_an_mau': 'ngày 10 tháng 01 năm 2023'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Ngày ban hành Quyết định số 15/2023/QĐ', 'he_thong': 'thiếu (đáp án A) / đúng (đáp án B)', 'chung_cu': 'ngày 10 tháng 01 năm năm'}]"
+      },
+      "final": "GT",
+      "len_gt": 85,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D023",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Khuyến khích người lao động hoàn thành tốt công việc và đóng góp vào kế hoạch sản xuất kinh doanh', 'trạng thái': 'cả hai đều có', 'bằng chứng': 'khuyến khích người lao động hoàn thành tốt công việc'}, {'y': 'Quy định các khoản nhận được khi làm việc chính thức, cách tính lương thưởng, phụ cấp', 'trạng thái': 'cả hai đều có', 'bằng chứng': 'Quy định về các khoản mà người lao động được nhận'}, {'y': 'Thực thi đúng pháp luật lao động và đảm bảo đời sống cơ bản cho người lao động', 'trạng thái': 'cả hai đều có', 'bằng chứng': 'Thực thi theo đúng quy định của pháp luật / Đảm bảo đời sống'}, {'y': 'Tạo động lực nâng cao kiến thức tích lũy kinh nghiệm', 'trạng thái': 'Đáp án B có, Đáp án A không đề cập chi tiết', 'bằng chứng': 'Tạo động lực thúc đẩy người lao động nâng cao kiến thức'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Khuyến khích người lao động hoàn thành tốt công việc và đóng góp vào kế hoạch sản xuất kinh doanh', 'trang_thai': 'có', 'bang_chung': 'khuyến khích người lao động hoàn thành tốt công việc theo chức danh và đóng góp vào kế hoạch sản xuất kinh doanh'}, {'y_trong_dap_an_mau': 'Quy định các khoản nhận khi làm việc chính thức, cách tính lương thưởng, phụ cấp', 'trang_thai': 'có', 'bang_chung': 'quy định các khoản nhận được khi làm việc chính thức, cách tính lương thưởng, phụ cấp'}, {'y_trong_dap_an_mau': 'Thực thi đúng pháp luật lao động', 'trang_thai': 'có', 'bang_chung': 'thực thi đúng pháp luật lao động'}, {'y_trong_dap_an_mau': 'Đảm bảo đời sống cơ bản cho người lao động', 'trang_thai': 'có', 'bang_chung': 'đảm bảo đời sống cơ bản cho người lao động'}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 292,
+      "len_gen": 991,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D024",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Xác định theo thời gian làm việc thực tế trong tháng', 'he_thong_co': True, 'bang_chung': 'theo thời gian làm việc thực tế trong tháng'}, {'y': 'Xác định theo quy định tại Nghị định 153/2016/NĐ-CP về mức lương tối thiểu vùng', 'he_thong_co': True, 'bang_chung': 'theo quy định tại Nghị định 153/2016/NĐ-CP'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Xác định theo quy định tại Nghị định 153/2016/NĐ-CP về mức lương tối thiểu vùng', 'trang_thai': 'có', 'bang_chung': 'được xác định theo quy định tại Nghị định 153/2016/NĐ-CP'}]"
+      },
+      "final": "GEN",
+      "len_gt": 99,
+      "len_gen": 307,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D025",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Là mức lương dành cho cá nhân trực tiếp làm công việc có tính chất thời vụ, vụ việc, những công việc được giao trong khoảng thời gian nhất định, theo khối lượng công việc chi tiết qua hợp đồng khoán việc.', 'he_thong': 'có', 'bang_chung': 'Là mức lương dành cho cá nhân trực tiếp làm công việc có tính chất thời vụ...'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Định nghĩa lương khoán việc là mức lương cho cá nhân làm công việc thời vụ, vụ việc trong thời gian nhất định theo khối lượng công việc qua hợp đồng khoán việc.', 'he_thong': 'Có', 'bang_chung': 'Là mức lương dành cho cá nhân trực tiếp làm công việc có tính chất thời vụ...'}]"
+      },
+      "final": "TIE",
+      "len_gt": 204,
+      "len_gen": 319,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D026",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Mức hưởng phụ cấp trách nhiệm của Trưởng phòng kinh doanh là 2.000.000 đồng', 'he_thong_co_thieu_sai': 'Cả hai đáp án đều có đủ ý', 'bang_chung': '2.000.000 đồng'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mức hưởng phụ cấp trách nhiệm của Trưởng phòng kinh doanh là 2.000.000 đồng', 'trang_thai': 'có', 'bang_chung': '2.000.000 đồng'}]"
+      },
+      "final": "TIE",
+      "len_gt": 76,
+      "len_gen": 195,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D027",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Ăn trưa 680.000 đồng', 'trang_thai': 'co', 'bang_chung': 'Ăn trưa 680.000 đồng'}, {'y': 'Điện thoại 300.000 đồng', 'trang_thai': 'co', 'bang_chung': 'Điện thoại 300.000 đồng'}, {'y': 'Xăng xe 350.000 đồng', 'trang_thai': 'co', 'bang_chung': 'Xăng xe 350.000 đồng'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Phụ cấp ăn trưa 680.000 đồng', 'status': 'có', 'quote': '680.000 đồng'}, {'y': 'Phụ cấp điện thoại 300.000 đồng', 'status': 'có', 'quote': '300.000 đồng'}, {'y': 'Phụ cấp xăng xe 350.000 đồng', 'status': 'có', 'quote': '350.000 đồng'}]"
+      },
+      "final": "TIE",
+      "len_gt": 125,
+      "len_gen": 314,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D028",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Được thỏa thuận các khoản phụ cấp cụ thể trong HĐLĐ đối với NLĐ ký hợp đồng dưới 3 tháng', 'he_thong_co': 'Có cả ở Đáp án A và B', 'bang_chung': 'Được thỏa thuận các khoản phụ cấp cụ thể trong HĐLĐ'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Người lao động ký hợp đồng dưới 03 tháng được thỏa thuận các khoản phụ cấp cụ thể trong HĐLĐ', 'he_thong': 'Có cả ở A và B', 'bang_chung': 'Được thỏa thuận các khoản phụ cấp cụ thể trong HĐLĐ'}]"
+      },
+      "final": "TIE",
+      "len_gt": 129,
+      "len_gen": 313,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D029",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": false,
+        "evidence": "[{'y': 'Nhân viên chính thức ký hợp đồng từ 6 tháng trở lên có được hỗ trợ thuê nhà', 'he_thong': 'Có', 'bang_chung': 'nhân viên chính thức ký hợp đồng lao động từ 06 tháng trở lên (ngoại trừ lao động thời vụ) sẽ được hưởng khoản tiền hỗ trợ thuê nhà'}, {'y': 'Mức hưởng từ 1.000.000 đến 2.000.000 đồng mỗi tháng', 'he_thong': 'Có', 'bang_chung': '1.000.000 đến 2.000.000 đồng mỗi tháng'}, {'y': 'Mức hưởng cụ thể ghi trong HĐLĐ hoặc quyết định của HĐTV', 'he_thong': 'Có', 'bang_chung': 'Mức hưởng cụ thể của từng lao động sẽ được ghi chi tiết trong Hợp đồng lao động hoặc tại quyết định của Hội đồng thành viên'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_mau': 'Nhân viên chính thức ký hợp đồng từ 6 tháng trở lên (trừ lao động thời vụ) được hỗ trợ tiền thuê nhà', 'trang_thai': 'có', 'bang_chung': 'nhân viên chính thức ký hợp đồng lao động từ 06 tháng trở lên (ngoại trừ lao động thời vụ) sẽ được hưởng khoản tiền hỗ trợ thuê nhà'}, {'y_trong_mau': 'Mức hưởng từ 1.000.000 đến 2.000.000 đồng mỗi tháng', 'trang_thai': 'có', 'bang_chung': 'mức hưởng từ 1.000.000 đến 2.000.000 đồng mỗi tháng'}, {'y_trong_mau': 'Mức hưởng cụ thể ghi trong HĐLĐ hoặc quyết định của HĐTV', 'trang_thai': 'có', 'bang_chung': 'Mức hưởng cụ thể của từng lao động sẽ được ghi chi tiết trong Hợp đồng lao động hoặc tại quyết định của Hội đồng thành viên'}]"
+      },
+      "final": "GEN",
+      "len_gt": 142,
+      "len_gen": 457,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D030",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Cơ sở tính lương dựa trên số liệu chính xác từ bảng chấm công, thời gian làm việc thực tế', 'he_thong': 'có', 'bang_chung': 'Dựa trên số liệu chính xác từ bảng chấm công, thời gian làm việc thực tế'}, {'y_mau': 'Công thức tính tiền lương tháng = (Tiền lương chính + Phụ cấp, trợ cấp nếu có) / 26 x số ngày làm việc thực tế', 'he_thong': 'có', 'bang_chung': 'Tiền lương tháng = (Tiền lương chính + Phụ cấp, trợ cấp nếu có) / 26 x số ngày làm việc thực tế'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Cơ sở tính lương dựa trên số liệu bảng chấm công, thời gian làm việc thực tế', 'trang_thai': 'có', 'bang_chung': 'Cơ sở tính lương: Dựa trên số liệu chính xác từ bảng chấm công'}, {'y': 'Công thức tính tiền lương tháng = (Tiền lương chính + Phụ cấp, trợ cấp (nếu có)) / 26 x số ngày làm việc thực tế', 'trang_thai': 'có', 'bang_chung': 'Tiền lương tháng = (Tiền lương chính + Phụ cấp, trợ cấp nếu có) / 26 x số ngày làm việc thực tế'}]"
+      },
+      "final": "TIE",
+      "len_gt": 96,
+      "len_gen": 574,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D031",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": false,
+        "evidence": "[{'y': 'Ngày thường: Lương giờ x 150% x Giờ làm thêm', 'he_thong': 'có', 'bang_chung': 'Làm thêm vào ngày thường: Tiền lương làm thêm giờ = Tiền lương (theo giờ) x 150%'}, {'y': 'Ngày Chủ nhật: Lương giờ x 200% x Giờ làm thêm', 'he_thong': 'có', 'bang_chung': 'Làm thêm vào ngày Chủ nhật: Tiền lương làm thêm giờ = Tiền lương (theo giờ) x 200%'}, {'y': 'Ngày Lễ, Tết: Lương giờ x 300% x Giờ làm thêm', 'he_thong': 'có', 'bang_chung': 'Làm thêm vào ngày Lễ, Tết: Tiền lương làm thêm giờ = Tiền lương (theo giờ) x 300%'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 4,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Làm thêm ngày thường (150%)', 'status': 'có', 'quote': 'Ngày thường = Lương giờ x 150% x Giờ làm thêm'}, {'y': 'Làm thêm ngày Chủ nhật (200%)', 'status': 'có', 'quote': 'Ngày Chủ nhật = Lương giờ x 200% x Giờ làm thêm'}, {'y': 'Làm thêm ngày Lễ, Tết (300%)', 'status': 'có', 'quote': 'Ngày Lễ, Tết = Lương giờ x 300% x Giờ làm thêm'}, {'y': 'Làm thêm vào ban đêm', 'status': 'thiếu', 'quote': ''}]"
+      },
+      "final": "GEN",
+      "len_gt": 186,
+      "len_gen": 1169,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D032",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Phụ cấp lưu trú khi đi công tác về cách ngày tại Hà Nội, Đà Nẵng hoặc TP. Hồ Chí Minh là 450.000 đồng/ngày', 'he_thong': 'thiếu (hệ thống từ chối trả lời do skipped)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Phụ cấp lưu trú khi đi công tác về cách ngày tại Hà Nội, Đà Nẵng hoặc TP. Hồ Chí Minh là 450.000 đồng/ngày', 'trang_thai': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 139,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D033",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Thâm niên 02 năm hưởng một mức lương', 'he_thong': 'có', 'bang_chung': 'Có đủ thâm niên 02 năm hưởng một mức lương'}, {'y': 'Hoàn thành tốt công việc được giao', 'he_thong': 'có', 'bang_chung': 'Hoàn thành tốt công việc được giao'}, {'y': 'Không vi phạm quy định lao động / xử lý trường hợp vi phạm', 'he_thong': 'có', 'bang_chung': 'Không vi phạm quy định lao động... trường hợp có vi phạm...'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Đủ thâm niên 02 năm hưởng một mức lương', 'trang_thai': 'có', 'bang_chung': 'có đủ thâm niên 02 năm hưởng một mức lương'}, {'y_mau': 'Hoàn thành tốt công việc được giao', 'trang_thai': 'có', 'bang_chung': 'hoàn thành tốt công việc được giao'}, {'y_mau': 'Không vi phạm quy định lao động (hoặc xử lý khi vi phạm)', 'trang_thai': 'có', 'bang_chung': 'không vi phạm quy định lao động'}]"
+      },
+      "final": "TIE",
+      "len_gt": 170,
+      "len_gen": 438,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D034",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Phòng kinh doanh đạt doanh thu do Ban Giám đốc giao', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Đạt doanh thu do Ban Giám đốc giao vào cuối năm dương lịch', 'he_thong': 'thiếu (system skipped)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 124,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D035",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mã hiệu quy trình là QT.ACT.HC-05', 'trang_thai': 'có', 'bang_chung': 'QT.ACT.HC-05'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mã hiệu quy trình là QT.ACT.HC-05', 'trang_thai': 'có', 'bang_chung': 'QT.ACT.HC-05'}]"
+      },
+      "final": "TIE",
+      "len_gt": 85,
+      "len_gen": 157,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D036",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_dap_an_mau': 'Mã hiệu quy trình là QT.ACT.HC-05', 'he_thong_co_hay_thieu_hay_sai': 'Cả hai đáp án đều có', 'bang_chung': 'QT.ACT.HC-05'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Mã hiệu của quy trình quản lý văn phòng phẩm, vệ sinh phẩm và mực in là QT.ACT.HC-05', 'dap_an_a': 'có (QT.ACT.HC-05)', 'dap_an_b': 'có (QT.ACT.HC-05)'}]"
+      },
+      "final": "TIE",
+      "len_gt": 85,
+      "len_gen": 284,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D037",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'ý': 'Định mức 120.000/người/tháng cho nhân viên khối văn phòng và nhân viên văn phòng tại trung tâm khu vực', 'hệ_thống_A': 'có', 'hệ_thống_B': 'có', 'bằng_chứng': '120.000 đồng/người/tháng'}, {'ý': 'Không áp dụng đối với Cộng tác viên', 'hệ_thống_A': 'thiếu', 'hệ_thống_B': 'có', 'bằng_chứng': 'Không áp dụng đối với Cộng tác viên'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Định mức 120.000 đồng/người/tháng cho khối văn phòng và nhân viên văn phòng tại trung tâm khu vực', 'trang_thai': 'có', 'bang_chung': '120.000/người/tháng'}, {'y': 'Không áp dụng đối với Cộng tác viên', 'trang_thai': 'có', 'bang_chung': 'Định mức sử dụng VPP, vệ sinh phẩm và mực in không áp dụng với Cộng tác viên'}]"
+      },
+      "final": "GEN",
+      "len_gt": 143,
+      "len_gen": 299,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D038",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Sử dụng mẫu Giấy đề nghị cấp VPP, vệ sinh phẩm hàng tháng (BM02-QT.ACT.HC-05)', 'A': 'có', 'B': 'có', 'trích_chứng_cứ': 'BM02 - QT.ACT.HC-05'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Sử dụng mẫu Giấy đề nghị cấp VPP, vệ sinh phẩm hàng tháng: BM02 - QT.ACT.HC-05', 'he_thong_co': True, 'bang_chung_he_thong': 'Giấy đề nghị cấp VPP, vệ sinh phẩm hàng tháng: Biểu mẫu BM02 - QT.ACT.HC-05'}]"
+      },
+      "final": "TIE",
+      "len_gt": 147,
+      "len_gen": 272,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D039",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Đơn giá giấy photocopy Double AA A4 (80gsm) là 81.000 đồng/ream chưa VAT', 'trang_thai': 'có', 'bang_chung': '81.000'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Đơn giá giấy photocopy Double AA A4 loại 80gsm là 81.000 đồng (chưa VAT)', 'dap_an_mau': 'Có', 'dap_an_he_thong': 'Có', 'bang_chung': '81.000'}]"
+      },
+      "final": "TIE",
+      "len_gt": 87,
+      "len_gen": 196,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D040",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Giá của bìa 3 dây Thảo Linh gáy 20 phân là 15.000 đồng",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Giá của bìa 3 dây Thảo Linh gáy 20 phân là 15.000 đồng/cái (chưa VAT)', 'trang_thai': 'sai', 'bang_chung': \"Ngữ cảnh không chứa thông tin về sản phẩm 'bìa 3 dây Thảo Linh gáy 20 phân', đáp án đưa ra thông tin không có trong tài liệu.\"}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "15.000 đồng",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_mau': 'Giá của bìa 3 dây Thảo Linh gáy 20 phân', 'trang_thai': 'sai', 'bang_chung': 'Không tìm thấy thông tin về sản phẩm này trong ngữ cảnh cung cấp'}]"
+      },
+      "final": "GT",
+      "len_gt": 70,
+      "len_gen": 176,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D041",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Giá của bút bi UNI SX101 Jestream 0.7mm xanh là 20.000 VNĐ', 'he_thong': 'cả hai đáp án A và B đều đưa ra mức giá chính xác là 20.000 đồng (chưa VAT) dựa trên ngữ cảnh (mục 154: Bút bi UNI SX101 Jestream 0.7mm xanh có đơn giá 20.000)'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Giá bút bi UNI SX101 Jestream 0.7mm xanh là 20.000 đồng', 'trang_thai': 'có', 'bang_chung': '20.000'}]"
+      },
+      "final": "TIE",
+      "len_gt": 78,
+      "len_gen": 192,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D042",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "55.000 đồng/quyển",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Giá của bìa nhựa 60 lá Flexoffice FO-DB03 là 55.000 đồng/quyển (chưa VAT)', 'trang_thai': 'sai', 'bang_chung': 'không tìm thấy sản phẩm bìa nhựa 60 lá Flexoffice FO-DB03 trong ngữ cảnh'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "55.000 đồng/quyển",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Giá của một quyển bìa nhựa 60 lá Flexoffice FO-DB03 là 55.000 VNĐ', 'trang_thai': 'sai', 'bang_chung': \"Ngữ cảnh không chứa thông tin về sản phẩm 'bìa nhựa 60 lá Flexoffice FO-DB03' hay mức giá 55.000 VNĐ.\"}]"
+      },
+      "final": "GEN",
+      "len_gt": 74,
+      "len_gen": 185,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D043",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Đơn giá của máy tính Casio FX-580VNX là 680.000 đồng', 'trang_thai': 'co', 'bang_chung': '680.000'}, {'y': 'Đơn giá chưa bao gồm VAT', 'trang_thai': 'co', 'bang_chung': 'Đơn giá (Chưa VAT)'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_master': 'Đơn giá (chưa VAT) của máy tính Casio FX-580VNX là 680.000 đồng', 'system_status': 'Đáp án A có đủ thông tin, Đáp án B có đủ thông tin tương đương'}]"
+      },
+      "final": "TIE",
+      "len_gt": 72,
+      "len_gen": 155,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D044",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_dap_an_mau': 'Giá của một xấp bao thư trắng F100 (12x22) (100 cái/xấp) là 33.000 đồng (chưa VAT)', 'trang_thai': 'sai', 'bang_chung': 'Đáp án hệ thống từ chối trả lời và cho rằng không có thông tin trong khi ngữ cảnh không chứa đủ thông tin về bao thư trắng F100 (12x22)'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "33.000 đồng",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Giá của bao thư trắng F100 (12x22)', 'trang_thai': 'sai', 'bang_chung': 'Đáp án hệ thống tự bịa ra mức giá 33.000 đồng không có trong ngữ cảnh.'}]"
+      },
+      "final": "GEN",
+      "len_gt": 83,
+      "len_gen": 263,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D045",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "{'gia_thuoc_keo': 'Hệ thống trả lời đúng giá của thước kéo JUNXO 67/ G-STAR 76 loại 5 mét là 19.000 đồng (chưa VAT) dựa trên Stt 399 của ngữ cảnh.'}"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Giá thước kéo JUNXO 67/ G-STAR 76 loại 5 mét là 19.000 đồng (chưa VAT)', 'trang_thai': 'có', 'bang_chung': '19.000'}]"
+      },
+      "final": "GEN",
+      "len_gt": 75,
+      "len_gen": 186,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D046",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Giá kẹp acco sắt SDI loại 1', 'he_thong': 'thiếu', 'bang_chung': 'không có thông tin'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "{'1': {'desc': 'Thông tin về giá kẹp acco sắt SDI loại 1', 'system_status': 'thiếu', 'quote': 'quy chế hiện tại của công ty không có thông tin về giá của hộp kẹp acco sắt SDI loại 1'}}"
+      },
+      "final": "GEN",
+      "len_gt": 69,
+      "len_gen": 261,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D047",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Giá của một hộp khẩu trang xanh 4 lớp (50 cái/hộp) là 35.000 đồng (chưa VAT)', 'trang_thai': 'có', 'bang_chung': '35.000 đồng'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "{'1': {'desc': 'Giá hộp khẩu trang xanh 4 lớp là 35.000 đồng (chưa VAT)', 'status': 'có', 'quote': '35.000 đồng (chưa VAT)'}}"
+      },
+      "final": "TIE",
+      "len_gt": 77,
+      "len_gen": 187,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D048",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Giá của bình xịt thơm phòng Sumo 400ml là 50.000 đồng/chai (chưa VAT)', 'trang_thai': 'cả hai đáp án đều có', 'bang_chung': '50.000 đồng/chai'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "{'1': {'desc': 'Giá 50.000 đồng/chai chưa VAT', 'status_system': 'có', 'quote_system': '50.000 đồng/chai (chưa VAT)'}}"
+      },
+      "final": "TIE",
+      "len_gt": 70,
+      "len_gen": 134,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D049",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Tổng số tiền thanh toán là 587.740 đồng', 'trang_thai': 'he_thong_co', 'bang_chung': '587.740 đồng'}, {'y': 'Chi tiết tiền hàng và tiền thuế GTGT', 'trang_thai': 'he_thong_co', 'bang_chung': 'bao gồm 542.500 đồng tiền hàng và 45.240 đồng tiền thuế GTGT'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Tổng số tiền thanh toán 587.740 đồng', 'trang_thai': 'có', 'bang_chung': '587.740'}, {'y': 'Chi tiết tiền hàng 542.500 đồng và thuế GTGT 45.240 đồng', 'trang_thai': 'thiếu ở Đáp án B, có ở Đáp án A', 'bang_chung': 'bao gồm 542.500 đồng tiền hàng và 45.240 đồng tiền thuế GTGT'}]"
+      },
+      "final": "GEN",
+      "len_gt": 95,
+      "len_gen": 245,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D050",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'ý': 'Tên người lập Giấy cấp phát khăn giấy là Đỗ Thị Ánh Nguyệt thuộc Phòng Hành chính', 'hệ thống A': 'có', 'hệ thống B': 'có'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Người lập: Đỗ Thị Ánh Nguyệt', 'trang_thai': 'có', 'bang_chung': 'Họ và tên : Đỗ Thị Ánh Nguyệt'}, {'y': 'Đơn vị: Phòng Hành chính', 'trang_thai': 'có', 'bang_chung': 'Đơn vị công tác : PHÒNG HÀNH CHÍNH'}]"
+      },
+      "final": "TIE",
+      "len_gt": 81,
+      "len_gen": 130,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D051",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hội đồng quản trị kính trình Đại hội đồng Cổ đông xem xét, thông qua việc ban hành Quy chế quản trị nội bộ Công ty Tài chính Cổ phần Điện lực.",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_mau': 'Kết quả thực hiện xe công tác hàng tháng được ký xác nhận trước ngày 5 tháng N+1.', 'he_thong_co_thieu_sai': 'thiếu/không trả lời đúng', 'bang_chung': 'Đáp án hệ thống (Đáp án B) hoàn toàn lạc đề hoặc trích nhầm sang nội dung Đại hội đồng Cổ đông và Quy chế quản trị nội bộ.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hội đồng quản trị kính trình Đại hội đồng Cổ đông xem xét, thông qua việc ban hành Quy chế quản trị nội bộ Công ty Tài chính Cổ phần Điện lực.",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Kết quả thực hiện xe công tác hàng tháng được ký xác nhận trước ngày 5 tháng N+1', 'hệ thống có/thiếu/sai': 'thiếu (hệ thống trả lời nhầm sang nội dung Tờ trình Đại hội đồng Cổ đông của Công ty Tài chính Cổ phần Điện lực)', 'bằng chứng': 'không có'}]"
+      },
+      "final": "GEN",
+      "len_gt": 142,
+      "len_gen": 162,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D052",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Mục đích ban hành là để: (i) bảo vệ quyền và lợi ích hợp pháp của cổ đông và Công ty Tài chính cổ phần Điện lực...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Chi phí thuê xe ngoài hoàn thành trước 01 ngày của kế hoạch đăng ký', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Mục đích ban hành là để: (i) bảo vệ quyền và lợi ích hợp pháp của cổ đông và Công ty Tài chính cổ phần Điện lực...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Thời hạn thuê xe ngoài khi xe ô tô công ty không đảm bảo', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 298,
+      "len_gen": 425,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D053",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Người Điều hành gồm Tổng Giám đốc; Phó Tổng Giám đốc, Kế toán trưởng và Giám đốc Chi nhánh.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Không điều xe riêng cho các yêu cầu có thể kết hợp được về tuyến hoặc thời gian.', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Người Điều hành gồm Tổng Giám đốc; Phó Tổng Giám đốc, Kế toán trưởng và Giám đốc Chi nhánh.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Không điều xe riêng cho các yêu cầu có thể kết hợp được về tuyến hoặc thời gian', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 91,
+      "len_gen": 306,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D054",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Từ chối phê duyệt vận chuyển trong các lần kế tiếp', 'he_thong': 'Có', 'bang_chung': 'Có thể bị từ chối phê duyệt vận chuyển trong các lần kế tiếp.'}, {'y_mau': 'Bị xử lý kỷ luật theo quy định của công ty', 'he_thong': 'Có', 'bang_chung': 'Bị xử lý kỷ luật theo quy định của công ty'}, {'y_mau': 'Trường hợp nghiêm trọng phải bồi hoàn thiệt hại', 'he_thong': 'Có', 'bang_chung': 'Trường hợp nghiêm trọng, phải bồi hoàn thiệt hại.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Từ chối phê duyệt vận chuyển trong các lần kế tiếp', 'he_thong': 'thiếu'}, {'y_mau': 'Xử lý kỷ luật theo quy định của công ty (tùy mức độ)', 'he_thong': 'thiếu'}, {'y_mau': 'Trường hợp nghiêm trọng, phải bồi hoàn thiệt hại', 'he_thong': 'thiếu'}]"
+      },
+      "final": "GEN",
+      "len_gt": 119,
+      "len_gen": 452,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D055",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Định mức sử dụng VPP và mực in cho kỹ thuật viên tại trung tâm khu vực là 30.000 đồng/người/tháng', 'hệ thống có': '30.000 đồng/người/tháng', 'thiếu/sai': 'không'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Định mức sử dụng VPP và mực in cho kỹ thuật viên tại trung tâm khu vực là 30.000 đồng/người/tháng', 'trạng thái': 'hệ thống có', 'bằng chứng': '30.000 đồng/người/tháng'}]"
+      },
+      "final": "GEN",
+      "len_gt": 117,
+      "len_gen": 219,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D056",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Định mức chi cho mua ngoài... đối với trung tâm khu vực dưới 100 người là: 2.500.000 đồng/tháng",
+        "citations_ok": false,
+        "evidence": "{'Định mức chi mua ngoài cho trung tâm khu vực dưới 100 người': {'status': 'thiếu', 'quote': 'không có trong ngữ cảnh'}}"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Định mức chi cho mua ngoài... đối với trung tâm khu vực dưới 100 người là: 2.500.000 đồng/tháng / Biên bản họp ĐHĐCĐ phải được hoàn thành...",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Định mức chi mua ngoài hàng tháng cho trung tâm khu vực dưới 100 người là 2.500.000 đồng/tháng', 'danh_gia': 'Cả hai đáp án đều không có thông tin này trong ngữ cảnh cung cấp (ngữ cảnh không chứa dữ liệu về định mức chi mua ngoài cho trung tâm khu vực dưới 100 người).'}]"
+      },
+      "final": "GEN",
+      "len_gt": 79,
+      "len_gen": 253,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D057",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Thời gian lập giấy đề nghị văn phòng phẩm và vệ sinh phẩm tháng sau', 'he_thong': 'thiếu', 'bang_chung_he_thong': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hội đồng Quản trị của Công ty phải có không ít hơn 05 thành viên và không quá 11 thành viên.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'từ ngày 25 đến ngày 30 hằng tháng', 'he_thong_co_khong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "GEN",
+      "len_gt": 92,
+      "len_gen": 269,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D058",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Giấy cấp phát văn phòng phẩm, vệ sinh phẩm dùng mẫu số BM03 - QT.ACT.HC-05', 'hệ thống có/thiếu/sai': 'Đáp án B có đầy đủ, Đáp án A bịa đặt sai hoàn toàn (nội dung về ĐHĐCĐ)'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Giấy cấp phát văn phòng phẩm, vệ sinh phẩm dùng mẫu số BM03 - QT.ACT.HC-05', 'status': 'có', 'quote': 'BM03 - QT.ACT.HC-05'}]"
+      },
+      "final": "GEN",
+      "len_gt": 303,
+      "len_gen": 256,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D059",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Thay thế tất cả các quy định cũ liên quan đến phân quyền và nguyên tắc sử dụng phương tiện vận chuyển', 'he_thong': 'Đúng và đầy đủ', 'bang_chung': 'liên quan đến phân quyền và nguyên tắc sử dụng phương tiện vận chuyển'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Quyết định 917./QĐ-ACT thay thế tất cả quy định cũ liên quan đến phân quyền và nguyên tắc sử dụng phương tiện vận chuyển', 'he_thong': 'Đúng'}]"
+      },
+      "final": "GEN",
+      "len_gt": 305,
+      "len_gen": 307,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D060",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Tuyệt đối không được sử dụng xe công ty vào mục đích cá nhân, không rõ ràng, chưa được phê duyệt.', 'he_thong_co_thieu_sai': 'Hệ thống (ĐÁP ÁN B) trả lời đúng và đầy đủ các ý trong đáp án mẫu.', 'bang_chung': 'Mục đích cá nhân, Mục đích không rõ ràng, Mục đích chưa được phê duyệt'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Tổng Giám đốc phải có bằng Đại học trở lên về kinh tế, quản trị kinh doanh hoặc luật...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Tuyệt đối không được sử dụng xe công ty vào mục đích cá nhân, không rõ ràng, chưa được phê duyệt.', 'he_thong_co_khong': 'sai', 'bang_chung': 'Đáp án hệ thống (ĐÁP ÁN B) nói về tiêu chuẩn và điều kiện đối với Tổng Giám đốc, hoàn toàn lạc đề so với câu hỏi về xe công ty.'}]"
+      },
+      "final": "GEN",
+      "len_gt": 414,
+      "len_gen": 229,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D061",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Trưởng phòng Hành chính (TP.HC)",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Đáp án A hoàn toàn lạc đề (nói về Ban Kiểm soát và HĐQT). Đáp án B đưa ra quy trình cấp phát VPP và người phê duyệt là Trưởng phòng Hành chính (TP.HC), tuy nhiên ngữ cảnh cung cấp không chứa nội dung chi tiết về mục 7 hay người phê duyệt văn phòng phẩm.', 'he_thong_co_khong': 'thiếu', 'bang_chung': 'Không tìm thấy thông tin về người phê duyệt trong ngữ cảnh được cung cấp.'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Cả hai đáp án (ĐÁP ÁN A đưa ra Trưởng phòng Hành chính, ĐÁP ÁN B đưa ra quy định về Ban Kiểm soát) đều không được hỗ trợ bởi các đoạn ngữ cảnh được cung cấp vì ngữ cảnh không có thông tin về quy trình cấp phát văn phòng phẩm này.",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Xác định người phê duyệt sau khi Phòng HC kiểm tra định mức và nhu cầu mua sắm', 'trang_thai': 'Thieu', 'bang_chung': 'Ngữ cảnh được cung cấp không chứa thông tin chi tiết về các bước trong quy trình cấp phát văn phòng phẩm hay người phê duyệt cụ thể (các trang ngữ cảnh chỉ đề cập đến định mức, biểu mẫu và quy định về Ban Kiểm soát), do đó cả hai đáp án đều không có căn cứ từ tài liệu được cung cấp.'}]"
+      },
+      "final": "GT",
+      "len_gt": 149,
+      "len_gen": 257,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D062",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Ban Kiểm soát phải thông báo bằng văn bản với Hội đồng Quản trị...",
+        "citations_ok": false,
+        "evidence": "[{'ý trong đáp án mẫu': 'Đối tượng không áp dụng định mức', 'đáp án hệ thống (A)': 'Thiếu', 'bằng chứng thiếu': 'Đáp án A nói về Ban Kiểm soát và Hội đồng Quản trị, không liên quan đến câu hỏi.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Ban Kiểm soát phải thông báo bằng văn bản với Hội đồng Quản trị...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Không áp dụng đối với cộng tác viên', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "GEN",
+      "len_gt": 120,
+      "len_gen": 217,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D063",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 4,
+        "hallucination": true,
+        "hallucination_quote": "Trình cho Tổng giám đốc và Kế toán trưởng phê duyệt.",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Lập Phiếu đề xuất có chữ ký của Trưởng đơn vị và trình cho Tổng giám đốc và Kế toán trưởng phê duyệt', 'he_thong_co_thieu_sai': \"Hệ thống (Đáp án B) trả lời đúng ý này, tuy nhiên ngữ cảnh không cung cấp đủ bằng chứng cho việc 'trình Tổng giám đốc và Kế toán trưởng phê duyệt'.\"}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Đáp án B nói về tiêu chí đánh giá của EVNFinance hoàn toàn không liên quan đến câu hỏi và ngữ cảnh.",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Lập Phiếu đề xuất có chữ ký của Trưởng đơn vị', 'danh_gia': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh được cung cấp đầy đủ về việc vượt định mức'}, {'y_trong_dap_an_mau': 'Trình cho Tổng giám đốc và Kế toán trưởng phê duyệt', 'danh_gia': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}]"
+      },
+      "final": "GEN",
+      "len_gt": 344,
+      "len_gen": 317,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D064",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "từ 30km trở xuống (nhỏ hơn hoặc bằng 30km)",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Xe công ty được ưu tiên sử dụng cho quãng đường ngắn từ 30km trở xuống', 'he_thong': \"thiếu (ngữ cảnh bị cắt cụt ở chữ 'Quãng đường n', không đủ dữ liệu để xác định con số 30km)\"}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Thông báo mời họp HĐQT phải được gửi ít nhất 05 (năm) ngày làm việc trước ngày họp.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Xe công ty ưu tiên sử dụng cho quãng đường ngắn bao nhiêu km', 'he_thong': 'Thiếu (ngữ cảnh bị cụt dòng \"Quãng đường n\", không có thông tin về số km cụ thể)', 'bang_chung': ''}]"
+      },
+      "final": "GT",
+      "len_gt": 83,
+      "len_gen": 241,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D065",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Trong trường hợp xe ô tô Công ty không đảm bảo và là chuyến phát sinh gấp, Phòng Hành chính xin ý kiến Ban TGĐ và các Bộ phận liên quan trước khi thuê xe và bổ sung đề xuất sau 24h.",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Phòng Hành chính xin ý kiến Ban TGĐ và các Bộ phận liên quan', 'he_thong': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}, {'y': 'bổ sung đề xuất sau 24h', 'he_thong': 'thiếu', 'bang_chung': 'không có trong ngữ cảnh'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Đại hội đồng cổ đông; Thành viên Hội đồng quản trị...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Trong trường hợp xe ô tô Công ty không đảm bảo và là chuyến phát sinh gấp, xin ý kiến Ban TGĐ và các Bộ phận liên quan / bổ sung đề xuất sau 24h', 'trang_thai': 'thieu', 'bang_chung': ''}]"
+      },
+      "final": "GEN",
+      "len_gt": 265,
+      "len_gen": 269,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D066",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Mẫu đơn dùng để ký đề xuất xe công tác là mẫu số BM01', 'trang_thai': 'co', 'bang_chung': 'BM01'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Mẫu đơn dùng để ký đề xuất xe công tác là mẫu BM01', 'he_thong_co_thieu_sai': 'Hệ thống có, đáp án A đúng mẫu số BM01', 'bang_chung': 'BM01'}]"
+      },
+      "final": "GEN",
+      "len_gt": 130,
+      "len_gen": 236,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D067",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "trước 12h thứ 7 hàng tuần",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Phối hợp với nhân viên phụ trách xe trước mấy giờ thứ mấy hàng tuần', 'he_thong_co_khong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Người đại diện của cổ đông cá nhân phải xuất trình giấy ủy quyền...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'phối hợp với nhân viên phụ trách xe trước mấy giờ thứ mấy hàng tuần', 'he_thong_co_khong': 'sai', 'bang_chung': 'Đáp án hệ thống (Đáp án B) hoàn toàn không liên quan đến câu hỏi (nói về ủy quyền dự họp cổ đông).'}]"
+      },
+      "final": "GEN",
+      "len_gt": 287,
+      "len_gen": 220,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D068",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "nhân viên phụ trách xe (P.HC)",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Chuyển bản ký về cho nhân viên phụ trách xe (P.HC) để lưu trữ', 'he_thong': 'thiếu (đáp án A không liên quan, đáp án B không được cung cấp đầy đủ thông tin này trong ngữ cảnh)', 'dap_an_mau': 'nhân viên phụ trách xe (P.HC)'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'chuyển bản ký về nhân viên phụ trách xe (P.HC) để lưu trữ', 'he_thong': 'Đáp án A trả lời đúng ý; Đáp án B trả lời lạc đề hoàn toàn về hình thức biểu quyết.', 'trang_thai': 'A_dung'}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 350,
+      "len_gen": 208,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D069",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Trường hợp đề xuất xe bị từ chối, đơn vị phải phối hợp lại từ Bước 1.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Đáp án mẫu nhắc đến cổ đông biểu quyết phản đối nghị quyết (không liên quan đến câu hỏi)', 'he_thong': 'Hệ thống trả lời: Trường hợp đề xuất xe bị từ chối, đơn vị phải phối hợp lại từ Bước 1, nhưng thông tin này không có trong ngữ cảnh cung cấp.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Cổ đông biểu quyết phản đối nghị quyết về việc tổ chức lại Công ty...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Trường hợp đề xuất xe bị từ chối, đơn vị phải phối hợp lại từ Bước 1', 'he_thong_co_khong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 275,
+      "len_gen": 122,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D070",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Số lượng thành viên HĐQT từ 5 đến 11 người...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Chuyển thông tin cho bộ phận lái xe và đơn vị đi công tác', 'status': 'thiếu', 'quote': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Đáp án hệ thống trả lời lạc đề hoàn toàn về số lượng thành viên HĐQT",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Chuyển thông tin đăng ký cho bộ phận lái xe, phân công tài xế', 'trang_thai': 'thieu', 'bang_chung': 'không có thông tin trong ngữ cảnh'}]"
+      },
+      "final": "GEN",
+      "len_gt": 185,
+      "len_gen": 278,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D071",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Khi có bất kỳ thay đổi nào khác với thông tin đã đăng ký, đơn vị phải phản hồi ngay về Phòng Hành chính để điều chỉnh và trình ký lại đề xuất.', 'he_thong_co_thieu_sai': 'Hệ thống (Đáp án B) có đầy đủ thông tin này.', 'bang_chung': 'Phản hồi ngay về Phòng Hành chính (P.HC) để điều chỉnh và trình ký lại đề xuất.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Phản hồi ngay về Phòng Hành chính (P.HC) để điều chỉnh và trình ký lại đề xuất.",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Phản hồi ngay về Phòng Hành chính (P.HC) để điều chỉnh và trình ký lại đề xuất.', 'he_thong_co_thieu_sai': 'Hệ thống (Đáp án A) có ý này, tuy nhiên không có trong ngữ cảnh được cung cấp (ngữ cảnh không đề cập đến việc thay đổi thông tin đã đăng ký).', 'bang_chung': 'Phản hồi ngay về Phòng Hành chính (P.HC) để điều chỉnh và trình ký lại đề xuất.'}]"
+      },
+      "final": "GEN",
+      "len_gt": 285,
+      "len_gen": 247,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D072",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Xe công ty gồm xe ô tô con, xe bán tải hoặc xe tải nhỏ do công ty sở hữu hoặc có quyền sử dụng lâu dài... được ưu tiên sử dụng trong các điều kiện: Quãng đường ngắn (<=30km), khối lượng hàng hóa nhỏ/lẻ (<=500kg), điểm đến trong lộ trình, phù hợp điều kiện vận hành, xe có sẵn.', 'he_thong_co': 'Hệ thống (Đáp án B) trả lời đầy đủ các điều kiện ưu tiên sử dụng xe công ty theo ngữ cảnh.', 'he_thong_thieu': '', 'he_thong_sai': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Đáp án B trả lời hoàn toàn về thông báo họp HĐQT, không liên quan gì đến câu hỏi về xe công ty.",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Xe công ty được ưu tiên sử dụng trong các trường hợp: quãng đường ngắn, khối lượng hàng hóa nhỏ/lẻ, điểm đến cùng lộ trình...', 'trang_thai': 'A: có; B: thiếu (lạc đề hoàn toàn sang thông báo họp HĐQT)'}]"
+      },
+      "final": "GEN",
+      "len_gt": 244,
+      "len_gen": 1030,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D073",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Thành viên tiểu ban phải có hiểu biết về lĩnh vực tiểu ban phụ trách...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Chủ động trao đổi và thống nhất lộ trình chung với đơn vị điều phối', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hệ thống trả lời nhầm sang nội dung về thành viên tiểu ban HĐQT (Đáp án B), hoàn toàn không liên quan đến câu hỏi và không có trong ngữ cảnh cung cấp.",
+        "citations_ok": false,
+        "evidence": "{'mau': 'Đáp án mẫu nêu công ty khuyến khích các bộ phận chủ động trao đổi và thống nhất lộ trình chung với đơn vị điều phối theo nguyên tắc tối ưu tuyến đường và thời gian.', 'he_thong_co': 'Không có', 'he_thong_thieu': 'Thiếu toàn bộ nội dung trả lời cho câu hỏi.', 'he_thong_sai': 'Không có'}"
+      },
+      "final": "GEN",
+      "len_gt": 248,
+      "len_gen": 360,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D074",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hạn chế điều xe trong các khung giờ cao điểm",
+        "citations_ok": false,
+        "evidence": "[{'y_chinh': 'Khung giờ hạn chế điều xe', 'dap_an_mau': 'Không có trong ngữ cảnh cung cấp', 'he_thong': 'Hạn chế điều xe trong các khung giờ cao điểm', 'trang_thai': 'sai'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Ủy ban kiểm toán nội bộ có tối thiểu hai (02) thành viên...",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Hạn chế điều xe trong khung giờ cao điểm', 'he_thong_co_thieu_sai': 'sai', 'bang_chung': 'Đáp án B trả lời lạc đề hoàn toàn về Ủy ban kiểm toán nội bộ, không chứa thông tin về việc hạn chế điều xe.'}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 216,
+      "len_gen": 341,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D075",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hàng hóa không rõ nguồn gốc, không có chứng từ hợp lệ.",
+        "citations_ok": false,
+        "evidence": ""
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Hàng hóa không rõ nguồn gốc, không có chứng từ hợp lệ.",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Nghiêm cấm chở hàng hóa không rõ nguồn gốc, không có chứng từ hợp lệ trên xe công ty.', 'he_thong_co_thieu_sai': 'Cả hai đáp án (A và hệ thống) đều không có thông tin này trong ngữ cảnh cung cấp. Ngữ cảnh không đề cập đến quy định cấm chở hàng hóa nào trên xe công ty.', 'bang_chung': 'Không tìm thấy trong ngữ cảnh.'}]"
+      },
+      "final": "TIE",
+      "len_gt": 256,
+      "len_gen": 170,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D076",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Báo cáo lại để cập nhật và lưu hồ sơ",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Khi có mọi thay đổi trên hành trình, phải thực hiện báo cáo lại để cập nhật và lưu hồ sơ (Dữ liệu không có thông tin này trong ngữ cảnh)', 'he_thong': 'Có ý này nhưng ngữ cảnh không hỗ trợ'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Người điều hành bị bãi nhiệm trong các trường hợp...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Khi có mọi thay đổi trên hành trình, phải báo cáo lại để cập nhật và lưu hồ sơ', 'he_thong': 'thiếu (đáp án hệ thống lạc đề hoàn toàn sang việc bãi nhiệm người điều hành)'}]"
+      },
+      "final": "GEN",
+      "len_gt": 228,
+      "len_gen": 294,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D077",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Nhiệm kỳ của Người phụ trách quản trị công ty do HĐQT quyết định...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Nêu rõ yêu cầu đặc biệt trong đề xuất vận chuyển', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y_mau': 'Được bố trí phương tiện phù hợp để đảm bảo an toàn', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Nêu rõ yêu cầu đặc biệt trong đề xuất vận chuyển', 'he_thong': 'hệ thống có', 'chung_cu': 'Nêu rõ yêu cầu đặc biệt trong đề xuất vận chuyển'}, {'y_mau': 'Được bố trí phương tiện phù hợp để đảm bảo an toàn', 'he_thong': 'hệ thống có', 'chung_cu': 'Được bố trí phương tiện phù hợp để đảm bảo an toàn'}]"
+      },
+      "final": "GEN",
+      "len_gt": 113,
+      "len_gen": 365,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D078",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ngày có hiệu lực của quy trình quản lý văn phòng phẩm, vệ sinh phẩm và mực in là 01/07/2024', 'trang_thai': 'Hệ thống có', 'bang_chung': '01/07/2024'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ngày có hiệu lực là 01/07/2024', 'he_thong': 'có', 'bang_chung': 'Ngày có hiệu lực: 01/07/2024'}]"
+      },
+      "final": "GEN",
+      "len_gt": 140,
+      "len_gen": 221,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D079",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Lần ban hành đầu tiên của Quy trình quản lý văn phòng phẩm, vệ sinh phẩm và mực in là lần 1', 'trang_thai': 'Hệ thống có', 'bang_chung': 'Lần ban hành: 1'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Quy chế căn cứ trên: Luật Chứng khoán số 54/2019/QH14, Luật Doanh nghiệp số 59/2020/QH14...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Lần ban hành đầu tiên của Quy trình quản lý văn phòng phẩm, vệ sinh phẩm và mực in là lần 1', 'status': 'sai', 'quote': 'Quy chế căn cứ trên: Luật Chứng khoán số 54/2019/QH14...'}]"
+      },
+      "final": "GEN",
+      "len_gt": 255,
+      "len_gen": 148,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D080",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Định mức sử dụng văn phòng phẩm và mực in đối với khối văn phòng là 120.000 đồng/người/tháng', 'hệ thống có/thiếu/sai': 'có', 'bằng chứng': '120.000 đồng/người/tháng'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Đối với khối văn phòng, định mức sử dụng văn phòng phẩm và mực in là 120.000 đồng/người/tháng.', 'trang_thai': 'Hệ thống (Đáp án A) có', 'bang_chung': '120.000 đồng/người/tháng'}]"
+      },
+      "final": "GEN",
+      "len_gt": 75,
+      "len_gen": 199,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D081",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Định mức chi cho mua ngoài hàng tháng cho khối văn phòng (bao gồm VP Đồng Xoài và trung tâm đào tạo) là 5.000.000/tháng', 'trang_thai': 'có', 'bang_chung': '5.000.000/tháng'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Định mức chi cho mua ngoài hàng tháng cho khối văn phòng (bao gồm VP Đồng Xoài và trung tâm đào tạo) là 5.000.000/tháng', 'he_thong': 'Đáp án A có (5.000.000/tháng); Đáp án B sai hoàn toàn (nói về nhiệm vụ thư ký đại hội).'}]"
+      },
+      "final": "GEN",
+      "len_gt": 341,
+      "len_gen": 234,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D082",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Cân đối định mức từ văn phòng phẩm để nạp mực và mua bình mực mới cho các phòng ban; Đối với những phòng ban có đặc thù công việc cần in nhiều, phải làm Phiếu đề xuất mua thêm hộp mực (chi tiết giá từng loại mực ở biểu mẫu BM01 - QT.ACT.HC-05)",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Đáp án A lạc đề hoàn toàn (nói về cổ đông đăng ký họp Đại hội đồng cổ đông).', 'he_thong': 'Có', 'trich_dan': 'Cổ đông đăng ký theo quy định tại Thông báo họp Đại hội đồng cổ đông...'}, {'y_mau': 'Đáp án B trả lời đúng về nhiệm vụ của Phòng Hành chính đối với mực in dựa trên ngữ cảnh.', 'he_thong': 'Có', 'trich_dan': 'Tùy vào nhu cầu sử dụng, Phòng HC theo dõi thời gian thay mực và đề xuất mua mới...'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Phòng Hành chính theo dõi thời gian thay mực và đề xuất mua mới tùy vào nhu cầu sử dụng (1 thùng gồm 6 bình mực)', 'trang_thai': 'có', 'bang_chung': 'Phòng HC theo dõi thời gian thay mực và đề xuất mua mới. Mỗi lần mua số lượng sẽ là 1 thùng (6 bình mực)'}, {'y': 'Định mức sử dụng mực in cho khối văn phòng và trung tâm khu vực', 'trang_thai': 'có', 'bang_chung': 'Định mức sử dụng VPP và mực in: 120.000/người/tháng'}]"
+      },
+      "final": "GEN",
+      "len_gt": 184,
+      "len_gen": 497,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D083",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Theo quy định, loại hình vận chuyển của xe ô tô phục vụ công tác bao gồm việc đáp ứng nhu cầu đi lại chính đáng, đã được phê duyệt...",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Loại hình vận chuyển / phân loại phương thức vận chuyển của xe công ty', 'danh_gia': 'Cả ĐÁP ÁN A và ĐÁP ÁN B đều không chứa nội dung trả lời đúng cho câu hỏi về loại hình vận chuyển của xe công ty (Đáp án A nói về phiếu biểu quyết, Đáp án B tự bịa nội dung không có trong ngữ cảnh). Hệ thống thiếu hoàn toàn thông tin từ ngữ cảnh.'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Phiếu biểu quyết hợp lệ là phiếu theo mẫu in sẵn do BTC phát ra...",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Loại hình vận chuyển của xe công ty', 'hệ thống B': 'thiếu hoàn toàn (nói về phiếu biểu quyết, không liên quan đến câu hỏi)', 'bằng chứng': 'Phiếu biểu quyết hợp lệ là phiếu theo mẫu...'}]"
+      },
+      "final": "GT",
+      "len_gt": 319,
+      "len_gen": 956,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D084",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Bạn cần gửi yêu cầu bằng văn bản đến công ty trong thời hạn 10 ngày kể từ ngày Đại hội đồng cổ đông thông qua nghị quyết...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Nhu cầu đi lại chính đáng, đã được phê duyệt (họp, hội thảo, công tác, đoàn kiểm tra, nhiệm vụ đột xuất)', 'he_thong_co_thieu_sai': 'sai', 'bang_chung': 'Đáp án hệ thống bịa đặt hoàn toàn nội dung về việc cổ đông yêu cầu công ty mua lại cổ phần không liên quan đến câu hỏi.'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Bạn cần gửi yêu cầu bằng văn bản đến công ty trong thời hạn 10 ngày kể từ ngày Đại hội đồng cổ đông thông qua nghị quyết...",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Đáp án mẫu nêu xe ô tô phục vụ công tác nhằm đáp ứng nhu cầu đi lại chính đáng, đã được phê duyệt (họp, hội nghị, công tác, khảo sát, nhiệm vụ đột xuất).', 'hệ thống có/thiếu/sai': 'thiếu', 'bằng chứng': 'Đáp án hệ thống trả lời hoàn toàn lạc đề (về việc cổ đông yêu cầu công ty mua lại cổ phần).'}]"
+      },
+      "final": "GEN",
+      "len_gt": 234,
+      "len_gen": 542,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D085",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Xe ô tô con', 'he_thong': 'có', 'bang_chung': 'Xe ô tô con'}, {'y': 'Xe bán tải', 'he_thong': 'có', 'bang_chung': 'Xe bán tải'}, {'y': 'Xe tải nhỏ do công ty sở hữu hoặc có quyền sử dụng lâu dài', 'he_thong': 'có', 'bang_chung': 'Xe tải nhỏ do công ty sở hữu hoặc có quyền sử dụng lâu dài'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Xe ô tô con', 'he_thong': 'có', 'bang_chung': 'xe ô tô con'}, {'y_mau': 'Xe bán tải', 'he_thong': 'có', 'bang_chung': 'xe bán tải'}, {'y_mau': 'Xe tải nhỏ do công ty sở hữu hoặc có quyền sử dụng lâu dài, quản lý bởi các phòng ban', 'he_thong': 'có', 'bang_chung': 'xe tải nhỏ do công ty sở hữu hoặc có quyền sử dụng lâu dài, được quản lý và điều phối bởi...'}]"
+      },
+      "final": "GEN",
+      "len_gt": 310,
+      "len_gen": 411,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D086",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Việc ủy quyền trực tuyến có hiệu lực khi...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Ưu tiên sử dụng xe công ty nếu đáp ứng yêu cầu', 'he_thong': 'có', 'chung_cu': 'Ưu tiên sử dụng xe công ty'}, {'y_mau': 'Ưu tiên sắp xếp theo thứ tự: Phục vụ SXKD, sau đó đến nhu cầu hành chính thường xuyên', 'he_thong': 'thiếu', 'chung_cu': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Theo nguyên tắc tiết kiệm và hiệu quả trong quy định về sử dụng phương tiện vận chuyển, thứ tự ưu tiên sắp xếp được quy định như sau...",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Thứ tự ưu tiên sắp xếp yêu cầu vận chuyển theo nguyên tắc tiết kiệm và hiệu quả', 'he_thong': 'thiếu (ngữ cảnh không cung cấp đầy đủ thông tin này, đáp án A nói về xe công ty và sản xuất kinh doanh nhưng ngữ cảnh không chứa Điều 4 Khoản 1 như đáp án A đề cập)'}]"
+      },
+      "final": "GT",
+      "len_gt": 313,
+      "len_gen": 431,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D087",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Thành viên HĐQT có quyền yêu cầu Tổng Giám đốc, Phó Tổng Giám đốc hoặc Người điều hành khác cung cấp thông tin, tài liệu, báo cáo về lĩnh vực phụ trách hoặc vấn đề trình HĐQT phê duyệt.', 'he_thong': 'Đúng (được nêu ở Đáp án B)', 'bang_chung': 'yêu cầu Tổng Giám đốc, Phó Tổng Giám đốc hoặc những Người điều hành khác của Công ty cung cấp các thông tin, tài liệu, báo cáo'}, {'y_mau': 'Quyền được cung cấp thông tin, tài liệu về tình hình tài chính và hoạt động kinh doanh theo Luật Chứng khoán/pháp luật/Điều lệ công ty.', 'he_thong': 'Đúng (được nêu ở Đáp án A và ngữ cảnh cuối)', 'bang_chung': 'quyền được cung cấp các thông tin, tài liệu về tình hình tài chính, hoạt động kinh doanh'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 4,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Có quyền yêu cầu Tổng Giám đốc, Phó Tổng Giám đốc hoặc những Người điều hành khác cung cấp thông tin, tài liệu, báo cáo về lĩnh vực phụ trách hoặc vấn đề trình HĐQT phê duyệt.', 'he_thong_co_khong': 'có', 'bang_chung': 'quyền được cung cấp các thông tin, tài liệu về tình hình tài chính và hoạt động kinh doanh'}]"
+      },
+      "final": "GEN",
+      "len_gt": 280,
+      "len_gen": 360,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D088",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Thời gian công bố: tối thiểu 10 ngày / mười (10) ngày trước ngày khai mạc họp Đại hội đồng cổ đông', 'trạng_thái': 'có', 'bằng_chứng': 'tối thiểu mười (10) ngày trước ngày khai mạc họp Đại hội đồng cổ đông'}, {'y': 'Địa điểm công bố: trên trang thông tin điện tử của công ty', 'trạng_thái': 'có', 'bằng_chứng': 'trên trang thông tin điện tử của Công ty'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Thời gian công bố tối thiểu 10 ngày trước ngày khai mạc họp Đại hội đồng cổ đông', 'he_thong': 'có', 'bang_chung': 'tối thiểu 10 ngày trước ngày khai mạc họp Đại hội đồng cổ đông'}, {'y': 'Nơi công bố trên trang thông tin điện tử của công ty', 'he_thong': 'có', 'bang_chung': 'trên trang thông tin điện tử của công ty'}]"
+      },
+      "final": "TIE",
+      "len_gt": 180,
+      "len_gen": 263,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D089",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Cuộc họp Hội đồng Quản trị được tiến hành khi có từ 3/4 (ba phần tư) tổng số thành viên trở lên dự họp...",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Thành viên HĐQT không được tính vào tỷ lệ thành viên tối thiểu có mặt để tổ chức cuộc họp đối với những quyết định mà thành viên đó có lợi ích mâu thuẫn hoặc có thể mâu thuẫn với lợi ích của Công ty.', 'he_thong_co_thieu_sai': 'có', 'bang_chung': 'Đáp án B sai lệch hoàn toàn so với đáp án mẫu và không trả lời đúng trọng tâm câu hỏi.'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Cuộc họp HĐQT được tiến hành khi có từ 3/4 tổng số thành viên trở lên dự họp hoặc qua người thay thế được ủy quyền.', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y_mau': 'Thành viên HĐQT không có quyền biểu quyết do lợi ích mâu thuẫn không được tính vào tỷ lệ thành viên tối thiểu có mặt để tổ chức cuộc họp.', 'he_thong': 'có', 'bang_chung': 'Thành viên Hội đồng quản trị không được tính vào tỷ lệ thành viên tối thiểu có mặt để có thể tổ chức cuộc họp...'}]"
+      },
+      "final": "GT",
+      "len_gt": 241,
+      "len_gen": 296,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D090",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_trong_dap_an_mau': 'Số lượng thành viên tối thiểu là 02 người', 'trang_thai_he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'ý': 'Số lượng thành viên tối thiểu của tiểu ban là 02 người', 'hệ_thống': 'thiếu', 'bằng_chứng_hệ_thống': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 156,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D091",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Đáp án mẫu cung cấp đầy đủ theo Điều lệ/Luật Doanh nghiệp', 'status': 'có', 'quote': 'không thuộc đối tượng tại khoản 2 Điều 17 Luật Doanh nghiệp...'}, {'y': 'Hệ thống trích dẫn theo Quy chế Quản trị EVNFinance Điều 21', 'status': 'có', 'quote': 'Tiêu chuẩn và điều kiện đối với thành viên Ban Kiểm soát...'}]"
+      },
+      "run2": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Đáp ứng tiêu chuẩn theo Điều lệ, Quy chế BKS, pháp luật', 'he_thong': 'có', 'thieu_sai': '', 'bang_chung': 'Phải đáp ứng đủ các tiêu chuẩn và điều kiện theo quy định tại Điều lệ Công ty, Quy chế tổ chức và hoạt động của Ban Kiểm soát, quy định pháp luật.'}, {'y': 'Không làm việc trong bộ phận kế toán, tài chính', 'he_thong': 'có', 'thieu_sai': '', 'bang_chung': 'Làm việc trong bộ phận kế toán, tài chính của Công ty'}, {'y': 'Không là thành viên/nhân viên công ty kiểm toán độc lập kiểm toán BCTC trong 3 năm liền trước', 'he_thong': 'có', 'thieu_sai': '', 'bang_chung': 'Là thành viên hay nhân viên của công ty kiểm toán độc lập thực hiện kiểm toán các báo cáo tài chính của công ty trong 03 năm liền trước đó.'}]"
+      },
+      "final": "GEN",
+      "len_gt": 453,
+      "len_gen": 592,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D092",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ban Giám đốc và các thành viên HĐQT có quyền đề cử ứng viên Giám đốc', 'trang_thai': 'Thoả mãn ở Đáp án A, Hệ thống bỏ qua (SKIPPED)'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Ban Giám đốc và các thành viên HĐQT có quyền đề cử ứng viên Giám đốc', 'trang_thai': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "GT",
+      "len_gt": 166,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D093",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường, cộng đồng, người lao động', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Các loại báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường, cộng đồng và người lao động', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 105,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D094",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": true,
+        "hallucination_quote": "Tài liệu không nêu rõ chi tiết này. Bạn vui lòng liên hệ Phòng HR.",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Giám đốc gửi cho HĐQT sớm nhất có thể nhưng không ít hơn bảy (07) ngày trước ngày nội dung đó cần được quyết định', 'trang_thai': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Giám đốc gửi kiến nghị cho HĐQT không ít hơn 7 ngày trước ngày cần quyết định', 'he_thong': 'thiếu (đáp án hệ thống từ chối trả lời)'}]"
+      },
+      "final": "GT",
+      "len_gt": 114,
+      "len_gen": 116,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D095",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "{'1': {'desc': 'Việc làm là hoạt động lao động tạo ra thu nhập mà pháp luật không cấm', 'system_status': 'missing', 'system_quote': ''}}"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'ý': 'Định nghĩa việc làm là hoạt động lao động tạo ra thu nhập mà pháp luật không cấm', 'hệ thống': 'thiếu', 'bằng chứng': 'Hệ thống trả lời SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 70,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D096",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Phụ lục hợp đồng lao động không được sửa đổi thời hạn của hợp đồng lao động', 'he_thong_co_hay_thieu_hay_sai': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "{'ground_truth_points': [{'point': 'Phụ lục hợp đồng lao động không được sửa đổi thời hạn của hợp đồng lao động', 'system_status': 'missing', 'quote': ''}]}"
+      },
+      "final": "GT",
+      "len_gt": 159,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D097",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Giải quyết theo quy định của pháp luật, nếu ký sai thẩm quyền thì ký lại', 'he_thong_co_thieu_sai': 'Hệ thống từ chối trả lời (SKIPPED)'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Giải quyết theo quy định của pháp luật và ký lại nếu do ký sai thẩm quyền', 'he_thong': 'thiếu (hệ thống bỏ qua vì độ tin cậy thấp mặc dù ngữ cảnh có chứa thông tin)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 189,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D098",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Thương lượng tập thể là việc đàm phán, thỏa thuận giữa một hoặc nhiều tổ chức đại diện người lao động với một hoặc nhiều người sử dụng lao động (hoặc tổ chức đại diện họ) nhằm xác lập điều kiện lao động, quy định về mối quan hệ giữa các bên và xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định.', 'he_thong': 'Hệ thống bỏ qua (SKIPPED) do độ tin cậy truy xuất thấp, không đưa ra câu trả lời.'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Việc đàm phán, thỏa thuận giữa tổ chức đại diện người lao động và người sử dụng lao động', 'he_thong_co_khong_sai': 'Hệ thống bỏ qua (skipped)'}, {'y_mau': 'Nhằm xác lập điều kiện lao động, quy định quan hệ giữa các bên và xây dựng quan hệ lao động tiến bộ, hài hòa, ổn định', 'he_thong_co_khong_sai': 'Hệ thống bỏ qua (skipped)'}]"
+      },
+      "final": "GT",
+      "len_gt": 298,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D099",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Thời hạn từ 01 năm đến 03 năm', 'trang_thai': 'thiếu', 'bang_chung': 'SKIPPED: Retrieval confidence LOW'}, {'y_mau': 'Do các bên thỏa thuận và ghi trong thỏa ước', 'trang_thai': 'thiếu', 'bang_chung': 'SKIPPED: Retrieval confidence LOW'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Thỏa ước lao động tập thể có thời hạn từ 01 năm đến 03 năm', 'he_thong': 'thiếu (hệ thống từ chối trả lời do Retrieval confidence LOW)', 'bang_chung': 'SKIPPED'}, {'y_mau': 'Thời hạn cụ thể do các bên thỏa thuận và ghi trong thỏa ước', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 137,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D100",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Thực hiện lệnh động viên, huy động quốc phòng, an ninh', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}, {'y_mau': 'Bảo vệ tính mạng, tài sản trong thiên tai, hỏa hoạn, dịch bệnh, thảm họa', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Thực hiện lệnh động viên, huy động bảo đảm nhiệm vụ quốc phòng, an ninh', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Thực hiện công việc bảo vệ tính mạng con người, tài sản trong phòng ngừa, khắc phục hậu quả thiên tai, hỏa hoạn, dịch bệnh nguy hiểm và thảm họa', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "final": "GT",
+      "len_gt": 370,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D101",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Bị buộc xuất cảnh hoặc trục xuất theo quy định pháp luật.', 'he_thong': 'thiếu (hệ thống skipped vì đánh giá thấp độ tin cậy của ngữ cảnh mặc dù ngữ cảnh thực tế có chứa thông tin trả lời)'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Bị buộc xuất cảnh hoặc trục xuất', 'he_thong': 'thiếu (hệ thống bỏ qua do độ tin cậy thấp)', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 194,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D102",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Lộ trình đến 62 tuổi với nam (2028) và 60 tuổi với nữ (2035)', 'he_thong': 'thiếu (hệ thống từ chối trả lời do SKIPPED)'}, {'y_mau': 'Từ năm 2021: nam 60 tuổi 03 tháng, nữ 55 tuổi 04 tháng, mỗi năm tăng thêm 3 tháng (nam) và 4 tháng (nữ)', 'he_thong': 'thiếu'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Tuổi nghỉ hưu của nam là 62 tuổi vào năm 2028, nữ là 60 tuổi vào năm 2035', 'trang_thai': 'hệ thống có', 'bang_chung': 'đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035'}, {'y': 'Lộ trình tăng tuổi nghỉ hưu từ năm 2021 (nam 60 tuổi 3 tháng, nữ 55 tuổi 4 tháng, mỗi năm tăng thêm 3 tháng cho nam và 4 tháng cho nữ)', 'trang_thai': 'hệ thống có', 'bang_chung': 'đủ 60 tuổi 03 tháng đối với lao động nam và đủ 55 tuổi 04 tháng đối với lao động nữ; sau đó, cứ mỗi năm tăng thêm 03 tháng...'}]"
+      },
+      "final": "GT",
+      "len_gt": 260,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D103",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Là đầu mối tiếp nhận yêu cầu', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Phân loại, hướng dẫn, hỗ trợ, giúp đỡ các bên', 'he_thong': 'thiếu', 'bang_chung': ''}, {'y': 'Trong vòng 05 ngày làm việc chuyển đến hòa giải viên lao động, Hội đồng trọng tài hoặc hướng dẫn gửi Tòa án', 'he_thong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Cơ quan chuyên môn về lao động là đầu mối tiếp nhận, phân loại, hướng dẫn, hỗ trợ các bên', 'he_thong_co': 'thiếu', 'bang_chung': 'SKIPPED'}, {'y_mau': 'Trong 05 ngày làm việc, chuyển đến hòa giải viên lao động, Hội đồng trọng tài hoặc hướng dẫn gửi Tòa án', 'he_thong_co': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 283,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D104",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Không được đình công tại nơi sử dụng lao động có thể đe dọa quốc phòng, an ninh, trật tự công cộng hoặc sức khỏe con người', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Không được đình công tại nơi sử dụng lao động nếu việc đình công đe dọa đến quốc phòng, an ninh, trật tự công cộng hoặc sức khỏe con người.', 'he_thong_co_khong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "final": "GT",
+      "len_gt": 150,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D105",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Tổng thu nhập Gross tháng 8/2026 của bà Phạm Thị Cúc là 31,339,285.73 VNĐ', 'trang_thai': 'có', 'bang_chung': '31339285.73'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Tổng thu nhập Gross tháng 8/2026 của bà Phạm Thị Cúc là 31,339,285.73 VNĐ', 'trang_thai': 'hệ thống có', 'bang_chung': '31339285.73'}]"
+      },
+      "final": "DISPUTED",
+      "len_gt": 76,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D106",
+      "run1": {
+        "verdict": "GEN",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "Theo Tài liệu 3 (MauQuyCheLuong-sanKeToan-A.docx): Người lao động: 2 triệu đồng/người/lần.",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Người lao động được hỗ trợ 1.000.000 đồng/người/lần', 'he_thong': 'có', 'chung_cu': 'Người lao động: 1.000.000 đồng/người/lần.'}, {'y_mau': 'Vợ, chồng, bố mẹ, anh, chị, em ruột được hỗ trợ 500.000 đồng/người/lần', 'he_thong': 'có', 'chung_cu': 'Vợ, chồng, bố mẹ, anh, chị, em ruột: 500.000 đồng/người/lần.'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Người lao động được hỗ trợ 1.000.000 đồng/người/lần', 'system': 'có'}, {'y': 'Vợ, chồng, bố mẹ, anh, chị, em ruột được hỗ trợ 500.000 đồng/người/lần', 'system': 'có'}]"
+      },
+      "final": "GEN",
+      "len_gt": 124,
+      "len_gen": 656,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D107",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": true,
+        "hallucination_quote": "hưởng nguyên lương",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Bản thân kết hôn nghỉ 03 ngày', 'he_thong': 'Đúng cả hai đáp án đều có', 'bang_chung': 'Nghỉ 03 ngày'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Bản thân kết hôn nghỉ 03 ngày', 'he_thong': 'có', 'bang_chung': 'nghỉ 03 ngày'}]"
+      },
+      "final": "TIE",
+      "len_gt": 55,
+      "len_gen": 211,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D108",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Nhân viên làm việc tại Công ty trên 03 năm sẽ nhận mức thưởng vào đợt chi trả lương tháng cuối cùng trong năm.', 'trang_thai': 'co', 'bang_chung': 'đợt chi trả lương tháng cuối cùng trong năm'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": false,
+        "evidence": "[{'y': 'Nhân viên trên 3 năm nhận thưởng vào đợt chi trả lương tháng cuối cùng trong năm', 'he_thong': 'có', 'bang_chung': 'đợt chi trả lương tháng cuối cùng trong năm'}]"
+      },
+      "final": "TIE",
+      "len_gt": 120,
+      "len_gen": 229,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D109",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'ý': 'Thưởng dịp Tết Âm lịch hàng năm cho CBCNV', 'hệ thống có': True, 'thiếu': False, 'sai': False, 'bằng chứng': 'Vào dịp tết âm lịch hàng năm, Công Ty sẽ có thưởng cho CBCNV Công ty.'}, {'ý': 'Mức thưởng là 01 tháng lương cơ bản của năm trước liền kề', 'hệ thống có': True, 'thiếu': False, 'sai': False, 'bằng chứng': 'Mức thưởng: 01 tháng lương cơ bản của năm trước liền kề.'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Vào dịp Tết Âm lịch hàng năm, Công ty sẽ thưởng cho CBCNV.', 'status': 'có', 'quote': 'Vào dịp tết âm lịch hàng năm, Công Ty sẽ có thưởng cho CBCNV Công ty.'}, {'y': 'Mức thưởng: 01 tháng lương cơ bản của năm trước liền kề.', 'status': 'có', 'quote': 'Mức thưởng: 01 tháng lương cơ bản của năm trước liền kề.'}]"
+      },
+      "final": "TIE",
+      "len_gt": 107,
+      "len_gen": 446,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D110",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Bản thân kết hôn nghỉ 03 ngày', 'he_thong_co': '03 ngày', 'bang_chung': '03 ngày'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Bản thân kết hôn nghỉ 03 ngày', 'dap_an_a': 'có (\"03 ngày\")', 'dap_an_b': 'có (\"03 ngày\")'}]"
+      },
+      "final": "TIE",
+      "len_gt": 74,
+      "len_gen": 223,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D111",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y': 'Mức hỗ trợ công tác phí khi đi TP Hồ Chí Minh, các tỉnh miền Trung, nam là 2.000.000 đồng/ngày', 'trang_thai': 'he_thong_co', 'bang_chung': '2.000.000 đồng/ngày'}, {'y': 'Mức phụ cấp lưu trú khi công tác tại thành phố Hồ Chí Minh là 450.000 đồng/ngày', 'trang_thai': 'he_thong_co', 'bang_chung': '450.000 đồng/ngày'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Mức phụ cấp lưu trú tại TP Hồ Chí Minh: 450.000 đồng/ngày', 'he_thong_co_khong_sai': 'Hệ thống có nêu nhưng gộp chung và nhầm lẫn với mức 2.000.000 đồng/ngày', 'bang_chung': '450.000 đồng/ngày'}, {'y_mau': 'Mức hỗ trợ công tác phí đi TP Hồ Chí Minh (từ 2 ngày trở lên): 2.000.000 đồng/ngày', 'he_thong_co_khong_sai': 'Hệ thống có nêu chính xác', 'bang_chung': '2.000.000 đồng/ngày'}]"
+      },
+      "final": "TIE",
+      "len_gt": 95,
+      "len_gen": 492,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D112",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Số lượng đồng phục: 4 bộ/năm', 'he_thong': 'có', 'bang_chung': '4 bộ đồng phục/năm'}, {'y': 'Thời điểm cấp: 2 đợt vào tháng 01 và tháng 07 hàng năm', 'he_thong': 'có', 'bang_chung': 'tháng 01 và tháng 07 hàng năm'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Số lượng đồng phục: 4 bộ/năm', 'he_thong': 'có', 'bang_chung': '4 bộ đồng phục/năm'}, {'y': 'Thời điểm cấp: tháng 01 và tháng 07 hàng năm (2 đợt)', 'he_thong': 'có', 'bang_chung': 'chia làm 2 đợt vào tháng 01 và tháng 07 hàng năm'}]"
+      },
+      "final": "TIE",
+      "len_gt": 97,
+      "len_gen": 224,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D113",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Tự nhận xét đánh giá', 'he_thong': 'có', 'bang_chung': 'tự nhận xét đánh giá'}, {'y_mau': 'Đánh giá hoạt động hằng năm vào dịp cuối năm', 'he_thong': 'có', 'bang_chung': 'đánh giá hoạt động hằng năm vào dịp cuối năm'}, {'y_mau': 'Đánh giá đột xuất', 'he_thong': 'có', 'bang_chung': 'đánh giá đột xuất'}, {'y_mau': 'Cách thức khác do Hội đồng quản trị lựa chọn vào từng thời điểm', 'he_thong': 'có', 'bang_chung': 'cách thức khác do Hội đồng quản trị lựa chọn vào từng thời điểm'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 3,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Hình thức đánh giá hiệu quả làm việc gồm: tự nhận xét đánh giá; đánh giá hoạt động hằng năm vào dịp cuối năm; đánh giá đột xuất; cách thức khác do HĐQT lựa chọn.', 'trang_thai': 'thieu', 'bang_chung': 'Đáp án hệ thống thiếu thông tin này (Đáp án A có nhắc đến phần thẩm quyền nhưng thiếu hình thức, Đáp án B nêu đúng các hình thức)'}]"
+      },
+      "final": "GT",
+      "len_gt": 204,
+      "len_gen": 1044,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D114",
+      "run1": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_trong_dap_an_mau': 'Hội đồng Quản trị phải bổ nhiệm ít nhất 01 người làm các nhiệm vụ của Người phụ trách quản trị công ty.', 'he_thong_co_thieu_sai': 'Hệ thống có cả hai đáp án A và B (trong trường hợp này prompt cung cấp hai đáp án giống nhau về bản chất), đều nêu đúng và đủ ý dựa trên ngữ cảnh.', 'bang_chung': 'Hội đồng Quản trị phải bổ nhiệm ít nhất 01 người'}]"
+      },
+      "run2": {
+        "verdict": "TIE",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'HĐQT bổ nhiệm ít nhất 01 người làm nhiệm vụ Người phụ trách quản trị công ty', 'trạng_thái': 'có', 'bằng_chứng': 'ít nhất 01 người'}]"
+      },
+      "final": "TIE",
+      "len_gt": 103,
+      "len_gen": 175,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D115",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Hợp đồng lao động không xác định thời hạn', 'trang_thai': 'co', 'bang_chung': 'Hợp đồng lao động không xác định thời hạn'}, {'y': 'Hợp đồng lao động xác định thời hạn (không quá 36 tháng)', 'trang_thai': 'co', 'bang_chung': 'Hợp đồng lao động xác định thời hạn, trong đó hai bên xác định thời hạn... trong thời gian không quá 36 tháng'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": null,
+        "citations_ok": true,
+        "evidence": "[{'y': 'Hợp đồng lao động không xác định thời hạn', 'he_thong': 'có', 'bang_chung': 'Hợp đồng lao động không xác định thời hạn'}, {'y': 'Hợp đồng lao động xác định thời hạn (không quá 36 tháng)', 'he_thong': 'có', 'bang_chung': 'Hợp đồng lao động xác định thời hạn, trong đó hai bên xác định thời hạn... trong thời gian không quá 36 tháng'}]"
+      },
+      "final": "GT",
+      "len_gt": 200,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D116",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên', 'trang_thai': 'co', 'bang_chung': 'người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên'}, {'y': 'Người lao động đủ tuổi nghỉ hưu (trừ trường hợp có thỏa thuận khác)', 'trang_thai': 'co', 'bang_chung': 'Người lao động đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này, trừ trường hợp có thỏa thuận khác'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Người lao động đủ tuổi nghỉ hưu', 'trang_thai': 'thieu', 'bang_chung': ''}, {'y': 'Người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên', 'trang_thai': 'co', 'bang_chung': 'người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên'}]"
+      },
+      "final": "GT",
+      "len_gt": 277,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D117",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Không được ép buộc người lao động chi tiêu lương vào mua hàng hóa, dịch vụ của người sử dụng lao động hoặc đơn vị do người sử dụng lao động chỉ định.', 'he_thong_co_khong': 'thiếu', 'bang_chung': ''}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Không được ép buộc người lao động chi tiêu lương mua hàng hóa, dịch vụ của người sử dụng lao động hoặc đơn vị chỉ định.', 'he_thong': 'thiếu', 'bang_chung': 'Hệ thống AI hiện đang bận hoặc gặp sự cố kết nối.'}]"
+      },
+      "final": "GT",
+      "len_gt": 194,
+      "len_gen": 84,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D118",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y_mau': 'Trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc', 'he_thong': 'thiếu (hệ thống từ chối trả lời do SKIPPED)'}, {'y_mau': 'Tiết lộ bí mật kinh doanh/công nghệ, xâm phạm quyền sở hữu trí tuệ, gây thiệt hại nghiêm trọng hoặc quấy rối tình dục', 'he_thong': 'thiếu'}, {'y_mau': 'Tái phạm khi đang bị kỷ luật kéo dài thời hạn nâng lương hoặc cách chức', 'he_thong': 'thiếu'}, {'y_mau': 'Tự ý bỏ việc 05 ngày/30 ngày hoặc 20 ngày/365 ngày không có lý do chính đáng', 'he_thong': 'thiếu'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 5,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y_mau': 'Trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc', 'he_thong': 'Có', 'bang_chung': 'Trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc'}, {'y_mau': 'Tiết lộ bí mật kinh doanh/công nghệ, xâm phạm quyền sở hữu trí tuệ, gây thiệt hại nghiêm trọng hoặc quấy rối tình dục', 'he_thong': 'Có', 'bang_chung': 'Tiết lộ bí mật kinh doanh/công nghệ, xâm phạm quyền sở hữu trí tuệ, gây thiệt hại nghiêm trọng/đặc biệt nghiêm trọng... hoặc quấy rối tình dục'}, {'y_mau': 'Tái phạm khi đang bị kỷ luật kéo dài thời hạn nâng lương hoặc cách chức', 'he_thong': 'Có', 'bang_chung': 'Tái phạm khi đang bị kỷ luật kéo dài thời hạn nâng lương hoặc cách chức'}, {'y_mau': 'Tự ý bỏ việc 05 ngày/30 ngày hoặc 20 ngày/365 ngày không có lý do chính "
+      },
+      "final": "GT",
+      "len_gt": 494,
+      "len_gen": 76,
+      "len_warn": true,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D119",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "[{'y': 'Thời gian nghỉ thai sản trước và sau khi sinh là 6 tháng', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}, {'y': 'Thời gian nghỉ trước khi sinh tối đa không quá 2 tháng', 'he_thong': 'thiếu', 'bang_chung': 'SKIPPED'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": false,
+        "evidence": "{'1': {'desc': 'Thời gian nghỉ thai sản 06 tháng', 'system_status': 'none'}, '2': {'desc': 'Nghỉ trước khi sinh tối đa không quá 02 tháng', 'system_status': 'none'}}"
+      },
+      "final": "GT",
+      "len_gt": 128,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    },
+    {
+      "id": "D120",
+      "run1": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Thời hiệu yêu cầu Tòa án giải quyết tranh chấp lao động tập thể về quyền là 01 năm kể từ ngày phát hiện ra hành vi vi phạm', 'trang_thai': 'Hệ thống thiếu (SKIPPED)'}]"
+      },
+      "run2": {
+        "verdict": "GT",
+        "relevance": 1,
+        "hallucination": false,
+        "hallucination_quote": "",
+        "citations_ok": true,
+        "evidence": "[{'y': 'Thời hiệu yêu cầu Tòa án giải quyết tranh chấp lao động tập thể về quyền là 01 năm kể từ ngày phát hiện ra hành vi vi phạm.', 'he_thong': 'thiếu (hệ thống từ chối trả lời do SKIPPED)'}]"
+      },
+      "final": "GT",
+      "len_gt": 177,
+      "len_gen": 76,
+      "len_warn": false,
+      "cite_in_context": 0.0
+    }
+  ],
+  "summary": {
+    "n": 120,
+    "GT": 41,
+    "GEN": 41,
+    "TIE": 30,
+    "DISPUTED": 8,
+    "correctness_rate": 0.5917,
+    "relevance_mean": 3.19,
+    "hallucination_rate": 0.325,
+    "citations_ok_rate": 0.3083,
+    "len_warn": 31,
+    "cite_in_context_mean": 0.0
+  }
+}

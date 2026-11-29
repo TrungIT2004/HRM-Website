@@ -1,0 +1,70 @@
+{
+  "id": "PMS045",
+  "question": "Tiêu chuẩn và điều kiện Thành viên HĐQT được quy định theo Điều nào của Luật Doanh nghiệp?",
+  "golden_answer": "Trang 30\n\n(Căn cứ quy định tại Khoản 1, Khoản 2  Điều 155 Luật doanh nghiệp số 59/2020/QH14, Điều 275 \nNghị định số 155/2020/NĐ-CP)\n\n1. Thành viên Hội đồng quản trị phải đáp ứng các tiêu chuẩn và điều kiện theo quy định tại khoản 1, \nkhoản 2 Điều 155 Luật Doanh nghiệp và Điều lệ công ty.\n\n2. Chủ tịch Hội đồng quản trị không được kiêm nhiệm chức danh Giám đốc của 01 công ty đại \nchúng. \n3. Thành viên Hội đồng quản trị của một công ty đại chúng chỉ được đồng thời là thành viên Hội \nđồng quản trị tại tối đa 05 công ty khác.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 49. Tiêu chuẩn và điều kiện Thành viên HĐQT",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 519,
+  "output_tokens": 90,
+  "total_tokens": 609,
+  "ttft_ms": 11722.4,
+  "generation_time_ms": 11722.4,
+  "total_latency_ms": 11722.4,
+  "generated_answer": "Tiêu chuẩn và điều kiện Thành viên HĐQT được quy định căn cứ theo Khoản 1, Khoản 2 Điều 155 Luật doanh nghiệp số 59/2020/QH14 và Điều 275 Nghị định số 155/2020/NĐ-CP (được quy định chi tiết tại Điều 49 của Quy chế quản trị).\n\nCăn cứ: \n- Điều 49. Tiêu chuẩn và điều kiện Thành viên HĐQT, Chương 3 – Hội đồng quản trị, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 30).",
+  "rewritten_query": "Tiêu chuẩn và điều kiện Thành viên HĐQT được quy định theo Điều nào của Luật Doanh nghiệp?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 49. Tiêu chuẩn và điều kiện Thành viên HĐQT",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8443
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 3. Cơ cấu thành viên HĐQT như sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7649
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7632
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7598
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 95. Quy định về việc đánh giá hoạt động của Thành viên HĐQT, Kiểm soát viên, Giám",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7159
+    }
+  ],
+  "error": null
+}

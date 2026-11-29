@@ -1,0 +1,70 @@
+{
+  "id": "PMS057",
+  "question": "Người phụ trách quản trị công ty được bổ nhiệm bởi ai?",
+  "golden_answer": "(Căn cứ Khoản 1 Điều 32 Điều lệ công ty)\n\nHội đồng quản trị của Công ty phải bổ nhiệm ít nhất 01 người phụ trách quản trị công ty để hỗ trợ \ncông tác quản trị công ty tại doanh nghiệp. Người phụ trách quản trị công ty có thể kiêm nhiệm làm \nThư ký công ty theo quy định tại khoản 5 Điều 156 Luật Doanh nghiệp.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 69. Việc bổ nhiệm Người phụ trách quản trị công ty",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 484,
+  "output_tokens": 59,
+  "total_tokens": 543,
+  "ttft_ms": 6634.3,
+  "generation_time_ms": 6634.3,
+  "total_latency_ms": 6634.3,
+  "generated_answer": "Người phụ trách quản trị công ty được bổ nhiệm bởi Hội đồng quản trị (HĐQT) của Công ty.\n\nCăn cứ: \n- Điều 69, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 37)\n- Khoản 7, Điều 46, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 28)",
+  "rewritten_query": "Người phụ trách quản trị công ty được bổ nhiệm bởi ai?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 69. Việc bổ nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8134
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 2. Giải thích thuật ngữ và chữ viết tắt > 7. Đại biểu: là Cổ đông, người đại diện (người được cổ đông ủy quyền)",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7357
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 70. Các trường hợp miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7261
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 71. Thông báo bổ nhiệm, miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7218
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT > 7. Bổ nhiệm Người phụ trách quản trị công ty;",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6369
+    }
+  ],
+  "error": null
+}

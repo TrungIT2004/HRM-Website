@@ -1,0 +1,70 @@
+{
+  "id": "PMS096",
+  "question": "Cổ đông hoặc nhóm cổ đông nắm giữ cổ phần phổ thông có quyền đề cử tối đa bao nhiêu ứng viên thành viên Ban kiểm soát?",
+  "golden_answer": "1. Việc ứng cử, đề cử thành viên Ban kiểm soát được thực hiện tương tự quy định tại khoản 1, Điều 25 Điều lệ Công ty. Cổ đông nắm giữ cổ phần có quyền biểu quyết có quyền gộp số quyền biểu quyết của từng người lại với nhau để đề cử các Kiểm soát viên. Cổ đông hoặc nhóm cổ đông nắm giữ từ 5% đến dưới 20% được đề cử tối đa một (01) ứng viên; từ 20% đến dưới 50% được đề cử tối đa hai (02) ứng viên; và nếu từ 50% trở lên được đề cử tối đa 03 số ứng viên.",
+  "category": "bks",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 502,
+  "output_tokens": 99,
+  "total_tokens": 601,
+  "ttft_ms": 5830.5,
+  "generation_time_ms": 5830.5,
+  "total_latency_ms": 5830.5,
+  "generated_answer": "Cổ đông hoặc nhóm cổ đông nắm giữ cổ phần có quyền biểu quyết được quyền đề cử ứng viên thành viên Ban kiểm soát tương ứng với tỷ lệ sở hữu như sau:\n- Từ 5% đến dưới 20%: Được đề cử tối đa một (01) ứng viên.\n- Từ 20% đến dưới 50%: Được đề cử tối đa hai (02) ứng viên.\n- Từ 50% trở lên: Được đề cử tối đa 03 số ứng viên.\n\nCăn cứ: Điều 76, Chương 4 – Ban kiểm soát (QuyCheQuanTri-Petrolimex-PMSC.pdf).",
+  "rewritten_query": "Cổ đông hoặc nhóm cổ đông nắm giữ cổ phần phổ thông có quyền đề cử tối đa bao nhiêu ứng viên thành viên Ban kiểm soát?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8642
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8346
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8272
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7363
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 77. Cách thức bầu thành viên Ban Kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7265
+    }
+  ],
+  "error": null
+}

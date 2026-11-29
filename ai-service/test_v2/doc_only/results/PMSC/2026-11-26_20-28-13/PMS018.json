@@ -1,0 +1,70 @@
+{
+  "id": "PMS018",
+  "question": "Cổ đông hoặc nhóm cổ đông kiến nghị phải nắm giữ ít nhất bao nhiêu phần trăm cổ phần phổ thông?",
+  "golden_answer": "quản trị, thành viên Ban kiểm soát; \nc. Phiếu biểu quyết/bầu cử; \nd. Dự thảo nghị quyết đối với từng vấn đề trong chương trình họp. \n4. Cổ đông hoặc nhóm cổ đông theo quy định tại khoản 2 Điều 12 Điều lệ công ty có quyền kiến \nnghị vấn đề đưa vào chương trình họp Đại hội đồng cổ đông. Kiến nghị phải bằng văn bản và \nphải được gửi đến Công ty chậm nhất [03 ngày] làm việc trước ngày khai mạc cuộc họp.  \nKiến nghị phải ghi rõ tên cổ đông, số lượng từng loại cổ phần của cổ đông, địa chỉ liên lạc, \nquốc tịch, số Thẻ căn cước công dân, Giấy chứng minh nhân dân, Hộ chiếu hoặc chứng thực \ncá nhân hợp pháp khác đối với cổ đông là cá nhân; tên, mã số doanh nghiệp hoặc số quyết \nđịnh thành lập, địa chỉ trụ sở chính đối với cổ đông là tổ chức; số lượng và loại cổ phần cổ \nđông đó nắm giữ, và vấn đề kiến nghị đưa vào chương trình họp. \n5. Người triệu tập họp Đại hội đồng cổ đông có quyền từ chối kiến nghị quy định tại khoản 4 \nĐiều này nếu thuộc một trong các trường hợp sau: \na. Kiến nghị được gửi đến không đúng quy định tại khoản 4 Điều này; \nb. Vào thời điểm kiến nghị, cổ đông hoặc nhóm cổ đông không nắm giữ đủ từ [5%] cổ phần phổ",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 487,
+  "output_tokens": 120,
+  "total_tokens": 607,
+  "ttft_ms": 33538.9,
+  "generation_time_ms": 33538.9,
+  "total_latency_ms": 33538.9,
+  "generated_answer": "Dựa trên tài liệu quy chế nội bộ của công ty, để có quyền kiến nghị vấn đề đưa vào chương trình họp Đại hội đồng cổ đông, cổ đông hoặc nhóm cổ đông phải nắm giữ từ **5%** cổ phần phổ thông trở lên (vào thời điểm kiến nghị, cổ đông hoặc nhóm cổ đông phải nắm giữ đủ từ [5%] cổ phần phổ thông).\n\n*Căn cứ trích dẫn:* \n- [TÀI LIỆU 2]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông (Khoản 4 và Khoản 5 điểm b).",
+  "rewritten_query": "Cổ đông hoặc nhóm cổ đông kiến nghị phải nắm giữ ít nhất bao nhiêu phần trăm cổ phần phổ thông?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 18,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7712
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7604
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7237
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7084
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16. Điều kiện để nghị quyết được thông qua",
+      "page_number": 19,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.662
+    }
+  ],
+  "error": null
+}

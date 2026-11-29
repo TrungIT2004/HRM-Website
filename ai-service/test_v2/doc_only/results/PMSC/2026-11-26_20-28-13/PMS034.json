@@ -1,0 +1,70 @@
+{
+  "id": "PMS034",
+  "question": "Phiếu lấy ý kiến phải có những nội dung chủ yếu nào?",
+  "golden_answer": "a. \nPhiếu lấy ý kiến phải có các nội dung chủ yếu sau đây:\n\n- \nTên, địa chỉ trụ sở chính, mã số doanh nghiệp; \n- \nMục đích lấy ý kiến; \n- \nHọ, tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân đối với cổ đông là cá nhân; tên, \nmã số doanh nghiệp hoặc số giấy tờ pháp lý của tổ chức, địa chỉ trụ sở chính đối với cổ đông là tổ \nchức hoặc họ, tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân đối với đại diện của cổ \nđông là tổ chức; số lượng cổ phần của từng loại và số phiếu biểu quyết/ phiếu bầu cử  của cổ \nđông; \n- \nVấn đề cần lấy ý kiến để thông qua quyết định; \n- \nPhương án biểu quyết bao gồm tán thành, không tán thành và không có ý kiến đối với từng vấn đề \nlấy ý kiến; \n- \nPhương án bầu cử (nếu có); \n- \nThời hạn phải gửi về Công ty phiếu lấy ý kiến đã được trả lời; \n- \nHọ, tên, chữ ký của Chủ tịch Hội đồng quản trị.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 485,
+  "output_tokens": 260,
+  "total_tokens": 745,
+  "ttft_ms": 8986.4,
+  "generation_time_ms": 8986.4,
+  "total_latency_ms": 8986.4,
+  "generated_answer": "Phiếu lấy ý kiến phải có các nội dung chủ yếu sau đây:\n\n- Tên, địa chỉ trụ sở chính, mã số doanh nghiệp;\n- Mục đích lấy ý kiến;\n- Họ, tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân đối với cổ đông là cá nhân; tên, mã số doanh nghiệp hoặc số giấy tờ pháp lý của tổ chức, địa chỉ trụ sở chính đối với cổ đông là tổ chức hoặc họ, tên, địa chỉ liên lạc, quốc tịch, số giấy tờ pháp lý của cá nhân đối với đại diện của cổ đông là tổ chức; số lượng cổ phần của từng loại và số phiếu biểu quyết/ phiếu bầu cử của cổ đông;\n- Vấn đề cần lấy ý kiến để thông qua quyết định;\n- Phương án biểu quyết bao gồm tán thành, không tán thành và không có ý kiến đối với từng vấn đề lấy ý kiến;\n- Phương án bầu cử (nếu có);\n- Thời hạn phải gửi về Công ty phiếu lấy ý kiến đã được trả lời;\n- Họ, tên, chữ ký của Chủ tịch Hội đồng quản trị.\n\n---\n**Căn cứ tài liệu:** QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 21, Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý kiến, khoản 3. Quy định về Phiếu lấy ý kiến)",
+  "rewritten_query": "Phiếu lấy ý kiến phải có những nội dung chủ yếu nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7857
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 4. Kiểm phiếu và lập Biên bản kiểm phiếu",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.705
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý > 3. Quy định về Phiếu lấy ý kiến",
+      "page_number": 22,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7009
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương XIV > Điều 201. Lấy ý kiến về đình công",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6828
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương III > Điều 44. Phương án sử dụng lao động",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6786
+    }
+  ],
+  "error": null
+}

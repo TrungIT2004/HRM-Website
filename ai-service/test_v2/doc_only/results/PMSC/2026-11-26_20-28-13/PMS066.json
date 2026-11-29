@@ -1,0 +1,70 @@
+{
+  "id": "PMS066",
+  "question": "Nhiệm kỳ của Giám đốc là bao nhiêu năm?",
+  "golden_answer": "(Căn cứ quy định tại Khoản 5 Điều 162 Luật doanh nghiệp số 59/2020/QH14; Khoản 3 Điều 35 Điều \nlệ công ty)\n\nNhiệm kỳ của Giám đốc không quá 05 năm và có thể được bổ nhiệm lại với số nhiệm kỳ không hạn \nchế.\n\nGiám đốc phải đáp ứng các tiêu chuẩn, điều kiện sau đây:\n\na. Không thuộc đối tượng quy định tại khoản 2 Điều 17 của Luật Doanh nghiệp; \nb. Không được là người có quan hệ gia đình của người quản lý doanh nghiệp, Kiểm soát viên của\n\ncông ty và công ty mẹ; người đại diện phần vốn nhà nước, người đại diện phần vốn của doanh \nnghiệp tại công ty và công ty mẹ; \nc. Có trình độ chuyên môn, kinh nghiệm trong quản trị kinh doanh của công ty.",
+  "category": "giam_doc",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 82. Nhiệm kỳ, tiêu chuẩn và điều kiện của Giám đốc",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 477,
+  "output_tokens": 45,
+  "total_tokens": 522,
+  "ttft_ms": 91607.0,
+  "generation_time_ms": 91607.0,
+  "total_latency_ms": 91607.0,
+  "generated_answer": "Nhiệm kỳ của Giám đốc không quá 05 năm và có thể được bổ nhiệm lại với số nhiệm kỳ không hạn chế.\n\nCăn cứ: Điều 82, Chương 5 - Giám đốc, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 43).",
+  "rewritten_query": "Nhiệm kỳ của Giám đốc là bao nhiêu năm?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 82. Nhiệm kỳ, tiêu chuẩn và điều kiện của Giám đốc",
+      "page_number": 43,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8448
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 48. Số lượng, nhiệm kỳ và cơ cấu thành viên Hội đồng quản trị HĐQT > 1. Số lượng thành viên Hội đồng quản trị là 05 người.",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7688
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 84. .Bổ nhiệm, miễn nhiệm, ký hợp đồng, chấm dứt hợp đồng đối với Giám đốc",
+      "page_number": 44,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7298
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao",
+      "page_number": 46,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7214
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6882
+    }
+  ],
+  "error": null
+}

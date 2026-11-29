@@ -1,0 +1,70 @@
+{
+  "id": "PMS090",
+  "question": "Tiêu chuẩn của Trưởng Ban kiểm soát về trình độ học vấn là gì?",
+  "golden_answer": "4. Trưởng Ban kiểm soát do Ban kiểm soát bầu trong số các Kiểm soát viên; việc bầu, miễn nhiệm, bãi nhiệm theo nguyên tắc đa số. Quyền và nghĩa vụ của Trưởng Ban kiểm soát do Điều lệ công ty quy định. Ban kiểm soát phải có hơn một nửa số Kiểm soát viên thường trú tại Việt Nam. Trưởng Ban kiểm soát phải có bằng tốt nghiệp đại học trở lên thuộc một trong các chuyên ngành kinh tế, tài chính, kế toán, kiểm toán, luật, quản trị kinh doanh hoặc chuyên ngành có liên quan đến hoạt động kinh doanh của doanh nghiệp, trừ trường hợp Điều lệ công ty có quy định tiêu chuẩn khác cao hơn.",
+  "category": "bks",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 474,
+  "output_tokens": 161,
+  "total_tokens": 635,
+  "ttft_ms": 287919.3,
+  "generation_time_ms": 287919.3,
+  "total_latency_ms": 287919.3,
+  "generated_answer": "Trưởng Ban kiểm soát phải có các tiêu chuẩn về trình độ học vấn như sau:\n- Phải có bằng tốt nghiệp đại học trở lên.\n- Thuộc một trong các chuyên ngành: kinh tế, tài chính, kế toán, kiểm toán, luật, quản trị kinh doanh hoặc chuyên ngành có liên quan đến hoạt động kinh doanh của doanh nghiệp (hoặc chuyên ngành phù hợp với hoạt động kinh doanh của doanh nghiệp, trừ trường hợp Điều lệ công ty có quy định tiêu chuẩn khác cao hơn).\n\nCăn cứ: \n- CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát (Trang 40)\n- CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 75. Tiêu chuẩn và điều kiện của thành viên Ban Kiểm soát",
+  "rewritten_query": "Tiêu chuẩn của Trưởng Ban kiểm soát về trình độ học vấn là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 75. Tiêu chuẩn và điều kiện của thành viên Ban Kiểm soát",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8116
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7593
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 74. Số lượng, nhiệm kỳ, thành phần và cơ cấu thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7341
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 75. Tiêu chuẩn và điều kiện của thành viên Ban Kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7219
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 73. Vai trò, quyền, nghĩa vụ của Ban kiểm soát, trách nhiệm của thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7075
+    }
+  ],
+  "error": null
+}

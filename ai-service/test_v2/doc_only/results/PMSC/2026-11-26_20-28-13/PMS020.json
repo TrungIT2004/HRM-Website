@@ -1,0 +1,70 @@
+{
+  "id": "PMS020",
+  "question": "Văn bản ủy quyền phải nêu rõ những nội dung nào?",
+  "golden_answer": "b. Việc ủy quyền cho cá nhân, tổ chức đại diện dự họp Đại hội đồng cổ đông theo quy định tại\n\nĐiểm a Khoản 2 Điều này phải lập thành văn bản. Văn bản ủy quyền được lập theo quy định \ncủa pháp luật về dân sự và phải nêu rõ tên cổ đông ủy quyền, tên cá nhân, tổ chức được ủy \nquyền, số lượng cổ phần được ủy quyền, nội dung ủy quyền, phạm vi ủy quyền, thời hạn ủy \nquyền, chữ ký của bên ủy quyền và bên được ủy quyền.\n\nNgười được ủy quyền dự họp Đại hội đồng cổ đông phải nộp văn bản ủy quyền khi đăng ký \ndự họp. Trường hợp ủy quyền lại thì người tham dự họp phải xuất trình thêm văn bản ủy \nquyền ban đầu của cổ đông, người đại diện theo ủy quyền của cổ đông là tổ chức (nếu trước \nđó chưa đăng ký với Công ty). \nc. Phiếu biểu quyết/Phiếu bầu cử của người được ủy quyền dự họp trong phạm vi được ủy\n\nquyền vẫn có hiệu lực khi xảy ra một trong các trường hợp sau đây trừ trường hợp:",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 460,
+  "output_tokens": 109,
+  "total_tokens": 569,
+  "ttft_ms": 57180.9,
+  "generation_time_ms": 57180.9,
+  "total_latency_ms": 57180.9,
+  "generated_answer": "Văn bản ủy quyền (đối với việc ủy quyền cho cá nhân, tổ chức đại diện dự họp Đại hội đồng cổ đông) phải nêu rõ các nội dung sau:\n- Tên cổ đông ủy quyền\n- Tên cá nhân, tổ chức được ủy quyền\n- Số lượng cổ phần được ủy quyền\n- Nội dung ủy quyền\n- Phạm vi ủy quyền\n- Thời hạn ủy quyền\n- Chữ ký của bên ủy quyền và bên được ủy quyền\n\nNguồn căn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty.",
+  "rewritten_query": "Văn bản ủy quyền phải nêu rõ những nội dung nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 13,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7963
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 27. Việc ủy quyền cho người đại diện dự họp Đại hội đồng cổ đông trực tuyến",
+      "page_number": 24,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7445
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương III > Điều 21. Nội dung hợp đồng lao động",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7101
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 48,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6537
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 20. Công bố Nghị quyết, Biên bản họp Đại hội đồng cổ đông",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6504
+    }
+  ],
+  "error": null
+}

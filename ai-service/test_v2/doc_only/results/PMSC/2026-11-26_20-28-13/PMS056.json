@@ -1,0 +1,70 @@
+{
+  "id": "PMS056",
+  "question": "Thành viên HĐQT có lợi ích liên quan đến nội dung biểu quyết phải làm gì?",
+  "golden_answer": "mà thành viên đó hoặc người liên quan tới thành viên đó có lợi ích và lợi ích đó mâu thuẫn hoặc \ncó thể mâu thuẫn với lợi ích của Công ty. Thành viên Hội đồng quản trị không được tính vào tỷ lệ \nthành viên tối thiểu có mặt để có thể tổ chức cuộc họp Hội đồng quản trị về những quyết định mà \nthành viên đó không có quyền biểu quyết; \nc. Theo quy định tại điểm d khoản 11 Điều 30, khi có vấn đề phát sinh tại cuộc họp liên quan đến lợi\n\ních hoặc quyền biểu quyết của thành viên Hội đồng quản trị mà thành viên đó không tự nguyện từ",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 468,
+  "output_tokens": 522,
+  "total_tokens": 990,
+  "ttft_ms": 30147.1,
+  "generation_time_ms": 30147.1,
+  "total_latency_ms": 30147.1,
+  "generated_answer": "Theo quy định tại tài liệu nội bộ của công ty, thành viên Hội đồng quản trị (HĐQT) có lợi ích liên quan đến nội dung biểu quyết (hoặc hợp đồng, giao dịch) phải thực hiện các nghĩa vụ sau:\n\n* **Công khai lợi ích:** \n  - Thành viên HĐQT trực tiếp hoặc gián tiếp được hưởng lợi từ một hợp đồng/giao dịch đã/đang dự kiến ký kết với Công ty (và biết bản thân là người có lợi ích) phải **công khai lợi ích này tại cuộc họp đầu tiên** của HĐQT thảo luận về việc ký kết hợp đồng hoặc giao dịch đó.\n  - Trường hợp thành viên HĐQT không biết bản thân và người liên quan có lợi ích vào thời điểm hợp đồng/giao dịch được ký với Công ty, thành viên này **phải công khai các lợi ích liên quan tại cuộc họp đầu tiên của HĐQT được tổ chức sau khi biết** mình có lợi ích hoặc sẽ có lợi ích trong giao dịch hoặc hợp đồng đó.\n* **Quyền biểu quyết:** Thành viên HĐQT **không được biểu quyết** về các hợp đồng, các giao dịch hoặc đề xuất mà thành viên đó hoặc người liên quan tới thành viên đó có lợi ích và lợi ích đó mâu thuẫn hoặc có thể mâu thuẫn với lợi ích của Công ty.\n* **Tỷ lệ thành viên:** Thành viên này **không được tính vào tỷ lệ thành viên tối thiểu** có mặt để có thể tổ chức cuộc họp HĐQT về những quyết định mà thành viên đó không có quyền biểu quyết.\n* **Xử lý khi phát sinh tại cuộc họp:** Khi có vấn đề phát sinh tại cuộc họp liên quan đến lợi ích hoặc quyền biểu quyết mà thành viên đó không tự nguyện từ bỏ quyền biểu quyết, **phán quyết của chủ tọa là quyết định cuối cùng**, trừ trường hợp tính chất hoặc phạm vi lợi ích liên quan chưa được công bố đầy đủ.\n\n---\n**Căn cứ:** \n- [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết (Khoản 4)\n- [TÀI LIỆU 3]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết (Điểm b, điểm c)\n- [TÀI LIỆU 4]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết (Điểm b, điểm c)\n- [TÀI LIỆU 5]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết (Khoản 3, điểm b)",
+  "rewritten_query": "Thành viên HĐQT có lợi ích liên quan đến nội dung biểu quyết phải làm gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7897
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 1. Các vấn đề Giám đốc phải báo cáo, cung cấp thông tin và cách thức thông báo cho HĐQT",
+      "page_number": 47,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7869
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7818
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": 35,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7483
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 61. Cách thức biểu quyết",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7349
+    }
+  ],
+  "error": null
+}

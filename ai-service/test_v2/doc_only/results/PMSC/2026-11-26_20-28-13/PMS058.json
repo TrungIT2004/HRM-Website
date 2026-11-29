@@ -1,0 +1,70 @@
+{
+  "id": "PMS058",
+  "question": "HĐQT có thể bãi nhiệm/miễn nhiệm Người phụ trách quản trị công ty khi nào?",
+  "golden_answer": "1. HĐQT có thể bãi nhiệm/miễn nhiệm Người phụ trách quản trị công ty khi cần nhưng không trái \nvới các quy định pháp luật hiện hành về lao động.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 70. Các trường hợp miễn nhiệm Người phụ trách quản trị công ty",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 524,
+  "output_tokens": 80,
+  "total_tokens": 604,
+  "ttft_ms": 10324.8,
+  "generation_time_ms": 10324.8,
+  "total_latency_ms": 10324.8,
+  "generated_answer": "Hội đồng quản trị có thể bãi nhiệm/miễn nhiệm Người phụ trách quản trị công ty khi cần nhưng không trái với các quy định pháp luật hiện hành về lao động.\n\nCăn cứ: [TÀI LIỆU 1] QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 37) - CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 70. Các trường hợp miễn nhiệm Người phụ trách quản trị công ty.",
+  "rewritten_query": "HĐQT có thể bãi nhiệm/miễn nhiệm Người phụ trách quản trị công ty khi nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 70. Các trường hợp miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8592
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 71. Thông báo bổ nhiệm, miễn nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7875
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 52. Các trường hợp miễn nhiệm, bãi nhiệm, thay thế và bổ sung thành viên Hội đồng quản > 1. Đại hội đồng cổ đông miễn nhiệm thành viên Hội đồng quản trị trong trường hợp sau đây:",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7802
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 55. Bầu, bãi nhiệm, miễn nhiệm Chủ tịch Hội đồng quản trị > 3. Chủ tịch Hội đồng quản trị có quyền và nghĩa vụ sau đây:",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7665
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 84. .Bổ nhiệm, miễn nhiệm, ký hợp đồng, chấm dứt hợp đồng đối với Giám đốc",
+      "page_number": 44,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7654
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "PMS059",
+  "question": "Quyền và nghĩa vụ chính của Người phụ trách quản trị Công ty là gì?",
+  "golden_answer": "(Căn cứ Khoản 3 Điều 32 Điều lệ công ty)\nNgười phụ trách quản trị công ty có quyền và nghĩa vụ sau:\na. Tư vấn Hội đồng quản trị trong việc tổ chức họp Đại hội đồng cổ đông theo quy định và các công việc liên quan giữa Công ty và cổ đông;\nb. Chuẩn bị các cuộc họp Hội đồng quản trị, Ban kiểm soát và Đại hội đồng cổ đông theo yêu cầu của Hội đồng quản trị hoặc Ban kiểm soát;\nc. Tư vấn về thủ tục của các cuộc họp;\nd. Tham dự các cuộc họp;\ne. Tư vấn thủ tục lập các nghị quyết của Hội đồng quản trị phù hợp với quy định của pháp luật;\nf. Cung cấp các thông tin tài chính, bản sao biên bản họp Hội đồng quản trị và các thông tin khác cho thành viên Hội đồng quản trị và thành viên Ban kiểm soát;\ng. Giám sát và báo cáo Hội đồng quản trị về hoạt động công bố thông tin của Công ty;\nh. Là đầu mối liên lạc với các bên có quyền lợi liên quan;\ni. Bảo mật thông tin theo các quy định của pháp luật và Điều lệ công ty;\nj. Các quyền và nghĩa vụ khác theo quy định của pháp luật và Điều lệ này.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 72. Quyền và Nghĩa vụ của Người phụ trách quản trị Công ty",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 472,
+  "output_tokens": 255,
+  "total_tokens": 727,
+  "ttft_ms": 6267.0,
+  "generation_time_ms": 6267.0,
+  "total_latency_ms": 6267.0,
+  "generated_answer": "Quyền và nghĩa vụ của Người phụ trách quản trị Công ty bao gồm:\n\n- Tư vấn Hội đồng quản trị trong việc tổ chức họp Đại hội đồng cổ đông theo quy định và các công việc liên quan giữa Công ty và cổ đông.\n- Chuẩn bị các cuộc họp Hội đồng quản trị, Ban kiểm soát và Đại hội đồng cổ đông theo yêu cầu của Hội đồng quản trị hoặc Ban kiểm soát.\n- Tư vấn về thủ tục của các cuộc họp.\n- Tham dự các cuộc họp.\n- Tư vấn thủ tục lập các nghị quyết của Hội đồng quản trị phù hợp với quy định của pháp luật.\n- Cung cấp các thông tin tài chính, bản sao biên bản họp Hội đồng quản trị và các thông tin khác cho thành viên Hội đồng quản trị và thành viên Ban kiểm soát.\n- Giám sát và báo cáo Hội đồng quản trị về hoạt động công bố thông tin của Công ty.\n- Là đầu mối liên lạc với các bên có quyền lợi liên quan.\n- Bảo mật thông tin theo các quy định của pháp luật và Điều lệ công ty.\n- Các quyền và nghĩa vụ khác theo quy định của pháp luật và Điều lệ này.\n\nCăn cứ: Điều 72 (Chương 3 – Hội đồng quản trị) - QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "rewritten_query": "Quyền và nghĩa vụ chính của Người phụ trách quản trị Công ty là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 72. Quyền và Nghĩa vụ của Người phụ trách quản trị Công ty",
+      "page_number": 38,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8683
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 72. Quyền và Nghĩa vụ của Người phụ trách quản trị Công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8558
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 69. Việc bổ nhiệm Người phụ trách quản trị công ty",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.838
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 5 - GIÁM ĐỐC > Điều 81. Vai trò, trách nhiệm, quyền và nghĩa vụ của Giám đốc",
+      "page_number": 43,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8012
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT > 7. Bổ nhiệm Người phụ trách quản trị công ty;",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7396
+    }
+  ],
+  "error": null
+}

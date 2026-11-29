@@ -1,0 +1,70 @@
+{
+  "id": "PMS086",
+  "question": "HĐQT có thể thành lập tiểu ban để hỗ trợ hoạt động của mình không?",
+  "golden_answer": "(Căn cứ, Điều 31 Điều lệ công ty)\n\n1. Hội đồng quản trị có thể thành lập tiểu ban trực thuộc để phụ trách về chính sách phát triển, nhân \nsự, lương thưởng, kiểm toán nội bộ, quản lý rủi ro. Số lượng thành viên của tiểu ban do Hội đồng \nquản trị quyết định có tối thiểu là [02 người] bao gồm thành viên của Hội đồng quản trị và thành \nviên bên ngoài. [Các thành viên độc lập Hội đồng quản trị/thành viên Hội đồng quản trị không \nđiều hành nên chiếm đa số trong tiểu ban và một trong số các thành viên này được bổ nhiệm làm \nTrưởng tiểu ban theo quyết định của Hội đồng quản trị.] Hoạt động của tiểu ban phải tuân thủ theo \nquy định của Hội đồng quản trị. Nghị quyết của tiểu ban chỉ có hiệu lực khi có đa số thành viên \ntham dự và biểu quyết thông qua tại cuộc họp của tiểu ban. \n2. Việc thực thi quyết định của Hội đồng quản trị, hoặc của tiểu ban trực thuộc Hội đồng quản trị \nphải phù hợp với các quy định pháp luật hiện hành và quy định tại Điều lệ công ty, Quy chế nội bộ \nvề quản trị công ty.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 67. Các tiểu ban trực thuộc HĐQT",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 510,
+  "output_tokens": 259,
+  "total_tokens": 769,
+  "ttft_ms": 4210.2,
+  "generation_time_ms": 4210.2,
+  "total_latency_ms": 4210.2,
+  "generated_answer": "Hội đồng quản trị có thể thành lập tiểu ban trực thuộc để phụ trách về chính sách phát triển, nhân sự, lương thưởng, kiểm toán nội bộ và quản lý rủi ro. Các quy định cụ thể về tiểu ban bao gồm:\n\n* **Số lượng thành viên:** Do Hội đồng quản trị quyết định, có tối thiểu là [02 người] bao gồm thành viên của Hội đồng quản trị và thành viên bên ngoài.\n* **Thành phần:** Các thành viên độc lập Hội đồng quản trị/thành viên Hội đồng quản trị không điều hành nên chiếm đa số trong tiểu ban.\n* **Trưởng tiểu ban:** Một trong số các thành viên độc lập hoặc không điều hành được bổ nhiệm làm Trưởng tiểu ban theo quyết định của Hội đồng quản trị.\n* **Hoạt động:** Phải tuân thủ theo quy định của Hội đồng quản trị. Nghị quyết của tiểu ban chỉ có hiệu lực khi có đa số thành viên tham dự và biểu quyết thông qua tại cuộc họp của tiểu ban.\n* **Việc thực thi quyết định:** Phải phù hợp với các quy định pháp luật hiện hành, Điều lệ công ty và Quy chế nội bộ về quản trị công ty.\n\nCăn cứ: Điều 67, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 37).",
+  "rewritten_query": "HĐQT có thể thành lập tiểu ban để hỗ trợ hoạt động của mình không?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 67. Các tiểu ban trực thuộc HĐQT",
+      "page_number": 37,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7931
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 56. Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7404
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 2. Phối hợp hoạt động giữa BKS và Giám đốc :",
+      "page_number": 49,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.699
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT > 1. Chịu trách nhiệm trước cổ đông về hoạt động của công ty;",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6961
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 1. Phối hợp hoạt động giữa BKS và HĐQT:",
+      "page_number": 48,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.69
+    }
+  ],
+  "error": null
+}

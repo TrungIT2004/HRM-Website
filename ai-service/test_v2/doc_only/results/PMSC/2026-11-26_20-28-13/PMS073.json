@@ -1,0 +1,70 @@
+{
+  "id": "PMS073",
+  "question": "HĐQT có trách nhiệm xây dựng những tiêu chuẩn gì để đánh giá hoạt động?",
+  "golden_answer": "đốc và người điều hành khác\n\n1. HĐQT có trách nhiệm xây dựng các tiêu chuẩn đánh giá hoạt động cho tất cả các đối tượng là \nthành viên HĐQT, Giám đốc và người điều hành khác.\n\n2. Các tiêu chuẩn đánh giá hoạt động phải hài hòa giữa lợi ích của người điều hành doanh nghiệp với \nlợi ích lâu dài của Công ty và cổ đông. Các chỉ số tài chính và phi tài chính được sử dụng trong \nđánh giá được HĐQT cân nhắc thận trọng và quyết định tại từng thời điểm. Trong đó, các chỉ tiêu \nphi tài chính có thể được đề cập như: quyền lợi của các bên liên quan, hiệu quả hoạt động, những \ntiến bộ và cải tiến đạt được, v.v….\n\n3. Hàng năm, căn cứ vào chức năng, nhiệm vụ được phân công và các tiêu chuẩn đánh giá đã được \nthiết lập/các kết quả đạt được, HĐQT tổ chức thực hiện đánh giá hoạt động thành viên HĐQT.\n\n4. Việc đánh giá hoạt động của các Kiểm soát viên được tổ chức thực hiện theo phương thức được đề \ncập tại cơ cấu tổ chức và hoạt động của BKS.\n\n5. Việc đánh giá hoạt động của người điều hành khác thực hiện theo các quy định nội bộ hoặc có thể \ndựa vào bản tự đánh giá hoạt động của những người điều hành này.",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 95. Quy định về việc đánh giá hoạt động của Thành viên HĐQT, Kiểm soát viên, Giám",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 490,
+  "output_tokens": 182,
+  "total_tokens": 672,
+  "ttft_ms": 38091.6,
+  "generation_time_ms": 38091.6,
+  "total_latency_ms": 38091.6,
+  "generated_answer": "Căn cứ theo quy chế của công ty, Hội đồng quản trị (HĐQT) có trách nhiệm xây dựng các tiêu chuẩn đánh giá hoạt động cho tất cả các đối tượng là thành viên HĐQT, Giám đốc và người điều hành khác, với các yêu cầu cụ thể sau:\n\n- Tiêu chuẩn đánh giá hoạt động phải hài hòa giữa lợi ích của người điều hành doanh nghiệp với lợi ích lâu dài của Công ty và cổ đông.\n- Các chỉ số tài chính và phi tài chính được sử dụng trong đánh giá do HĐQT cân nhắc thận trọng và quyết định tại từng thời điểm. Trong đó, các chỉ tiêu phi tài chính có thể được đề cập bao gồm:\n  - Quyền lợi của các bên liên quan.\n  - Hiệu quả hoạt động.\n  - Những tiến bộ và cải tiến đạt được.\n\nCăn cứ: Điều 95, Chương 6, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 50).",
+  "rewritten_query": "HĐQT có trách nhiệm xây dựng những tiêu chuẩn gì để đánh giá hoạt động?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 95. Quy định về việc đánh giá hoạt động của Thành viên HĐQT, Kiểm soát viên, Giám",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8388
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT > 1. Chịu trách nhiệm trước cổ đông về hoạt động của công ty;",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7254
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 97. Kỷ luật",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7197
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 47. Quyền và nghĩa vụ, trách nhiệm của thành viên HĐQT > 2. Thành viên Hội đồng quản trị có nghĩa vụ theo quy định tại Điều lệ công ty và các nghĩa vụ sau:",
+      "page_number": 29,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.715
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 96. Khen thưởng",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6736
+    }
+  ],
+  "error": null
+}

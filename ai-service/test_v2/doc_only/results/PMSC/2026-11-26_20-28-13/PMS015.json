@@ -1,0 +1,70 @@
+{
+  "id": "PMS015",
+  "question": "Thông báo mời họp phải gửi đến tất cả cổ đông chậm nhất bao nhiêu ngày trước ngày khai mạc?",
+  "golden_answer": "(Căn cứ quy định tại Điều 143 Luật doanh nghiệp số 59/2020/QH14)\n\n1. Người triệu tập họp Đại hội đồng cổ đông phải gửi thông báo mời họp đến tất cả cổ đông trong \ndanh sách cổ đông có quyền dự họp chậm nhất là 21 ngày trước ngày khai mạc nếu Điều lệ công \nty không quy định thời hạn dài hơn. Thông báo mời họp phải có tên, địa chỉ trụ sở chính, mã số \ndoanh nghiệp; tên, địa chỉ liên lạc của cổ đông, thời gian, địa điểm họp và những yêu cầu khác đối \nvới người dự họp.\n\n2. Thông báo mời họp được gửi bằng phương thức để bảo đảm đến được địa chỉ liên lạc của cổ đông \nvà đăng trên trang thông tin điện tử của công ty; trường hợp công ty xét thấy cần thiết thì đăng báo \nhằng ngày của trung ương hoặc địa phương theo quy định của Điều lệ công ty.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 530,
+  "output_tokens": 132,
+  "total_tokens": 662,
+  "ttft_ms": 7786.5,
+  "generation_time_ms": 7786.5,
+  "total_latency_ms": 7786.5,
+  "generated_answer": "- Người triệu tập họp Đại hội đồng cổ đông phải gửi thông báo mời họp đến tất cả cổ đông trong danh sách cổ đông có quyền dự họp chậm nhất là **21 ngày** trước ngày khai mạc cuộc họp (nếu Điều lệ công ty không quy định thời hạn dài hơn, tính từ ngày mà thông báo được gửi hoặc chuyển đi một cách hợp lệ).\n\nCăn cứ: \n- [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 11) - Điều 6. Thông báo triệu tập Đại hội đồng cổ đông\n- [TÀI LIỆU 2]: QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 12) - CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7",
+  "rewritten_query": "Thông báo mời họp phải gửi đến tất cả cổ đông chậm nhất bao nhiêu ngày trước ngày khai mạc?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.884
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.866
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 59. Thông báo họp Hội đồng quản trị  và quyền dự họp Hội đồng quản trị của thành viên",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8286
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 23. Trình tự, thủ tục họp Đại hội đồng cổ đông thông qua Nghị quyết bằng hình thức lấy ý",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8095
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8021
+    }
+  ],
+  "error": null
+}

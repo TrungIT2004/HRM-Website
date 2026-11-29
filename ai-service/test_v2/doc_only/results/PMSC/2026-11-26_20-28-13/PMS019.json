@@ -1,0 +1,70 @@
+{
+  "id": "PMS019",
+  "question": "Cổ đông có những cách thức nào để đăng ký tham dự Đại hội đồng cổ đông?",
+  "golden_answer": "(Căn cứ quy định tại Điều 144 Luật doanh nghiệp số 59/2020/QH14; Điều 16 Điều lệ công ty; \nKhoản 1, 2, 5 Điều 20 Điều lệ công ty)\n\n1. Cách thức đăng ký tham dự Đại hội đồng cổ đông trước ngày khai mạc cuộc họp Đại hội \nđồng cổ đông:\n\na. \nCách thức đăng ký tham dự cuộc họp Đại hội đồng cổ đông được qui định rõ tại Thông báo \nhọp Đại hội đồng cổ đông, bao gồm liên hệ Công ty hoặc gửi Giấy đăng ký tham dự Đại hội \n(được đính kèm Thông báo họp Đại hội đồng cổ đông gửi cho cổ đông) về Công ty.\n\nb. Cổ đông chọn hình thức đăng ký tham dự họp Đại hội đồng cổ đông theo cách thức đã ghi\n\ntrong thông báo, bao gồm:\n\n- \nTham dự và biểu quyết/bầu cử trực tiếp tại cuộc họp;\n\n- \nỦy quyền cho một đại diện khác tham dự và biểu quyết/bầu cử tại cuộc họp và tuân thủ quy \nđịnh tại Khoản 2 Điều này; (Trường hợp có nhiều hơn một đại diện được cử thì phải xác định \ncụ thể số cổ phần và số phiếu bầu cử/biểu quyết được uỷ quyền cho mỗi đại diện).\n\n- \nTham dự và biểu quyết/bầu cử thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức \nđiện tử khác;\n\n- \nGửi phiếu biểu quyết/phiếu bầu cử đến cuộc họp thông qua gửi thư, fax, thư điện tử;\n\n- \nCác hình thức đăng ký tham dự họp Đại hội đồng cổ đông khác phù hợp với qui định của \nPháp luật.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 8. Cách thức đăng ký, ủy quyền tham dự Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 486,
+  "output_tokens": 275,
+  "total_tokens": 761,
+  "ttft_ms": 7623.7,
+  "generation_time_ms": 7623.7,
+  "total_latency_ms": 7623.7,
+  "generated_answer": "Cổ đông có thể đăng ký tham dự Đại hội đồng cổ đông theo các hình thức quy định tại Thông báo họp Đại hội đồng cổ đông, bao gồm:\n\n* Liên hệ trực tiếp với Công ty hoặc gửi Giấy đăng ký tham dự Đại hội (được đính kèm Thông báo họp Đại hội đồng cổ đông gửi cho cổ đông) về Công ty.\n* Lựa chọn một trong các hình thức đăng ký tham dự họp Đại hội đồng cổ đông đã ghi trong thông báo:\n  * Tham dự và biểu quyết/bầu cử trực tiếp tại cuộc họp.\n  * Ủy quyền cho một đại diện khác tham dự và biểu quyết/bầu cử tại cuộc họp (trường hợp có nhiều hơn một đại diện được cử thì phải xác định cụ thể số cổ phần và số phiếu bầu cử/biểu quyết được ủy quyền cho mỗi đại diện).\n  * Tham dự và biểu quyết/bầu cử thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử khác.\n  * Gửi phiếu biểu quyết/phiếu bầu cử đến cuộc họp thông qua gửi thư, fax, thư điện tử.\n  * Các hình thức đăng ký tham dự họp Đại hội đồng cổ đông khác phù hợp với quy định của Pháp luật.\n\nCăn cứ: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 8. Cách thức đăng ký, ủy quyền tham dự Đại hội đồng cổ đông",
+  "rewritten_query": "Cổ đông có những cách thức nào để đăng ký tham dự Đại hội đồng cổ đông?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 8. Cách thức đăng ký, ủy quyền tham dự Đại hội đồng cổ đông",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8203
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 8. Cách thức đăng ký, ủy quyền tham dự Đại hội đồng cổ đông",
+      "page_number": 13,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8105
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 25. Cách thức đăng ký tham dự Đại hội đồng cổ đông trực tuyến",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7797
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 25. Cách thức đăng ký tham dự Đại hội đồng cổ đông trực tuyến > 3. Cách thức ghi nhận Đại biểu tham dự đại hội đồng cổ đông trực tuyến:",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7697
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 16 Điều lệ Công ty;",
+      "page_number": 14,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7628
+    }
+  ],
+  "error": null
+}

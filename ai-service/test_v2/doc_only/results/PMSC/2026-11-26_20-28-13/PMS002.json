@@ -1,0 +1,70 @@
+{
+  "id": "PMS002",
+  "question": "Quy chế này được áp dụng cho những đối tượng nào?",
+  "golden_answer": "1. Phạm vi điều chỉnh: Quy định này được xây dựng theo Thông tư số 116/2020/TT-BTC ngày 31 \ntháng 12 năm 2020 của Bộ trưởng Bộ Tài chính, quy định các nội dung về vai trò, quyền và nghĩa \nvụ của Đại hội đồng cổ đông, Hội đồng quản trị, Giám đốc; trình tự, thủ tục họp Đại hội đồng cổ \nđông; đề cử, ứng cử, bầu, miễn nhiệm và bãi nhiệm thành viên Hội đồng quản trị, Ban kiểm soát, \nGiám đốc và các hoạt động khác theo quy định tại Điều lệ công ty và các quy định hiện hành khác \ncủa pháp luật. \n2. Đối tượng áp dụng: Quy chế này được áp dụng cho các thành viên Hội đồng quản trị, Ban kiểm \nsoát, Giám đốc và những người liên quan được đề cập trong quy chế này.",
+  "category": "quy_dinh_chung",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 434,
+  "output_tokens": 257,
+  "total_tokens": 691,
+  "ttft_ms": 97593.4,
+  "generation_time_ms": 97593.4,
+  "total_latency_ms": 97593.4,
+  "generated_answer": "Tùy thuộc vào từng văn bản quy chế/quy định cụ thể trong tài liệu, đối tượng áp dụng được quy định như sau:\n\n**1. Quy định về công tác đăng ký, điều phối xe và sử dụng xe (Công ty Cổ phần Viễn thông ACT):**\n- Toàn thể các đơn vị trực thuộc.\n- Các cá nhân có liên quan đến hoạt động yêu cầu, điều phối, thực hiện hoặc phê duyệt công tác vận chuyển.\n\n**2. Quy chế quản trị (Petrolimex - PMSC):**\n- Các thành viên Hội đồng quản trị.\n- Ban kiểm soát.\n- Giám đốc.\n- Những người liên quan được đề cập trong quy chế này.\n\n**3. Bộ luật Lao động 2019:**\n- Người lao động, người học nghề, người tập nghề và người làm việc không có quan hệ lao động.\n- Người sử dụng lao động.\n- Người lao động nước ngoài làm việc tại Việt Nam.\n- Cơ quan, tổ chức, cá nhân khác có liên quan trực tiếp đến quan hệ lao động.\n\n*Căn cứ:*\n- *Điều 2, Mục \"Đối tượng áp dụng\", Quyết định số 217/QĐ-ACT ngày 08/9/2025 của Công ty Cổ phần Viễn thông ACT.*\n- *Điều 1, Khoản 2, Chương 1 – Quy chế quản trị Petrolimex - PMSC.*\n- *Điều 2, Chương I, Bộ luật Lao động 2019.*",
+  "rewritten_query": "Quy chế này được áp dụng cho những đối tượng nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "breadcrumb": "917.QĐ-ACT_Quyết định ban hành Quy định về công tác đăng ký, điều phối xe và sử dụng xe trong Công ty Cổ phần Viễn thông ACT.pdf",
+      "page_number": 3,
+      "file_url": "/api/ai/documents/9424926e-5fb2-47b3-a877-54d07c1ae9e8/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.723
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 1 – QUY ĐỊNH CHUNG > Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+      "page_number": 7,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7438
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương I > Điều 2. Đối tượng áp dụng",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7063
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương XVII > Điều 220. Hiệu lực thi hành",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6469
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 96. Khen thưởng",
+      "page_number": 50,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.594
+    }
+  ],
+  "error": null
+}

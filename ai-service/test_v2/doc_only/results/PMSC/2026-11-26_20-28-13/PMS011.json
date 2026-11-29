@@ -1,0 +1,70 @@
+{
+  "id": "PMS011",
+  "question": "Nhiệm vụ chính của Thư ký đại hội là gì?",
+  "golden_answer": "a. Chủ tọa cử một hoặc một số người làm thư ký cuộc họp;\n\nb. Nhiệm vụ của Thư ký đại hội:\n\n \nGhi chép đầy đủ, trung thực nội dung Đại hội;\n\n \nTiếp nhận phiếu đăng ký phát biểu của cổ đông/Đại biểu;\n\n \nLập Biên bản họp và soạn thảo Nghị quyết Đại hội đồng cổ đông;\n\n \nHỗ trợ Chủ tọa công bố thông tin liên quan đến cuộc họp Đại hội đồng cổ đông và thông \nbáo đến các Cổ đông theo đúng quy định pháp luật và Điều lệ công ty;\n\n \nCác nhiệm vụ khác theo yêu cầu của Chủ Tọa.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 2. Thư ký đại hội:",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 451,
+  "output_tokens": 143,
+  "total_tokens": 594,
+  "ttft_ms": 8278.5,
+  "generation_time_ms": 8278.5,
+  "total_latency_ms": 8278.5,
+  "generated_answer": "Theo quy chế của công ty, nhiệm vụ của Thư ký đại hội bao gồm:\n\n- Ghi chép đầy đủ, trung thực nội dung Đại hội;\n- Tiếp nhận phiếu đăng ký phát biểu của cổ đông/Đại biểu;\n- Lập Biên bản họp và soạn thảo Nghị quyết Đại hội đồng cổ đông;\n- Hỗ trợ Chủ tọa công bố thông tin liên quan đến cuộc họp Đại hội đồng cổ đông và thông báo đến các Cổ đông theo đúng quy định pháp luật và Điều lệ công ty;\n- Các nhiệm vụ khác theo yêu cầu của Chủ Tọa.\n\nCăn cứ: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 2. Thư ký đại hội.",
+  "rewritten_query": "Nhiệm vụ chính của Thư ký đại hội là gì?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 2. Thư ký đại hội:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8838
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 19. Lập Biên bản họp Đại hội đồng cổ đông",
+      "page_number": null,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7115
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 3. Ban kiểm phiếu:",
+      "page_number": 10,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6837
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 4. Nhân sự Đại hội đồng cổ đông > 1. Chủ tọa và Đoàn Chủ tọa:",
+      "page_number": 9,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6828
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 29. Thảo luận tại Đại hội Đồng Cổ đông trực tuyến",
+      "page_number": 24,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6448
+    }
+  ],
+  "error": null
+}

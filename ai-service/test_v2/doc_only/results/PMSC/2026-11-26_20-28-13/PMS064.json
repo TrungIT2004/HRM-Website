@@ -1,0 +1,70 @@
+{
+  "id": "PMS064",
+  "question": "Tiền lương và quyền lợi khác của thành viên Ban kiểm soát được quyết định như thế nào?",
+  "golden_answer": "(Căn cứ quy định tại Điều 172 Luật doanh nghiệp số 59/2020/QH14)\n\n1. Thành viên Ban kiểm soát được trả tiền lương, thù lao, thưởng và lợi ích khác theo quyết định của \nĐại hội đồng cổ đông. Đại hội đồng cổ đông quyết định tổng mức tiền lương, thù lao, thưởng, lợi \ních khác và ngân sách hoạt động hằng năm của Ban kiểm soát;",
+  "category": "bks",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 491,
+  "output_tokens": 268,
+  "total_tokens": 759,
+  "ttft_ms": 3931.2,
+  "generation_time_ms": 3931.2,
+  "total_latency_ms": 3931.2,
+  "generated_answer": "Tiền lương và quyền lợi khác của thành viên Ban kiểm soát được quyết định như sau:\n\n- Thành viên Ban kiểm soát được trả tiền lương, thù lao, thưởng và lợi ích khác theo quyết định của Đại hội đồng cổ đông. \n- Đại hội đồng cổ đông quyết định tổng mức tiền lương, thù lao, thưởng, lợi ích khác và ngân sách hoạt động hằng năm của Ban kiểm soát.\n- Thành viên Ban kiểm soát được thanh toán chi phí ăn, ở, đi lại, chi phí sử dụng dịch vụ tư vấn độc lập với mức hợp lý. Tổng mức thù lao và chi phí này không vượt quá tổng ngân sách hoạt động hằng năm của Ban kiểm soát đã được Đại hội đồng cổ đông chấp thuận, trừ trường hợp Đại hội đồng cổ đông có quyết định khác.\n- Tiền lương và chi phí hoạt động của Ban kiểm soát được tính vào chi phí kinh doanh của công ty theo quy định của pháp luật về thuế thu nhập doanh nghiệp, quy định khác của pháp luật có liên quan và phải được lập thành mục riêng trong báo cáo tài chính hằng năm của công ty.\n\nNguồn: CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát (QuyCheQuanTri-Petrolimex-PMSC.pdf).",
+  "rewritten_query": "Tiền lương và quyền lợi khác của thành viên Ban kiểm soát được quyết định như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.9098
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát (Bảng biểu)",
+      "page_number": 43,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.8822
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát (Bảng biểu)",
+      "page_number": 42,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.856
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát",
+      "page_number": 42,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7975
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 73. Vai trò, quyền, nghĩa vụ của Ban kiểm soát, trách nhiệm của thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7754
+    }
+  ],
+  "error": null
+}

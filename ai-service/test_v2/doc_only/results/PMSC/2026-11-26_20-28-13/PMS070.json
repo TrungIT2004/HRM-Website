@@ -1,0 +1,70 @@
+{
+  "id": "PMS070",
+  "question": "Nghị quyết/Quyết định HĐQT được thông báo cho Ban kiểm soát trong trường hợp nào?",
+  "golden_answer": "(Căn cứ quy định tại Khoản 1  Điều 171 Luật doanh nghiệp số 59/2020/QH14)\n\nNghị quyết/ Quyết định, biên bản họp HĐQT sau khi được ban hành phải được gửi đến cho các Kiểm \nsoát viên cùng thời điểm và theo phương thức như đối với thành viên HĐQT.",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 88. Thông báo Nghị quyết/ Quyết định của HĐQT cho Ban kiểm soát",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 536,
+  "output_tokens": 81,
+  "total_tokens": 617,
+  "ttft_ms": 33822.4,
+  "generation_time_ms": 33822.4,
+  "total_latency_ms": 33822.4,
+  "generated_answer": "Theo quy định của công ty, Nghị quyết/Quyết định, biên bản họp HĐQT sau khi được ban hành phải được gửi đến cho các Kiểm soát viên trong trường hợp:\n- Được gửi **cùng thời điểm và theo phương thức** như đối với thành viên HĐQT.\n\n*Căn cứ:* \n- [TÀI LIỆU 2]: Điều 88. Thông báo Nghị quyết/ Quyết định của HĐQT cho Ban kiểm soát.",
+  "rewritten_query": "Nghị quyết/Quyết định HĐQT được thông báo cho Ban kiểm soát trong trường hợp nào?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8313
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 88. Thông báo Nghị quyết/ Quyết định của HĐQT cho Ban kiểm soát",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8249
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc > 1. Các trường hợp đề nghị triệu tập họp HĐQT",
+      "page_number": 45,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8011
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 94. Phối hợp hoạt động kiểm soát, điều hành, giám sát giữa các thành viên HĐQT, các > 1. Phối hợp hoạt động giữa BKS và HĐQT:",
+      "page_number": 48,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7968
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC ---------------------------------------------------------------------- 45 > Điều 89. Thông báo Nghị quyết/ Quyết định của HĐQT cho Giám đốc --------------------------------------- 45",
+      "page_number": 5,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7649
+    }
+  ],
+  "error": null
+}

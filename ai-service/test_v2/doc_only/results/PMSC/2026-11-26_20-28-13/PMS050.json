@@ -1,0 +1,70 @@
+{
+  "id": "PMS050",
+  "question": "Thù lao, thưởng và lợi ích khác của thành viên HĐQT được quyết định bởi ai?",
+  "golden_answer": "(Căn cứ quy định tại Điều 28 Điều lệ công ty)\n\n1. Công ty có quyền trả thù lao, thưởng cho thành viên Hội đồng quản trị theo kết quả và hiệu quả \nkinh doanh. \n2. Thành viên Hội đồng quản trị được hưởng thù lao công việc và thưởng. Thù lao công việc được \ntính theo số ngày công cần thiết hoàn thành nhiệm vụ của thành viên Hội đồng quản trị và mức thù \nlao mỗi ngày. Hội đồng quản trị dự tính mức thù lao cho từng thành viên theo nguyên tắc nhất trí. \nTổng mức thù lao và thưởng của Hội đồng quản trị do Đại hội đồng cổ đông quyết định tại cuộc \nhọp thường niên. \n3. Thù lao của từng thành viên Hội đồng quản trị được tính vào chi phí kinh doanh của Công ty theo \nquy định của pháp luật về thuế thu nhập doanh nghiệp, được thể hiện thành mục riêng trong báo",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 56. Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 484,
+  "output_tokens": 245,
+  "total_tokens": 729,
+  "ttft_ms": 56374.8,
+  "generation_time_ms": 56374.8,
+  "total_latency_ms": 56374.8,
+  "generated_answer": "Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị được quy định như sau:\n- Tổng mức thù lao và thưởng của Hội đồng quản trị do Đại hội đồng cổ đông quyết định tại cuộc họp thường niên.\n- Ngân sách hoặc tổng mức thù lao, thưởng và lợi ích khác đối với Hội đồng quản trị do Đại hội đồng cổ đông quyết định thông qua.\n- Hội đồng quản trị dự tính mức thù lao cho từng thành viên theo nguyên tắc nhất trí.\n- Thành viên Hội đồng quản trị nắm giữ chức vụ điều hành, làm việc tại các tiểu ban của Hội đồng quản trị hoặc thực hiện những công việc khác ngoài phạm vi nhiệm vụ thông thường có thể được trả thêm thù lao theo quyết định của Hội đồng quản trị.\n- Việc mua bảo hiểm trách nhiệm cho thành viên Hội đồng quản trị được thực hiện sau khi có sự chấp thuận của Đại hội đồng cổ đông.\n\nCăn cứ: \n- Điều 56, Chương 3 – Hội đồng quản trị, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 32-33)\n- Điều 11, Chương 2 – Đại hội đồng cổ đông, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 15)",
+  "rewritten_query": "Thù lao, thưởng và lợi ích khác của thành viên HĐQT được quyết định bởi ai?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 56. Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị",
+      "page_number": 32,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8286
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 56. Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8285
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 56. Thù lao, thưởng và lợi ích khác của thành viên Hội đồng quản trị (Bảng biểu)",
+      "page_number": 33,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TABLE",
+      "relevance_score": 0.815
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông",
+      "page_number": 15,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7868
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 80. Tiền lương và quyền lợi khác của thành viên Ban kiểm soát",
+      "page_number": 41,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7721
+    }
+  ],
+  "error": null
+}

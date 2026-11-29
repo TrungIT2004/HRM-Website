@@ -1,0 +1,70 @@
+{
+  "id": "PMS016",
+  "question": "Thông báo mời họp được gửi bằng phương thức nào và đăng ở đâu?",
+  "golden_answer": "(Căn cứ quy định tại Điều 143 Luật doanh nghiệp số 59/2020/QH14)\n\n1. Người triệu tập họp Đại hội đồng cổ đông phải gửi thông báo mời họp đến tất cả cổ đông trong \ndanh sách cổ đông có quyền dự họp chậm nhất là 21 ngày trước ngày khai mạc nếu Điều lệ công \nty không quy định thời hạn dài hơn. Thông báo mời họp phải có tên, địa chỉ trụ sở chính, mã số \ndoanh nghiệp; tên, địa chỉ liên lạc của cổ đông, thời gian, địa điểm họp và những yêu cầu khác đối \nvới người dự họp.\n\n2. Thông báo mời họp được gửi bằng phương thức để bảo đảm đến được địa chỉ liên lạc của cổ đông \nvà đăng trên trang thông tin điện tử của công ty; trường hợp công ty xét thấy cần thiết thì đăng báo \nhằng ngày của trung ương hoặc địa phương theo quy định của Điều lệ công ty.",
+  "category": "dhcd",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 505,
+  "output_tokens": 394,
+  "total_tokens": 899,
+  "ttft_ms": 13320.1,
+  "generation_time_ms": 13320.1,
+  "total_latency_ms": 13320.1,
+  "generated_answer": "Dựa trên tài liệu quy chế nội bộ của công ty, phương thức gửi và nơi đăng thông báo mời họp được quy định cho từng trường hợp cụ thể như sau:\n\n**1. Thông báo mời họp Hội đồng quản trị:**\n* **Phương thức gửi:** Có thể gửi bằng giấy mời, điện thoại, fax, phương tiện điện tử hoặc phương thức khác do Điều lệ công ty quy định và bảo đảm đến được địa chỉ liên lạc của từng thành viên Hội đồng quản trị được đăng ký tại Công ty.\n* **Người nhận:** Gửi đến các thành viên Hội đồng quản trị và các thành viên Ban Kiểm soát.\n\n**2. Thông báo mời họp Đại hội đồng cổ đông:**\n* **Phương thức gửi:** \n  - Được gửi bằng phương thức để bảo đảm đến được địa chỉ liên lạc của cổ đông.\n  - Thông tin đường dẫn truy cập vào hệ thống bỏ phiếu điện tử, tên đăng nhập, mật khẩu và các yếu tố định danh khác (nếu tham dự trực tuyến) sẽ được cung cấp trong thông báo mời họp (hoặc hình thức thông báo thông tin đăng nhập do Hội đồng quản trị quy định).\n* **Nơi đăng/công bố:**\n  - Đăng trên trang thông tin điện tử của Công ty.\n  - Công bố trên trang thông tin điện tử của Ủy ban Chứng khoán Nhà nước và Sở giao dịch chứng khoán nơi cổ phiếu của Công ty niêm yết.\n  - Trường hợp công ty xét thấy cần thiết thì đăng báo hằng ngày của trung ương hoặc địa phương theo quy định của Điều lệ công ty.\n\n---\n**Căn cứ pháp lý:** \n- [TÀI LIỆU 1]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 > Điều 59\n- [TÀI LIỆU 2]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 > Điều 6\n- [TÀI LIỆU 3]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 > Điều 7\n- [TÀI LIỆU 5]: QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 > Điều 26",
+  "rewritten_query": "Thông báo mời họp được gửi bằng phương thức nào và đăng ở đâu?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 59. Thông báo họp Hội đồng quản trị  và quyền dự họp Hội đồng quản trị của thành viên",
+      "page_number": 34,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8097
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.788
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7868
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 6. Thông báo triệu tập Đại hội đồng cổ đông > 3. Thông báo mời họp phải được gửi kèm theo các tài liệu sau đây:",
+      "page_number": 11,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7623
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 26. Cung cấp thông tin đăng nhập và thực hiện bỏ phiếu điện tử",
+      "page_number": 23,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6405
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": "PMS076",
+  "question": "Việc bổ sung hoặc sửa đổi Quy chế này phải được ai thông qua?",
+  "golden_answer": "1. Việc bổ sung hoặc sửa đổi Quy chế này phải được Đại hội đồng cổ đông Công ty xem xét và \nquyết định. \n2. Trong trường hợp có những quy định của pháp luật có liên quan đến hoạt động của công ty chưa \nđược đề cập trong bản quy chế này hoặc trong trường hợp có những quy định mới của pháp luật \nkhác với những điều khoản trong quy chế này thì những quy định của pháp luật đó đương nhiên \nđược áp dụng và điều chỉnh hoạt động của công ty.",
+  "category": "hieu_luc",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 7 - SỬA ĐỔI QUY ĐỊNH VỀ QUẢN TRỊ CÔNG TY > Điều 98. Bổ sung và sửa đổi Quy định về quản trị Công ty",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 457,
+  "output_tokens": 94,
+  "total_tokens": 551,
+  "ttft_ms": 3332.1,
+  "generation_time_ms": 3332.1,
+  "total_latency_ms": 3332.1,
+  "generated_answer": "Việc bổ sung hoặc sửa đổi Quy chế này (Quy chế quản trị Công ty) phải được Đại hội đồng cổ đông Công ty xem xét và quyết định.\n\n- Căn cứ: \n  + QuyCheQuanTri-Petrolimex-PMSC.pdf (CHƯƠNG 7 - SỬA ĐỔI QUY ĐỊNH VỀ QUẢN TRỊ CÔNG TY > Điều 98. Bổ sung và sửa đổi Quy định về quản trị Công ty)\n  + QuyCheQuanTri-Petrolimex-PMSC.pdf (CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11 và Điều 21)",
+  "rewritten_query": "Việc bổ sung hoặc sửa đổi Quy chế này phải được ai thông qua?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 7 - SỬA ĐỔI QUY ĐỊNH VỀ QUẢN TRỊ CÔNG TY > Điều 98. Bổ sung và sửa đổi Quy định về quản trị Công ty",
+      "page_number": 52,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7916
+    },
+    {
+      "document_name": "bo-luat-lao-dong-2019.docx",
+      "breadcrumb": "bo-luat-lao-dong-2019.docx > Chương V > Điều 82. Sửa đổi, bổ sung thỏa ước lao động tập thể",
+      "page_number": null,
+      "file_url": "/api/ai/documents/ae7be7f1-0113-4885-89cb-450abeafdb5a/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7311
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 11. Các nội dung được thông qua tại Đại hội đồng cổ đông",
+      "page_number": 15,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6819
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 20,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6779
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 21. Trường hợp được lấy ý kiến cổ đông bằng văn bản",
+      "page_number": 21,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.6738
+    }
+  ],
+  "error": null
+}

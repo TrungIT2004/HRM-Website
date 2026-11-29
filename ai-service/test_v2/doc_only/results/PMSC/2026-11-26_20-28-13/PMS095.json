@@ -1,0 +1,29 @@
+{
+  "id": "PMS095",
+  "question": "Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường được thực hiện như thế nào?",
+  "golden_answer": "4. Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường, cộng đồng, \nngười lao động;\n\n5. Báo cáo về tình hình thực hiện các nội dung được HĐQT và Đại hội đồng cổ đông ủy quyền \nkhác;",
+  "category": "hoat_dong_khac",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 6 – CÁC HOẠT ĐỘNG KHÁC > Điều 91. Báo cáo của Giám đốc với HĐQT về việc thực hiện nhiệm vụ và quyền hạn được giao > 3. Báo cáo về những cải tiến về cơ cấu tổ chức, chính sách, quản lý;",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 52,
+  "output_tokens": 110,
+  "total_tokens": 162,
+  "ttft_ms": 4055.2,
+  "generation_time_ms": 4055.2,
+  "total_latency_ms": 4055.2,
+  "generated_answer": "Rất tiếc, quy chế hiện tại của công ty chỉ ghi nhận quy định về việc \"Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường, cộng đồng, người lao động\" thuộc nội dung báo cáo của Giám đốc với HĐQT, nhưng không có thông tin chi tiết cụ thể về cách thức thực hiện. Bạn vui lòng liên hệ trực tiếp với Phòng Nhân sự (HR) để được giải đáp cụ thể.\n\nCăn cứ: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 46, Chương 6, Điều 91)",
+  "rewritten_query": "Báo cáo hằng năm về việc triển khai thực hiện các nghĩa vụ đối với môi trường được thực hiện như thế nào?",
+  "route": "DOC_ONLY",
+  "confidence": "LOW",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [],
+  "error": null
+}

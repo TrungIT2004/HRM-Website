@@ -1,0 +1,70 @@
+{
+  "id": "PMS079",
+  "question": "Cổ đông hoặc nhóm cổ đông sở hữu từ bao nhiêu phần trăm tổng số cổ phần phổ thông trở lên có quyền đề cử ứng cử viên Hội đồng quản trị?",
+  "golden_answer": "1. Cổ đông hoặc nhóm cổ đông sở hữu từ 5% tổng số cổ phần phổ thông trở lên có quyền đề cử ứng cử viên Hội đồng quản trị theo quy định của Luật Doanh nghiệp và Điều lệ công ty. Các cổ đông nắm giữ cổ phần phổ thông có quyền gộp số quyền biểu quyết để đề cử các ứng viên Hội đồng quản trị. Cổ đông hoặc nhóm cổ đông nắm giữ từ 5% đến dưới 10% tổng số cổ phần có quyền biểu quyết được đề cử một (01) ứng viên; từ 10% đến dưới 30% được đề cử tối đa hai (02) ứng viên; từ 30% đến dưới 50% được đề cử tối đa ba (03) ứng viên; từ 50% trở lên được đề cử tối đa 04 ứng viên.",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 509,
+  "output_tokens": 146,
+  "total_tokens": 655,
+  "ttft_ms": 4630.6,
+  "generation_time_ms": 4630.6,
+  "total_latency_ms": 4630.6,
+  "generated_answer": "Cổ đông hoặc nhóm cổ đông sở hữu từ **5%** tổng số cổ phần phổ thông trở lên có quyền đề cử ứng cử viên Hội đồng quản trị. \n\nCụ thể về số lượng ứng viên được đề cử theo tỷ lệ sở hữu cổ phần phổ thông có quyền biểu quyết như sau:\n- Từ **5% đến dưới 10%**: Được đề cử một (01) ứng viên.\n- Từ **10% đến dưới 30%**: Được đề cử tối đa hai (02) ứng viên.\n- Từ **30% đến dưới 50%**: Được đề cử tối đa ba (03) ứng viên.\n- Từ **50% trở lên**: Được đề cử tối đa 04 ứng viên.\n\n*Căn cứ: Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị, Chương 3, QuyCheQuanTri-Petrolimex-PMSC.pdf (Trang 30).*",
+  "rewritten_query": "Cổ đông hoặc nhóm cổ đông sở hữu từ bao nhiêu phần trăm tổng số cổ phần phổ thông trở lên có quyền đề cử ứng cử viên Hội đồng quản trị?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 50. Đề cử, ứng cử thành viên Hội đồng quản trị",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8448
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 76. Đề cử, ứng cử thành viên Ban kiểm soát",
+      "page_number": 40,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.8126
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 2 – ĐẠI HỘI ĐỒNG CỔ ĐÔNG > Điều 7. Chương trình, nội dung Đại hội đồng cổ đông > 2. Người triệu tập họp Đại hội đồng cổ đông phải thực hiện các công việc sau đây:",
+      "page_number": 12,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7664
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 54. Cách thức giới thiệu ứng viên thành viên Hội đồng quản trị",
+      "page_number": 31,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7661
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 51. Cách thức bầu thành viên HĐQT",
+      "page_number": 30,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7601
+    }
+  ],
+  "error": null
+}

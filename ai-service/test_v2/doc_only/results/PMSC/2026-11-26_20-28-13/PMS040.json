@@ -1,0 +1,70 @@
+{
+  "id": "PMS040",
+  "question": "Vai trò, quyền và nghĩa vụ của Hội đồng quản trị được quy định theo Điều nào của Nghị định 155/2020/NĐ-CP?",
+  "golden_answer": "(Căn cứ quy định tại Điều 278, 297 Nghị định số 155/2020/NĐ-CP)\n\nHĐQT phải tuân thủ đầy đủ trách nhiệm và nghĩa vụ theo quy định của Luật doanh nghiệp và Điều lệ \ncông ty, ngoài ra HĐQT có các trách nhiệm và nghĩa vụ sau:",
+  "category": "hđqt",
+  "source_file": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+  "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT",
+  "allowed_jobs": [
+    "ALL"
+  ],
+  "allowed_departments": [
+    "ALL"
+  ],
+  "input_tokens": 507,
+  "output_tokens": 293,
+  "total_tokens": 800,
+  "ttft_ms": 6345.6,
+  "generation_time_ms": 6345.6,
+  "total_latency_ms": 6345.6,
+  "generated_answer": "Theo tài liệu quy chế nội bộ, vai trò, quyền và nghĩa vụ của Hội đồng quản trị (HĐQT) liên quan đến Nghị định 155/2020/NĐ-CP được quy định tại các điều khoản sau:\n\n- **Điều 270 Nghị định số 155/2020/NĐ-CP**: Quy định về việc HĐQT xây dựng Quy chế nội bộ về quản trị công ty và trình Đại hội đồng cổ đông thông qua.\n- **Thông tư 116/2020/TT-BTC ngày 31/12/2020 hướng dẫn một số điều về quản trị công ty áp dụng đối với công ty đại chúng tại Nghị định số 155/2020/NĐ-CP**: Hướng dẫn về việc HĐQT xây dựng Quy chế hoạt động của Hội đồng quản trị trình Đại hội đồng cổ đông thông qua và công bố trên trang thông tin điện tử của công ty.\n- **Điều 277 Nghị định số 155/2020/NĐ-CP**: Căn cứ quy định về quyền và nghĩa vụ, trách nhiệm của thành viên HĐQT (trong đó có quyền được cung cấp các thông tin, tài liệu về tình hình tài chính, hoạt động kinh doanh của công ty và của các đơn vị trong công ty).\n- **Điều 278, 297 Nghị định số 155/2020/NĐ-CP**: Căn cứ quy định về trách nhiệm và nghĩa vụ mà HĐQT phải tuân thủ đầy đủ theo quy định của pháp luật và Điều lệ công ty.\n\nCăn cứ trích dẫn: \n- QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46 và Điều 47.",
+  "rewritten_query": "Vai trò, quyền và nghĩa vụ của Hội đồng quản trị được quy định theo Điều nào của Nghị định 155/2020/NĐ-CP?",
+  "route": "DOC_ONLY",
+  "confidence": "HIGH",
+  "cache_hit": false,
+  "cache_similarity": 0.0,
+  "retrieved_chunks_count": 5,
+  "retrieved_docs": [
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT > 1. Chịu trách nhiệm trước cổ đông về hoạt động của công ty;",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7977
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 47. Quyền và nghĩa vụ, trách nhiệm của thành viên HĐQT",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7773
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 3 – HỘI ĐỒNG QUẢN TRỊ > Điều 46. Vai trò, Quyền và nghĩa vụ của HĐQT",
+      "page_number": 28,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7691
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 73. Vai trò, quyền, nghĩa vụ của Ban kiểm soát, trách nhiệm của thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.7688
+    },
+    {
+      "document_name": "QuyCheQuanTri-Petrolimex-PMSC.pdf",
+      "breadcrumb": "QuyCheQuanTri-Petrolimex-PMSC.pdf > CHƯƠNG 4 – BAN KIỂM SOÁT > Điều 73. Vai trò, quyền, nghĩa vụ của Ban kiểm soát, trách nhiệm của thành viên Ban kiểm soát",
+      "page_number": 39,
+      "file_url": "/api/ai/documents/273d1b1a-ec0d-4075-920f-259d8e279459/download",
+      "chunk_type": "TEXT",
+      "relevance_score": 0.745
+    }
+  ],
+  "error": null
+}
