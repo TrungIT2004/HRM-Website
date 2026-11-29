@@ -4,13 +4,9 @@ Hệ thống quản lý nhân sự toàn diện cho doanh nghiệp: quản lý n
 (nhận diện khuôn mặt), ca làm, nghỉ phép, tăng ca, tính lương, tài sản, IT ticket,
 đánh giá KPI, thôi việc và trợ lý AI tra cứu quy chế nội bộ.
 
-A comprehensive Human Resource Management system for enterprises: employee management,
-face-recognition attendance, shifts, leave, overtime, payroll, assets, IT tickets,
-KPI evaluation, offboarding, and an AI assistant for internal policy lookup.
-
 ---
 
-## Kiến trúc & Thành phần / Architecture & Components
+## Kiến trúc
 
 ```text
 Next.js (HRM Website) ──REST/SSE──> Spring Boot API ──> PostgreSQL 17 + pgvector
@@ -18,14 +14,12 @@ Next.js (HRM Website) ──REST/SSE──> Spring Boot API ──> PostgreSQL 1
                                             │
 Check Attendance (OpenCV) ──REST──> Spring Boot
         │
-        └── đọc face_embedding (512d, ArcFace) trực tiếp từ PostgreSQL
+        └── đọc face_embedding (512d) trực tiếp từ PostgreSQL
 
 Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
                                                     │
                                                     └──> pgvector (768d) + Hybrid Search
 ```
-
-### Bảng thành phần hệ thống (Tiếng Việt)
 
 | Thành phần | Thư mục | Vai trò |
 |---|---|---|
@@ -35,22 +29,11 @@ Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
 | Check Attendance | `Check Attendance/` | Kiosk chấm công bằng khuôn mặt (OpenCV + dlib) |
 | Hạ tầng | `docker-compose.yml`, `init-db/`, `backups/` | PostgreSQL, Redis, n8n backup, Cloudflare tunnel |
 
-### System Components table (English)
-
-| Component | Directory | Role |
-|---|---|---|
-| Backend API | `backend/` | HRM business logic, authentication, authorization, AI service gateway |
-| Frontend | `HRM Website/` | Next.js UI for all business features |
-| AI Service | `ai-service/` | RAG pipeline: parse → chunk → embed → retrieve → rerank → LLM |
-| Check Attendance | `Check Attendance/` | Face-recognition attendance kiosk (OpenCV + dlib) |
-| Infrastructure | `docker-compose.yml`, `init-db/`, `backups/` | PostgreSQL, Redis, n8n backup, Cloudflare tunnel |
-
 ---
 
-## Tech Stack / Công nghệ sử dụng
+## Tech Stack
 
 ### Backend
-
 | Thành phần | Công nghệ |
 |---|---|
 | Ngôn ngữ / Framework | Java 21, Spring Boot 4.0.6 |
@@ -62,7 +45,6 @@ Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
 | Build | Maven 3.9+ |
 
 ### Frontend
-
 | Thành phần | Công nghệ |
 |---|---|
 | Framework | Next.js 16.3.4 (App Router), React 19.2.8 |
@@ -70,7 +52,6 @@ Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
 | Thư mục | `HRM Website/` |
 
 ### AI Service
-
 | Thành phần | Công nghệ |
 |---|---|
 | Framework | FastAPI, Python 3.10+ |
@@ -80,15 +61,12 @@ Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
 | LLM | Gemini, OpenAI hoặc Ollama (cấu hình qua `LLM_PROVIDER`) |
 | Parser | PyMuPDF, python-docx, openpyxl, EasyOCR |
 
-> Lưu ý: vector 768d ở trên là embedding văn bản RAG (`google/embeddinggemma-300m`), khác hoàn toàn với `face_embedding` 512d (ArcFace) của Check Attendance lưu trong bảng `users`.
-
 ### Check Attendance
-
 | Thành phần | Công nghệ |
 |---|---|
 | Ngôn ngữ | Python 3.10+ |
-| Thư viện | OpenCV, DeepFace (ArcFace), YuNet ONNX, pygame, psycopg2 |
-| Model | ArcFace 512-dim embedding + YuNet face detection (anti-spoofing ONNX) |
+| Thư viện | OpenCV, face_recognition (dlib 128d), pygame, psycopg2 |
+| Model | YuNet ONNX + Haar Cascade |
 
 ---
 
@@ -118,7 +96,7 @@ HRM/
 ├── HRM Website/              # Next.js frontend
 ├── ai-service/               # FastAPI RAG service
 ├── Check Attendance/         # Kiosk chấm công khuôn mặt
-├── init-db/                  # SQL dump (hrm.sql, hrm_ai.sql) nạp tự động khi tạo volume Postgres
+├── init-db/                  # SQL dump nạp tự động khi tạo volume Postgres
 ├── backups/                  # n8n workflow backup / restore / monitoring
 ├── docs/                     # api-reference.md
 ├── diagrams/                 # Sơ đồ kiến trúc, ERD, luồng nghiệp vụ (HTML)
@@ -150,7 +128,7 @@ docker compose up -d --build
 
 Lưu ý:
 - Các file `.sql` trong `init-db/` bị ignore vì chứa dữ liệu nhạy cảm. Nếu cần dữ liệu mẫu, đặt dump vào `init-db/` trước lần khởi động đầu tiên; Hibernate sẽ tự tạo schema `hrm` khi DB trống (`ddl-auto=update`).
-- AI service dùng database riêng `hrm_ai`. Tạo DB này và bật extension `vector`, `pg_trgm` (xem `ai-service/sql/init_db.sql`).
+- AI service dùng database riêng `hrm_ai`. Tạo DB này và bật extension `vector`, `pg_trgm` (xem `ai-service/sql/init_db.sql` hoặc `init-db/02_hrm_ai.sql` nếu có).
 - File `.env` không được commit. Dùng `.env.example` làm mẫu và đổi toàn bộ secret mặc định.
 
 ---
@@ -270,7 +248,7 @@ Kiosk gọi trực tiếp `PUT /api/attendances/{userId}` và `PUT /api/overtime
 
 ---
 
-## Phân quyền / Authorization
+## Phân quyền
 
 Vai trò được suy ra động từ `department` và `job`, không lưu cứng trong bảng user:
 
@@ -288,7 +266,7 @@ Ngoài ra hệ thống có bảng `user_permission_grants` để cấp quyền b
 
 ---
 
-## Tài liệu / Documentation
+## Tài liệu
 
 | Tài liệu | Link |
 |---|---|
@@ -296,10 +274,11 @@ Ngoài ra hệ thống có bảng `user_permission_grants` để cấp quyền b
 | Cấu hình mẫu backend | [application.properties.example](./backend/src/main/resources/application.properties.example) |
 | Postman collection | [postman.json](./postman.json), [HRM_AI_Postman_Collection.json](./HRM_AI_Postman_Collection.json) |
 | Sơ đồ kiến trúc / ERD | [diagrams/](./diagrams/) |
+| Quy ước & ngữ cảnh codebase | [AGENTS.md](./AGENTS.md) |
 
 ---
 
-## Lưu ý vận hành / Operational notes
+## Lưu ý vận hành
 
 - Endpoint chấm công bằng camera (`PUT /api/attendances/{userId}`, `PUT /api/overtime/{userId}`) bỏ qua JWT để kiosk hoạt động tự động. Chỉ expose trong mạng nội bộ.
 - `spring.jpa.hibernate.ddl-auto=update` chỉ phù hợp môi trường dev; production nên dùng migration.
