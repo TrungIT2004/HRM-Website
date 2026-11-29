@@ -1,0 +1,355 @@
+{
+  "test_uid": "35337165-e0d0-4dd1-9c67-cc48180363af",
+  "timestamp": "2026-11-28T21:30:07.529279",
+  "summary": {
+    "total": 5,
+    "by_check_type": {
+      "single_number": {
+        "total": 3,
+        "route_acc": 1.0,
+        "valid_sql_rate": 1.0,
+        "ex": 0.6667,
+        "em": 0.6667,
+        "semantic_em": 0.6667,
+        "f1_avg": 0.6667,
+        "non_empty_rate": 1.0,
+        "error_rate": 0.0
+      },
+      "non_empty": {
+        "total": 2,
+        "route_acc": 1.0,
+        "valid_sql_rate": 1.0,
+        "ex": 1.0,
+        "em": 1.0,
+        "semantic_em": 1.0,
+        "f1_avg": 1.0,
+        "non_empty_rate": 1.0,
+        "error_rate": 0.0
+      }
+    },
+    "route_acc": 1.0,
+    "valid_sql_rate": 1.0,
+    "em": 0.8,
+    "semantic_em": 0.8,
+    "ex": 0.8,
+    "precision_avg": 0.8,
+    "recall_avg": 0.8,
+    "f1_avg": 0.8,
+    "latency_mean_ms": 19162.941119998868,
+    "ttft_mean_ms": 1916.2941119998868,
+    "total_prompt_tokens": 49360,
+    "total_completion_tokens": 310,
+    "total_tokens": 49670,
+    "total_calls": 5,
+    "error_rate": 0.0,
+    "non_empty_rate": 1.0,
+    "pass_fail": {
+      "ex": "PASS",
+      "em": "PASS",
+      "semantic_em": "PASS",
+      "valid_sql_rate": "PASS",
+      "f1": "PASS",
+      "error_rate": "PASS",
+      "non_empty": "PASS"
+    },
+    "key_usage": {
+      "0": {
+        "requests": 0,
+        "errors": 2,
+        "total_latency_ms": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "1": {
+        "requests": 3,
+        "errors": 1,
+        "total_latency_ms": 8416.602000004787,
+        "prompt_tokens": 30163,
+        "completion_tokens": 123
+      },
+      "2": {
+        "requests": 2,
+        "errors": 1,
+        "total_latency_ms": 4221.12119999656,
+        "prompt_tokens": 1972,
+        "completion_tokens": 38
+      },
+      "3": {
+        "requests": 5,
+        "errors": 0,
+        "total_latency_ms": 9792.936399993778,
+        "prompt_tokens": 15147,
+        "completion_tokens": 253
+      },
+      "4": {
+        "requests": 3,
+        "errors": 0,
+        "total_latency_ms": 5841.406699997606,
+        "prompt_tokens": 11586,
+        "completion_tokens": 142
+      },
+      "5": {
+        "requests": 2,
+        "errors": 0,
+        "total_latency_ms": 35959.277400004794,
+        "prompt_tokens": 485,
+        "completion_tokens": 68
+      }
+    }
+  },
+  "results": [
+    {
+      "question_id": "users_01",
+      "question": "Tôi còn bao nhiêu ngày phép năm nay?",
+      "check_type": "single_number",
+      "expected_route": "DB_ONLY",
+      "predicted_route": "DB_ONLY",
+      "route_ok": true,
+      "generated_sql": "SELECT u.annual_leave_days - COALESCE((\n    SELECT SUM(lr.paid_leave_days)\n    FROM leave_requests lr\n    WHERE lr.requestor_id = %(uid)s\n      AND lr.status = 'accepted'\n      AND EXTRACT(YEAR FROM lr.from_date) = (SELECT MAX(EXTRACT(YEAR FROM from_date)::int) FROM leave_requests WHERE requestor_id = %(uid)s AND status = 'accepted')\n), 0) AS remaining_days\nFROM users u\nWHERE u.user_id = %(uid)s",
+      "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+      "sql_valid": true,
+      "validation_error": null,
+      "execution_ok": true,
+      "execution_error": null,
+      "generated_rows": [
+        {
+          "remaining_days": 4
+        }
+      ],
+      "gold_rows": [
+        {
+          "annual_leave_days": 12,
+          "used_leave_days": 1,
+          "remaining_days": 11
+        }
+      ],
+      "row_count": 1,
+      "gold_row_count": 1,
+      "em": false,
+      "semantic_em": false,
+      "ex": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "timing": {
+        "ttft_ms": 372.46067999949446,
+        "generation_ms": 3724.6067999949446,
+        "validation_ms": 0.0,
+        "execution_ms": 0.0,
+        "total_ms": 17495.78509999992
+      },
+      "token_usage": {
+        "prompt_tokens": 9630,
+        "completion_tokens": 138,
+        "total_tokens": 9768,
+        "calls": 1
+      },
+      "llm_answer": "Chào bạn, hiện tại bạn còn 4 ngày phép trong năm nay nhé.",
+      "error": null
+    },
+    {
+      "question_id": "users_02",
+      "question": "Tôi đã dùng bao nhiêu ngày phép trên tổng số ngày được cấp?",
+      "check_type": "single_number",
+      "expected_route": "DB_ONLY",
+      "predicted_route": "DB_ONLY",
+      "route_ok": true,
+      "generated_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+      "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+      "sql_valid": true,
+      "validation_error": null,
+      "execution_ok": true,
+      "execution_error": null,
+      "generated_rows": [
+        {
+          "annual_leave_days": 12,
+          "used_leave_days": 1,
+          "remaining_days": 11
+        }
+      ],
+      "gold_rows": [
+        {
+          "annual_leave_days": 12,
+          "used_leave_days": 1,
+          "remaining_days": 11
+        }
+      ],
+      "row_count": 1,
+      "gold_row_count": 1,
+      "em": true,
+      "semantic_em": true,
+      "ex": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "timing": {
+        "ttft_ms": 207.78409999984433,
+        "generation_ms": 2077.8409999984433,
+        "validation_ms": 0.0,
+        "execution_ms": 0.0,
+        "total_ms": 38681.68599999626
+      },
+      "token_usage": {
+        "prompt_tokens": 9567,
+        "completion_tokens": 49,
+        "total_tokens": 9616,
+        "calls": 1
+      },
+      "llm_answer": "Chào bạn, bạn đã sử dụng 1 ngày phép trong tổng số 12 ngày phép được cấp trong năm nay.",
+      "error": null
+    },
+    {
+      "question_id": "users_03",
+      "question": "Mã nhân viên và ngày vào làm của tôi là gì?",
+      "check_type": "non_empty",
+      "expected_route": "DB_ONLY",
+      "predicted_route": "DB_ONLY",
+      "route_ok": true,
+      "generated_sql": "SELECT employee_code, joined_date\nFROM users\nWHERE user_id = %(uid)s",
+      "gold_sql": "SELECT employee_code, joined_date\nFROM users\nWHERE user_id = %(uid)s",
+      "sql_valid": true,
+      "validation_error": null,
+      "execution_ok": true,
+      "execution_error": null,
+      "generated_rows": [
+        {
+          "employee_code": "EMP023",
+          "joined_date": "2024-07-01"
+        }
+      ],
+      "gold_rows": [
+        {
+          "employee_code": "EMP023",
+          "joined_date": "2024-07-01"
+        }
+      ],
+      "row_count": 1,
+      "gold_row_count": 1,
+      "em": true,
+      "semantic_em": true,
+      "ex": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "timing": {
+        "ttft_ms": 266.36772000056226,
+        "generation_ms": 2663.6772000056226,
+        "validation_ms": 0.0,
+        "execution_ms": 0.0,
+        "total_ms": 18558.72670000099
+      },
+      "token_usage": {
+        "prompt_tokens": 10358,
+        "completion_tokens": 26,
+        "total_tokens": 10384,
+        "calls": 1
+      },
+      "llm_answer": "Chào bạn, mã nhân viên của bạn là EMP023 và ngày bắt đầu làm việc tại ACT là 01/07/2024.",
+      "error": null
+    },
+    {
+      "question_id": "users_04",
+      "question": "Tôi vào công ty được bao lâu rồi, thâm niên của tôi là mấy năm mấy tháng?",
+      "check_type": "single_number",
+      "expected_route": "DB_ONLY",
+      "predicted_route": "DB_ONLY",
+      "route_ok": true,
+      "generated_sql": "SELECT joined_date,\n       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,\n       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months\nFROM users WHERE user_id = %(uid)s",
+      "gold_sql": "SELECT joined_date,\n       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,\n       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months\nFROM users WHERE user_id = %(uid)s",
+      "sql_valid": true,
+      "validation_error": null,
+      "execution_ok": true,
+      "execution_error": null,
+      "generated_rows": [
+        {
+          "joined_date": "2024-07-01",
+          "years": 2,
+          "months": 4
+        }
+      ],
+      "gold_rows": [
+        {
+          "joined_date": "2024-07-01",
+          "years": 2,
+          "months": 4
+        }
+      ],
+      "row_count": 1,
+      "gold_row_count": 1,
+      "em": true,
+      "semantic_em": true,
+      "ex": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "timing": {
+        "ttft_ms": 360.48225999984425,
+        "generation_ms": 3604.8225999984425,
+        "validation_ms": 0.0,
+        "execution_ms": 0.0,
+        "total_ms": 9953.739700002188
+      },
+      "token_usage": {
+        "prompt_tokens": 9484,
+        "completion_tokens": 65,
+        "total_tokens": 9549,
+        "calls": 1
+      },
+      "llm_answer": "Chào bạn, bạn đã gia nhập công ty từ ngày 01/07/2024. Tính đến nay, thâm niên làm việc của bạn là 2 năm và 4 tháng.",
+      "error": null
+    },
+    {
+      "question_id": "users_05",
+      "question": "Email công ty, họ tên và mã nhân viên của tôi là gì?",
+      "check_type": "non_empty",
+      "expected_route": "DB_ONLY",
+      "predicted_route": "DB_ONLY",
+      "route_ok": true,
+      "generated_sql": "SELECT email, first_name, last_name, employee_code\nFROM users\nWHERE user_id = %(uid)s",
+      "gold_sql": "SELECT email, first_name, last_name, employee_code\nFROM users\nWHERE user_id = %(uid)s",
+      "sql_valid": true,
+      "validation_error": null,
+      "execution_ok": true,
+      "execution_error": null,
+      "generated_rows": [
+        {
+          "email": "hr.employee@company.com",
+          "first_name": "Lê",
+          "last_name": "Văn C",
+          "employee_code": "EMP023"
+        }
+      ],
+      "gold_rows": [
+        {
+          "email": "hr.employee@company.com",
+          "first_name": "Lê",
+          "last_name": "Văn C",
+          "employee_code": "EMP023"
+        }
+      ],
+      "row_count": 1,
+      "gold_row_count": 1,
+      "em": true,
+      "semantic_em": true,
+      "ex": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "timing": {
+        "ttft_ms": 214.81022000007215,
+        "generation_ms": 2148.1022000007215,
+        "validation_ms": 0.0,
+        "execution_ms": 0.0,
+        "total_ms": 11124.76809999498
+      },
+      "token_usage": {
+        "prompt_tokens": 10321,
+        "completion_tokens": 32,
+        "total_tokens": 10353,
+        "calls": 1
+      },
+      "llm_answer": "Chào bạn, thông tin cá nhân của bạn tại Công ty Cổ phần Viễn thông ACT như sau:\n\n*   **Họ và tên:** Lê Văn C\n*   **Email:** hr.employee@company.com\n*   **Mã nhân viên:** EMP023",
+      "error": null
+    }
+  ]
+}
