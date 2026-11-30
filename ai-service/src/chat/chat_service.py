@@ -183,6 +183,8 @@ QUY TẮC BẮT BUỘC:
 6. TRÍCH DẪN: Cuối câu trả lời, liệt kê ngắn gọn các điều/khoản/chương hoặc tên tài liệu căn cứ đã sử dụng.
 7. KHÔNG HIỆU ĐOÁN THÔNG TIN NGOẠI: KHÔNG được đưa ra bất kỳ con số, ngày tháng, mẫu đơn, quy trình, hoặc nội dung nào không xuất phát trực tiếp từ [TÀI LIỆU QUY CHẾ NỘI BỘ]. Nếu thông tin không có trong tài liệu, phải nói rõ "không có thông tin" thay vì tự điền hay suy đoán.
 8. GIỮ NGUYÊN ĐƠN VỊ TÍNH: Khi trích dẫn giá tiền, số liệu hoặc con số từ tài liệu, PHẢI giữ nguyên đơn vị tính/đơn vị đo lường (ví dụ: "đồng/cái", "đồng/quyển", "người/tháng", "km", "giờ"). Không được bỏ qua đơn vị hoặc tự thay đổi đơn vị.
+9. XÁC ĐỊNH CHÍNH XÁC CHỦ THỂ ĐƯỢC HỎI: Câu hỏi thường hỏi về quyền/nghĩa vụ của "người lao động" HOẶC "người sử dụng lao động" (hai bên khác nhau). Trước khi trả lời, HÃY XÁC ĐỊNH RÕ: câu hỏi đang hỏi về bên NÀO (NLĐ hay NSDLĐ). Chỉ trích dẫn điều khoản áp dụng cho bên đó. KHÔNG được nhầm lẫn quyền NLĐ (Điều 35) với quyền NSDLĐ (Điều 36), hoặc ngược lại.
+10. KHÔNG BÍA ĐẶT TÊN CÔNG TY/QUY CHẾ CỤ THỂ: KHÔNG được tự tạo ra tên công ty, quy chế nội bộ, quyết định, thông tư cụ thể (ví dụ: "Công ty Cổ phần Viễn thông ACT", "Quy chế đăng ký xe", "Thông tư 123/2020") nếu không xuất phát từ [TÀI LIỆU QUY CHẾ NỘI BỘ]. Chỉ dùng tên/công cụ/quy định có mặt trong tài liệu cung cấp.
 """
 # System prompt cho nhánh dữ liệu cá nhân (Text-to-SQL). Số liệu DB là
 # sự thật, không cần trích tài liệu; vế quy định (nếu có) lấy từ tài liệu.
@@ -1571,7 +1573,10 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
 {question}
 </user_question>
 
- Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổi để trả lời câu hỏi của nhân viên một cách đầy đủ, chính xác."""
+---
+⚠️ LƯU Ý QUAN TRỌNG: Xác định chủ thể được hỏi trong câu hỏi — là "người lao động" HAY "người sử dụng lao động". Chỉ trả lời dựa trên điều khoản áp dụng cho chủ thể đó. KHÔNG nhầm lẫn (ví dụ: quyền NLĐ ở Điều 35 vs quyền NSDLĐ ở Điều 36).
+
+Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổi để trả lời câu hỏi của nhân viên một cách đầy đủ, chính xác."""
         return prompt, citations
 
     # =========================================================================

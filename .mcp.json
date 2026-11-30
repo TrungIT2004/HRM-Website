@@ -5,7 +5,7 @@
       "command": "cmd",
       "args": ["/c", "npx", "-y", "mcp-postgres-server"],
       "env": {
-        "DATABASE_URL": "postgresql://postgres:YOUR_PASSWORD@localhost:5432/hrm",
+        "DATABASE_URL": "postgresql://postgres:%40Hoangtrung148@localhost:5432/hrm",
         "PG_ALLOW_WRITE": "true"
       }
     },
@@ -14,7 +14,7 @@
       "command": "cmd",
       "args": ["/c", "npx", "-y", "mcp-postgres-server"],
       "env": {
-        "DATABASE_URL": "postgresql://postgres:YOUR_PASSWORD@localhost:5432/hrm_ai",
+        "DATABASE_URL": "postgresql://postgres:%40Hoangtrung148@localhost:5432/hrm_ai",
         "PG_ALLOW_WRITE": "true"
       }
     }

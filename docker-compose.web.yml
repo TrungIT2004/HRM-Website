@@ -1,0 +1,60 @@
+version: '3.8'
+
+# ============================================================
+# HRM Web Stack - Next.js Frontend
+# Deploy on EC2 Instance 1 (WebServer)
+# Redis runs on separate EC2 Instance 2
+# Spring Boot + FastAPI run on EC2 Instance 3
+# All in VPC CIDR 172.16.0.0/24
+# ============================================================
+
+services:
+  # Next.js Frontend (Standalone Output)
+  hrm-frontend:
+    build:
+      context: ./HRM Website
+      dockerfile: Dockerfile
+    container_name: hrm-frontend
+    environment:
+      # Backend API URL - points to Spring Boot on EC2 Instance 3
+      - INTERNAL_BACKEND_URL=${INTERNAL_BACKEND_URL:-http://172.16.0.10:8080}
+      # Next.js Public API URL (can be same as internal or public URL)
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://172.16.0.10:8080}
+      # Redis URL for caching/sessions - points to Redis on EC2 Instance 2
+      - REDIS_URL=${REDIS_URL:-redis://172.16.0.20:6379}
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    restart: unless-stopped
+    networks:
+      - hrm-web-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Cloudflare Tunnel for Frontend (Optional - exposes to internet)
+  cloudflared-web:
+    image: cloudflare/cloudflared:latest
+    container_name: hrm-cloudflared-web
+    command: tunnel --no-autoupdate --protocol http2 --url http://hrm-frontend:3000
+    depends_on:
+      - hrm-frontend
+    restart: unless-stopped
+    networks:
+      - hrm-web-network
+    profiles:
+      - tunnel
+
+networks:
+  hrm-web-network:
+    driver: bridge
+    name: hrm-web-network
+
+# No volumes needed for stateless frontend
+# Redis and PostgreSQL are external (on other EC2 instances)

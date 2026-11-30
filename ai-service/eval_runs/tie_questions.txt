@@ -1,0 +1,936 @@
+TIE Questions: 106 out of 204
+================================================================================
+
+ID: users_01
+Type: single_number
+Question: Tôi còn bao nhiêu ngày phép năm nay?
+Ground Truth: 11
+Chatbot Answer: Chào anh/chị, số ngày phép còn lại trong năm nay của anh/chị là 11 ngày.
+--------------------------------------------------------------------------------
+
+ID: users_02
+Type: single_number
+Question: Tôi đã dùng bao nhiêu ngày phép trên tổng số ngày được cấp?
+Ground Truth: 1
+Chatbot Answer: Chào anh/chị, bạn đã dùng 1 ngày phép trên tổng số 12 ngày được cấp (hiện còn lại 11 ngày phép).
+--------------------------------------------------------------------------------
+
+ID: users_03
+Type: non_empty
+Question: Mã nhân viên và ngày vào làm của tôi là gì?
+Ground Truth: Employee Code: EMP023; Joined Date: 2024-07-01
+Chatbot Answer: Chào bạn, mã nhân viên của bạn là EMP023 và ngày vào làm là ngày 01/07/2024 nhé.
+--------------------------------------------------------------------------------
+
+ID: users_04
+Type: single_number
+Question: Tôi vào công ty được bao lâu rồi, thâm niên của tôi là mấy năm mấy tháng?
+Ground Truth: 2
+Chatbot Answer: Chào bạn, bạn gia nhập Công ty Cổ phần Viễn thông ACT từ ngày 01/07/2024. Tính đến nay, thâm niên làm việc của bạn là 2 năm 4 tháng.
+--------------------------------------------------------------------------------
+
+ID: users_05
+Type: non_empty
+Question: Email công ty, họ tên và mã nhân viên của tôi là gì?
+Ground Truth: Email: hr.employee@company.com; First Name: Lê; Last Name: Văn C; Employee Code: EMP023
+Chatbot Answer: Chào anh/chị, thông tin của anh/chị tại Công ty Cổ phần Viễn thông ACT như sau:
+- Họ và tên: Lê Văn C
+- Mã nhân viên: EMP023
+- Email công ty: hr.employee@company.com
+--------------------------------------------------------------------------------
+
+ID: users_08
+Type: non_empty
+Question: Ngày sinh và giới tính của tôi mà hệ thống đang lưu có đúng không?
+Ground Truth: Birth Date: 1988-07-10; Gender: Male
+Chatbot Answer: Chào anh, hệ thống của Công ty Cổ phần Viễn thông ACT đang lưu trữ thông tin ngày sinh của anh là 10/07/1988 và giới tính là Nam. Anh vui lòng kiểm tra xem các thông tin này đã chính xác chưa nhé!
+--------------------------------------------------------------------------------
+
+ID: attendances_02
+Type: single_number
+Question: Tháng này tôi đi muộn mấy lần?
+Ground Truth: 1
+Chatbot Answer: Chào anh/chị, tháng này (tháng 12) anh/chị đi muộn 1 lần với tổng số thời gian là 51 phút ạ.
+--------------------------------------------------------------------------------
+
+ID: attendances_03
+Type: multi_row
+Question: Thống kê số lần đi muộn và về sớm của tôi theo từng tháng trong năm nay?
+Ground Truth: Có 12 bản ghi: [1] month=1, late_count=4, early_departure_count=1; [2] month=2, late_count=0, early_departure_count=0; [3] month=3, late_count=3, early_departure_count=0; [4] month=4, late_count=0, early_departure_count=0; [5] month=5, late_count=2, early_departure_count=0; ... và 7 dòng khác.
+Chatbot Answer: Chào bạn, tôi là trợ lý HR của ACT. Dưới đây là thống kê số lần đi muộn và về sớm của bạn theo từng tháng (từ tháng 1 đến tháng 10):
+
+- **Tháng 1:** Đi muộn 4 lần, về sớm 1 lần
+- **Tháng 2:** Không đi muộn hay về sớm (0)
+- **Tháng 3:** Đi muộn 3 lần, về sớm 0 lần
+- **Tháng 4:** Không đi muộn hay về sớm (0)
+- **Tháng 5:** Đi muộn 2 lần, về sớm 0 lần
+- **Tháng 6:** Đi muộn 1 lần, về sớm 0 lần
+- **Tháng 7:** Đi muộn 2 lần, về sớm 1 lần
+- **Tháng 8:** Đi muộn 0 lần, về sớm 2 lần
+- **Tháng 9:** Đi muộn 2 lần, về sớm 0 lần
+- **Tháng 10:** Đi muộn 1 lần, về sớm 1 lần
+
+Các tháng 11 và 12 hiện chưa có dữ liệu. Bạn cần hỗ trợ thêm thông tin nào không nhé?
+--------------------------------------------------------------------------------
+
+ID: attendances_04
+Type: two_period
+Question: Tháng này so với tháng trước, tôi đi muộn nhiều hơn hay ít hơn?
+Ground Truth: Tháng này: 1, Tháng trước: 2
+Chatbot Answer: Chào bạn, tháng này bạn đi muộn 1 lần, ít hơn tháng trước (2 lần) đấy ạ.
+--------------------------------------------------------------------------------
+
+ID: attendances_07
+Type: single_number
+Question: Tháng nào trong năm nay tôi đi muộn nhiều nhất?
+Ground Truth: [{'month': 1, 'late_count': 4}]
+Chatbot Answer: Dựa theo dữ liệu chấm công hiện tại, trong tháng 1 anh/chị có số lần đi muộn nhiều nhất là 4 lần (các tháng khác chưa có dữ liệu).
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_01
+Type: single_number
+Question: Năm nay tôi làm tổng cộng bao nhiêu giờ, bao nhiêu ngày công?
+Ground Truth: [{'total_hours': 2000.58, 'total_days': 246.33}]
+Chatbot Answer: Chào anh/chị, tổng kết thời gian làm việc của anh/chị là 2.000,58 giờ tương đương với 246,33 ngày công.
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_02
+Type: non_empty
+Question: Tháng này tôi đi muộn mấy lần, tổng cộng bao nhiêu phút?
+Ground Truth: Period Month: 12; Period Year: 2026; Late Count: 1; Total Late Minutes: 51
+Chatbot Answer: Chào bạn, trong tháng 12 năm 2026, bạn đi muộn 1 lần với tổng thời gian là 51 phút nhé.
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_03
+Type: multi_row
+Question: Liệt kê giờ làm và ngày công của tôi theo từng tháng trong năm nay?
+Ground Truth: Có 12 bản ghi: [1] period_month=1, period_year=2026, actual_work_hours=171.41, actual_worked_days=21.0; [2] period_month=2, period_year=2026, actual_work_hours=125.26, actual_worked_days=15.0; [3] period_month=3, period_year=2026, actual_work_hours=181.36, actual_worked_days=21.0; [4] period_month=4, period_year=2026, actual_work_hours=166.19, actual_worked_days=19.0; [5] period_month=5, period_year=2026, actual_work_hours=165.79, actual_worked_days=20.0; ... và 7 dòng khác.
+Chatbot Answer: Chào bạn, dưới đây là số liệu giờ làm và ngày công thực tế của bạn trong năm 2026:
+
+- **Tháng 1:** 21 ngày công (171,41 giờ)
+- **Tháng 2:** 15 ngày công (125,26 giờ)
+- **Tháng 3:** 21 ngày công (181,36 giờ)
+- **Tháng 4:** 19 ngày công (166,19 giờ)
+- **Tháng 5:** 20 ngày công (165,79 giờ)
+- **Tháng 6:** 22 ngày công (182,53 giờ)
+- **Tháng 7:** 22 ngày công (189,39 giờ)
+- **Tháng 8:** 21 ngày công (172,58 giờ)
+- **Tháng 9:** 20 ngày công (188,25 giờ)
+- **Tháng 10:** 21,78 ngày công (159,44 giờ)
+
+Các tháng 11 và 12 hiện chưa có dữ liệu. Anh/chị cần hỗ trợ thêm thông tin gì không ạ?
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_04
+Type: two_period
+Question: Năm nay so với năm ngoái, tổng giờ làm của tôi tăng hay giảm bao nhiêu?
+Ground Truth: Năm nay: 2000.58, Năm ngoái: 0.0, Chênh lệch: 2000.58
+Chatbot Answer: Chào bạn, tổng giờ làm năm nay của bạn tăng 2.000,58 giờ so với năm ngoái nhé.
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_05
+Type: single_number
+Question: Tháng nào trong năm nay tôi nghỉ không lương nhiều nhất?
+Ground Truth: [{'period_month': 10, 'unpaid_leave_days': 0.52}]
+Chatbot Answer: Dựa trên dữ liệu hiện có của bạn tại ACT, trong tháng 10, bạn đã nghỉ không lương 0.52 ngày. Đây cũng là tháng duy nhất có ghi nhận số liệu nghỉ không lương của bạn trong hệ thống.
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_06
+Type: single_number
+Question: Quý 1 năm nay tôi nghỉ phép mấy ngày, vắng mặt mấy ngày?
+Ground Truth: [{'paid_leave_days': 1.0, 'absent_days': 0.0}]
+Chatbot Answer: Chào bạn, trong dữ liệu chấm công hiện tại của bạn, bạn đã nghỉ phép có lương 1 ngày và vắng mặt 0 ngày.
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_08
+Type: multi_row
+Question: Những tháng nào trong năm nay tôi đi muộn trên 3 lần?
+Ground Truth: Period Month: 1; Late Count: 4
+Chatbot Answer: Dựa trên dữ liệu chấm công, trong tháng 1, anh/chị có 4 lần đi muộn (trên 3 lần).
+--------------------------------------------------------------------------------
+
+ID: monthly_timesheets_10
+Type: multi_row
+Question: Bảng công 3 tháng gần nhất của tôi như thế nào, tháng nào đi muộn nhiều nhất?
+Ground Truth: Có 3 bản ghi: [1] period_year=2026, period_month=12, actual_work_hours=145.44, late_count=1, total_late_minutes=51; [2] period_year=2026, period_month=11, actual_work_hours=152.94, late_count=2, total_late_minutes=2; [3] period_year=2026, period_month=10, actual_work_hours=159.44, late_count=1, total_late_minutes=57;
+Chatbot Answer: Chào anh/chị, em là Trợ lý AI Quản trị Nhân sự ACT. Dưới đây là thông tin bảng công 3 tháng gần nhất của anh/chị:
+
+* **Tháng 12/2026:** Làm việc 145.44 giờ, đi muộn 1 lần (tổng 51 phút).
+* **Tháng 11/2026:** Làm việc 152.94 giờ, đi muộn 2 lần (tổng 2 phút). Đây là **tháng đi muộn nhiều nhất** về số lần (2 lần).
+* **Tháng 10/2026:** Làm việc 159.44 giờ, đi muộn 1 lần (tổng 57 phút).
+--------------------------------------------------------------------------------
+
+ID: leave_requests_01
+Type: single_number
+Question: Năm nay tôi đã nghỉ phép tổng cộng bao nhiêu ngày?
+Ground Truth: 8
+Chatbot Answer: Chào bạn, theo dữ liệu nhân sự của Công ty Cổ phần Viễn thông ACT, năm nay bạn đã nghỉ phép tổng cộng 8 ngày có lương.
+--------------------------------------------------------------------------------
+
+ID: leave_requests_02
+Type: single_number
+Question: Đơn xin nghỉ phép gần nhất của tôi đang ở trạng thái nào?
+Ground Truth: accepted
+Chatbot Answer: Chào bạn, đơn xin nghỉ phép gần nhất của bạn (từ ngày 24/12/2026 đến 26/12/2026 với lý do "Tiệc cưới/tang lễ") hiện đang ở trạng thái **đã được chấp thuận (accepted)** nhé.
+--------------------------------------------------------------------------------
+
+ID: leave_requests_03
+Type: multi_row
+Question: Thống kê số đơn nghỉ phép của tôi theo từng trạng thái (chờ duyệt, đã duyệt, bị từ chối)?
+Ground Truth: Có 2 bản ghi: [1] status=accepted, cnt=5; [2] status=rejected, cnt=1;
+Chatbot Answer: Chào bạn, theo hệ thống của Viễn thông ACT, tình hình đơn nghỉ phép của bạn trong năm 2026 như sau:
+
+*   **Đã duyệt:** 5 đơn (từ ngày 09/03/2026 đến 26/12/2026).
+*   **Bị từ chối:** 1 đơn (ngày 27/05/2026).
+*   **Chờ duyệt:** Chưa có dữ liệu.
+
+Anh/chị cần hỗ trợ thêm thông tin gì không ạ?
+--------------------------------------------------------------------------------
+
+ID: leave_requests_04
+Type: single_number
+Question: Tháng nào trong năm nay tôi nghỉ phép nhiều nhất?
+Ground Truth: 3
+Chatbot Answer: Chào bạn, trong năm nay, tháng bạn nghỉ phép nhiều nhất là tháng 10 với tổng cộng 3 ngày.
+--------------------------------------------------------------------------------
+
+ID: leave_requests_05
+Type: multi_row
+Question: Liệt kê 10 đơn xin nghỉ gần nhất của tôi kèm lý do?
+Ground Truth: Có 6 bản ghi: [1] from_date=2026-12-24, to_date=2026-12-26, reason=Tiệc cưới/tang lễ, status=accepted; [2] from_date=2026-10-08, to_date=2026-10-09, reason=Nghỉ ốm/khám bệnh, status=accepted; [3] from_date=2026-07-23, to_date=2026-07-23, reason=Khám sức khỏe định kỳ, status=accepted; [4] from_date=2026-05-27, to_date=2026-05-27, reason=Chăm con ốm, status=rejected; [5] from_date=2026-04-07, to_date=2026-04-07, reason=Nghỉ giải quyết thủ tục hành chính, status=accepted; ... và 1 dòng khác.
+Chatbot Answer: Chào anh/chị, hệ thống ghi nhận lịch sử nghỉ phép của anh/chị có tổng cộng 6 đơn (dữ liệu hiện có ít hơn 10 đơn). Dưới đây là tóm tắt các đơn gần nhất:
+
+1. **24/12/2026 - 26/12/2026**: Tiệc cưới/tang lễ (Đã duyệt)
+2. **08/10/2026 - 09/10/2026**: Nghỉ ốm/khám bệnh (Đã duyệt)
+3. **23/07/2026**: Khám sức khỏe định kỳ (Đã duyệt)
+4. **27/05/2026**: Chăm con ốm (Từ chối)
+5. **07/04/2026**: Giải quyết thủ tục hành chính (Đã duyệt)
+6. **09/03/2026**: Giải quyết thủ tục hành chính (Đã duyệt)
+--------------------------------------------------------------------------------
+
+ID: leave_requests_06
+Type: non_empty
+Question: Đơn xin nghỉ nào của tôi bị từ chối và lý do từ chối là gì?
+Ground Truth: From Date: 2026-05-27; To Date: 2026-05-27; Reason: Chăm con ốm; Rejection Reason: Chưa đủ căn cứ phê duyệt OT
+Chatbot Answer: Chào anh/chị, đơn xin nghỉ ngày 27/05/2026 với lý do "Chăm con ốm" của bạn đã bị từ chối với lý do là "Chưa đủ căn cứ phê duyệt OT".
+--------------------------------------------------------------------------------
+
+ID: leave_requests_07
+Type: two_period
+Question: Quý này so với quý trước, tôi nghỉ phép nhiều hơn hay ít hơn?
+Ground Truth: Quý này: 5, Quý trước: 1
+Chatbot Answer: Chào anh/chị, 
+
+Quý này anh/chị đã nghỉ 5 ngày phép, nhiều hơn so với mức 1 ngày của quý trước ạ.
+--------------------------------------------------------------------------------
+
+ID: leave_requests_10
+Type: non_empty
+Question: Ai là người duyệt đơn nghỉ phép của tôi, đơn gần nhất ai duyệt?
+Ground Truth: Approver Id: fca9aa46-b141-415f-ab4c-9f336bdfd46e; From Date: 2026-12-24; To Date: 2026-12-26; Status: accepted
+Chatbot Answer: Chào anh/chị, đơn nghỉ phép gần nhất của anh/chị (từ ngày 24/12/2026 đến 26/12/2026) đã được người quản lý có mã `fca9aa46-b141-415f-ab4c-9f336bdfd46e` duyệt thành công nhé ạ.
+--------------------------------------------------------------------------------
+
+ID: overtime_records_01
+Type: single_number
+Question: Năm nay tôi làm thêm (OT) tổng cộng bao nhiêu giờ?
+Ground Truth: 82.74
+Chatbot Answer: Chào anh/chị, tổng số giờ làm thêm (OT) của anh/chị trong năm nay là 82.74 giờ ạ.
+--------------------------------------------------------------------------------
+
+ID: overtime_records_02
+Type: multi_row
+Question: Thống kê tổng giờ OT của tôi theo từng tháng trong năm nay?
+Ground Truth: Có 11 bản ghi: [1] month=1, total_hours=5.02, cnt=2; [2] month=2, total_hours=13.72, cnt=4; [3] month=3, total_hours=5.55, cnt=3; [4] month=4, total_hours=9.17, cnt=4; [5] month=5, total_hours=9.05, cnt=4; ... và 6 dòng khác.
+Chatbot Answer: Chào bạn, dưới đây là tổng hợp số giờ làm thêm (OT) của bạn theo từng tháng trong năm:
+
+- **Tháng 1:** 5,02 giờ (2 lần)
+- **Tháng 2:** 13,72 giờ (4 lần)
+- **Tháng 3:** 5,55 giờ (3 lần)
+- **Tháng 4:** 9,17 giờ (4 lần)
+- **Tháng 5:** 9,05 giờ (4 lần)
+- **Tháng 6:** 11,95 giờ (5 lần)
+- **Tháng 7:** 9,63 giờ (4 lần)
+- **Tháng 8:** 6,63 giờ (2 lần)
+- **Tháng 9:** 4,00 giờ (2 lần)
+- **Tháng 10:** 4,50 giờ (2 lần)
+
+Các tháng còn lại hiện chưa có dữ liệu ghi nhận OT. Nếu bạn cần hỗ trợ thêm, hãy nhắn cho mình nhé!
+--------------------------------------------------------------------------------
+
+ID: overtime_records_03
+Type: single_number
+Question: Tháng nào trong năm nay tôi OT nhiều giờ nhất?
+Ground Truth: 13.72
+Chatbot Answer: Dựa trên dữ liệu hiện có, trong năm nay anh/chị có ghi nhận số giờ OT nhiều nhất là vào tháng 2 với tổng cộng 13.72 giờ. Các tháng khác chưa có dữ liệu.
+--------------------------------------------------------------------------------
+
+ID: overtime_records_05
+Type: single_number
+Question: Tôi có bao nhiêu giờ OT vào ban đêm, cuối tuần và ngày lễ trong năm nay?
+Ground Truth: night_hours: 19.53; weekend_hours: 18.89; holiday_hours: 6.23
+Chatbot Answer: Chào anh/chị, thời gian làm thêm giờ trong năm nay của anh/chị là:
+- Ban đêm: 19,53 giờ
+- Cuối tuần: 18,89 giờ
+- Ngày lễ: 6,23 giờ
+--------------------------------------------------------------------------------
+
+ID: overtime_records_08
+Type: single_number
+Question: Năm nay tôi có bao nhiêu đơn OT được duyệt, trung bình mỗi đơn mấy giờ?
+Ground Truth: total_accepted_requests: 34; avg_hours_per_request: 2.43
+Chatbot Answer: Chào bạn, năm nay bạn có tổng cộng 34 đơn OT được duyệt và trung bình mỗi đơn là 2.43 giờ nhé.
+--------------------------------------------------------------------------------
+
+ID: overtime_records_10
+Type: single_number
+Question: Tuần nào trong năm nay tôi OT nhiều giờ nhất?
+Ground Truth: [{'week': '2026-05-11', 'total_hours': 6.43}]
+Chatbot Answer: Chào bạn, dựa trên dữ liệu ghi nhận, tuần từ 11/05/2026 là tuần bạn có số giờ làm thêm nhiều nhất với tổng cộng 6.43 giờ.
+--------------------------------------------------------------------------------
+
+ID: payrolls_01
+Type: non_empty
+Question: Lương tháng này của tôi thực lĩnh bao nhiêu?
+Ground Truth: Period Month: 8; Period Year: 2026; Net Pay: 14344508.88; Status: PAID
+Chatbot Answer: Chào bạn, lương thực lĩnh của bạn trong tháng 8/2026 là 14.344.508,88 đồng và khoản này đã được thanh toán nhé.
+--------------------------------------------------------------------------------
+
+ID: payrolls_03
+Type: multi_row
+Question: Liệt kê lương từng tháng trong năm nay của tôi?
+Ground Truth: Có 8 bản ghi: [1] period_month=1, period_year=2026, base_salary=15000000.0, net_pay=14069687.46, status=PAID; [2] period_month=2, period_year=2026, base_salary=15000000.0, net_pay=16788375.0, status=PAID; [3] period_month=3, period_year=2026, base_salary=15000000.0, net_pay=13977386.35, status=PAID; [4] period_month=4, period_year=2026, base_salary=15000000.0, net_pay=14529250.0, status=PAID; [5] period_month=5, period_year=2026, base_salary=15000000.0, net_pay=14660171.87, status=PAID; ... và 3 dòng khác.
+Chatbot Answer: Chào bạn, lương thực nhận (net pay) các tháng trong năm 2026 của bạn như sau:
+
+* **Tháng 1:** 14.069.687 VNĐ
+* **Tháng 2:** 16.788.375 VNĐ
+* **Tháng 3:** 13.977.386 VNĐ
+* **Tháng 4:** 14.529.250 VNĐ
+* **Tháng 5:** 14.660.172 VNĐ
+* **Tháng 6:** 14.645.355 VNĐ
+* **Tháng 7:** 14.505.707 VNĐ
+* **Tháng 8:** 14.344.509 VNĐ
+
+Tất cả các kỳ lương trên đều đã được thanh toán (PAID) với mức lương cơ bản là 15.000.000 VNĐ/tháng.
+--------------------------------------------------------------------------------
+
+ID: payrolls_04
+Type: non_empty
+Question: Giải thích chi tiết các khoản khấu trừ trong lương tháng này của tôi?
+Ground Truth: Period Month: 8; Period Year: 2026; Insurance Deduction: 1575000.0; Tax Deduction: 176026.78; Other Deduction: 0.0; Total Deduction: 1751026.78; Net Pay: 14344508.88
+Chatbot Answer: Chào anh/chị, chi tiết các khoản khấu trừ lương tháng 8/2026 của bạn như sau:
+
+* **Bảo hiểm:** 1.575.000 VNĐ
+* **Thuế:** khoảng 176.026 VNĐ
+* **Các khoản khác:** 0 VNĐ
+
+Tổng cộng số tiền bị khấu trừ trong tháng này là **1.751.026 VNĐ**, và số tiền thực nhận (net pay) của bạn là **14.344.509 VNĐ**.
+--------------------------------------------------------------------------------
+
+ID: payrolls_07
+Type: single_number
+Question: Tổng tiền thưởng và phụ cấp tôi nhận được trong năm nay là bao nhiêu?
+Ground Truth: total_bonus: 0.0; total_allowance: 0.0; total_bonus_and_allowance: 0.0
+Chatbot Answer: Chào anh/chị, tổng tiền thưởng và phụ cấp của bạn trong năm nay là 0 đồng (chưa có dữ liệu phát sinh).
+--------------------------------------------------------------------------------
+
+ID: payrolls_08
+Type: single_number
+Question: Năm nay tôi đã đóng tổng cộng bao nhiêu tiền thuế TNCN và bảo hiểm?
+Ground Truth: total_tax_deduction: 1614431.11; total_insurance_deduction: 12600000.0
+Chatbot Answer: Chào anh/chị, tổng các khoản khấu trừ của anh/chị gồm:
+- Tiền thuế TNCN: 1.614.431 đồng
+- Tiền bảo hiểm: 12.600.000 đồng
+- Tổng cộng các khoản khấu trừ: 14.214.431 đồng.
+--------------------------------------------------------------------------------
+
+ID: payrolls_10
+Type: single_number
+Question: Các phiếu lương đã thanh toán (PAID) của tôi trong năm nay, trung bình mỗi tháng thực lĩnh bao nhiêu?
+Ground Truth: [{'avg_net_pay': 14690055.15}]
+Chatbot Answer: Chào bạn, mức lương thực lĩnh trung bình hàng tháng của bạn trong năm nay là khoảng 14.690.055 đồng.
+--------------------------------------------------------------------------------
+
+ID: salaries_01
+Type: non_empty
+Question: Lương cơ bản hiện tại của tôi là bao nhiêu?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Start Date: 2026-04-22
+Chatbot Answer: Chào bạn, lương cơ bản hiện tại của bạn là 15.000.000 VNĐ mỗi tháng, áp dụng từ ngày 22/04/2026.
+--------------------------------------------------------------------------------
+
+ID: salaries_02
+Type: multi_row
+Question: Liệt kê lịch sử các mức lương của tôi từ trước tới nay?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Work Days: 22.0; Start Date: 2026-04-22; Is Active: True
+Chatbot Answer: Chào bạn, dựa trên hệ thống của Công ty Cổ phần Viễn thông ACT, lịch sử lương của bạn hiện có 1 mức áp dụng từ ngày 22/04/2026: Lương cơ bản là 15.000.000 VNĐ/tháng (tính trên 22 ngày công/tháng) và đây là mức lương đang có hiệu lực.
+--------------------------------------------------------------------------------
+
+ID: salaries_03
+Type: two_period
+Question: Lương hiện tại của tôi tăng bao nhiêu so với mức lương trước đây?
+Ground Truth: Base Salary: 15000000.0
+Chatbot Answer: Chào bạn, hiện tại dữ liệu về mức lương trước đây của bạn chưa có, nên chưa thể tính được số tiền và tỷ lệ tăng lương so với trước đây nhé. Mức lương cơ bản hiện tại của bạn là 15.000.000 đồng.
+--------------------------------------------------------------------------------
+
+ID: salaries_05
+Type: non_empty
+Question: Số ngày công chuẩn để tính lương của tôi là bao nhiêu ngày?
+Ground Truth: Work Days: 22.0
+Chatbot Answer: Chào bạn, số ngày công chuẩn để tính lương của bạn là 22 ngày.
+--------------------------------------------------------------------------------
+
+ID: salaries_06
+Type: single_number
+Question: Mức lương cao nhất tôi từng nhận là bao nhiêu, áp dụng từ khi nào?
+Ground Truth: base_salary: 15000000.0; start_date: 2026-04-22
+Chatbot Answer: Chào bạn, mức lương cơ bản hiện tại của bạn là 15.000.000 VNĐ, được áp dụng từ ngày 22/04/2026.
+--------------------------------------------------------------------------------
+
+ID: salaries_07
+Type: non_empty
+Question: Mức lương hiện tại của tôi có hiệu lực từ ngày nào đến ngày nào?
+Ground Truth: Start Date: 2026-04-22
+Chatbot Answer: Chào anh/chị, mức lương hiện tại của anh/chị có hiệu lực từ ngày 22/04/2026 và hiện vẫn đang áp dụng (chưa có ngày kết thúc).
+--------------------------------------------------------------------------------
+
+ID: salaries_08
+Type: non_empty
+Question: Lương cơ bản và tài khoản ngân hàng nhận lương hiện tại của tôi là gì?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Bank Name: Vietcombank; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C
+Chatbot Answer: Chào anh/chị, 
+
+Lương cơ bản của anh/chị là 15.000.000 VNĐ/tháng. Tài khoản nhận lương của anh/chị tại ngân hàng Vietcombank (số tài khoản: 97043668232985, chủ tài khoản: LÊ VĂN C).
+--------------------------------------------------------------------------------
+
+ID: salaries_10
+Type: single_number
+Question: Trung bình các mức lương tôi từng nhận là bao nhiêu?
+Ground Truth: [{'avg_base_salary': 15000000.0}]
+Chatbot Answer: Chào bạn, trung bình các mức lương bạn từng nhận là 15.000.000 VNĐ.
+--------------------------------------------------------------------------------
+
+ID: user_contracts_01
+Type: non_empty
+Question: Hợp đồng hiện tại của tôi là loại gì và có hiệu lực đến khi nào?
+Ground Truth: Contract Type: Fixed-term; Contract Start Date: 2026-04-22; Contract End Date: 2027-04-22; Is Active: True
+Chatbot Answer: Chào anh/chị, hợp đồng hiện tại của bạn là hợp đồng xác định thời hạn (Fixed-term) và có hiệu lực đến ngày 22/04/2027.
+--------------------------------------------------------------------------------
+
+ID: user_contracts_02
+Type: multi_row
+Question: Liệt kê tất cả các hợp đồng tôi đã ký với công ty?
+Ground Truth: Contract Type: Fixed-term; Contract Start Date: 2026-04-22; Contract End Date: 2027-04-22; Is Active: True
+Chatbot Answer: Chào bạn, hiện tại hệ thống ghi nhận bạn đang có 1 hợp đồng lao động xác định thời hạn (Fixed-term) có hiệu lực từ ngày 22/04/2026 đến ngày 22/04/2027.
+--------------------------------------------------------------------------------
+
+ID: user_contracts_03
+Type: single_number
+Question: Hợp đồng của tôi còn bao nhiêu ngày nữa thì hết hạn?
+Ground Truth: 0
+Chatbot Answer: Chào anh/chị, hợp đồng lao động của anh/chị còn 145 ngày nữa là đến hạn hết hạn (vào ngày 22/04/2027).
+--------------------------------------------------------------------------------
+
+ID: user_contracts_04
+Type: multi_row
+Question: Tôi đã ký tổng cộng bao nhiêu hợp đồng, mỗi loại bao nhiêu?
+Ground Truth: Contract Type: Fixed-term; Contract Count: 1
+Chatbot Answer: Chào anh/chị, bạn đã ký tổng cộng 1 hợp đồng và đây là loại hợp đồng có thời hạn (Fixed-term).
+--------------------------------------------------------------------------------
+
+ID: user_contracts_07
+Type: two_period
+Question: So sánh thời hạn hợp đồng mới nhất với hợp đồng trước đó của tôi?
+Ground Truth: Contract Type: Fixed-term; Contract Start Date: 2026-04-22; Contract End Date: 2027-04-22; Duration Days: 365
+Chatbot Answer: Chào anh/chị, hợp đồng hiện tại của anh/chị là hợp đồng có thời hạn 1 năm (từ 22/04/2026 đến 22/04/2027, tổng cộng 365 ngày). Hiện tại hệ thống chưa có dữ liệu về hợp đồng trước đó của anh/chị nên chưa thể so sánh được ạ.
+--------------------------------------------------------------------------------
+
+ID: user_profiles_01
+Type: non_empty
+Question: Số điện thoại và email cá nhân của tôi mà hệ thống đang lưu là gì?
+Ground Truth: Phone Number: 0912345678; Personal Email: hr.employee@personal.com
+Chatbot Answer: Dạ, số điện thoại và email cá nhân của anh/chị đang được lưu trên hệ thống là:
+- Số điện thoại: 0912345678
+- Email cá nhân: hr.employee@personal.com
+--------------------------------------------------------------------------------
+
+ID: user_profiles_02
+Type: non_empty
+Question: Người liên hệ khẩn cấp của tôi là ai và số điện thoại bao nhiêu?
+Ground Truth: Emergency Contact Name: Emergency Contact; Emergency Contact Phone: 0912345679
+Chatbot Answer: Chào bạn, người liên hệ khẩn cấp của bạn là "Emergency Contact" và số điện thoại là 0912345679 nhé.
+--------------------------------------------------------------------------------
+
+ID: user_profiles_04
+Type: non_empty
+Question: Ngày bắt đầu tham gia bảo hiểm xã hội của tôi là từ khi nào?
+Ground Truth: Social Insurance Start Date: 2021-11-21
+Chatbot Answer: Chào anh/chị, ngày bắt đầu tham gia bảo hiểm xã hội của bạn là từ ngày 21/11/2021.
+--------------------------------------------------------------------------------
+
+ID: user_profiles_07
+Type: non_empty
+Question: Họ tên, ngày sinh, số điện thoại và email của tôi hiện lưu thế nào?
+Ground Truth: First Name: Lê; Last Name: Văn C; Birth Date: 1988-07-10; Phone Number: 0912345678; Personal Email: hr.employee@personal.com
+Chatbot Answer: Chào anh/chị, thông tin cá nhân của anh/chị đang được lưu trữ trên hệ thống như sau:
+
+* **Họ tên:** Lê Văn C
+* **Ngày sinh:** 10/07/1988
+* **Số điện thoại:** 0912345678
+* **Email:** hr.employee@personal.com
+--------------------------------------------------------------------------------
+
+ID: user_profiles_09
+Type: non_empty
+Question: Hồ sơ đầy đủ của tôi gồm những thông tin gì?
+Ground Truth: Employee Code: EMP023; First Name: Lê; Last Name: Văn C; Email: hr.employee@company.com; Gender: Male; Birth Date: 1988-07-10; Joined Date: 2024-07-01; Phone Number: 0912345678; Personal Email: hr.employee@personal.com; Place Of Birth: Hồ Chí Minh; Nationality: Vietnamese; Marital Status: Married; Emergency Contact Name: Emergency Contact; Emergency Contact Phone: 0912345679; Social Insurance Start Date: 2021-11-21; Department Name: Human Resources; Job Title: HR Generalist
+Chatbot Answer: Chào anh/chị Lê Văn C (Mã nhân viên: EMP023), 
+
+Dưới đây là tóm tắt thông tin hồ sơ nhân sự của anh/chị tại Công ty Cổ phần Viễn thông ACT:
+
+- **Thông tin cá nhân:** Nam, sinh ngày 10/07/1988 tại Hồ Chí Minh, quốc tịch Việt Nam, đã kết hôn.
+- **Thông tin liên hệ:** 
+  - Email công việc: hr.employee@company.com
+  - Email cá nhân: hr.employee@personal.com
+  - SĐT: 0912345678
+  - Người liên hệ khẩn cấp: Emergency Contact (SĐT: 0912345679)
+- **Thông tin công việc:** 
+  - Phòng ban: Human Resources (Nhân sự)
+  - Chức vụ: HR Generalist
+  - Ngày gia nhập công ty: 01/07/2024
+- **Thông tin khác:** Ngày bắt đầu đóng bảo hiểm xã hội là 21/11/2021.
+
+Anh/chị cần hỗ trợ cập nhật thêm thông tin nào khác không ạ?
+--------------------------------------------------------------------------------
+
+ID: user_bank_accounts_01
+Type: non_empty
+Question: Tài khoản ngân hàng nhận lương của tôi là số nào, ở ngân hàng nào?
+Ground Truth: Bank Name: Vietcombank; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C
+Chatbot Answer: Chào anh/chị, tài khoản ngân hàng nhận lương của anh/chị là số 97043668232985 tại ngân hàng Vietcombank, mang tên chủ tài khoản là LÊ VĂN C.
+--------------------------------------------------------------------------------
+
+ID: user_bank_accounts_02
+Type: single_number
+Question: Tôi có tổng cộng bao nhiêu tài khoản ngân hàng trong hệ thống?
+Ground Truth: [{'total_bank_accounts': 1}]
+Chatbot Answer: Chào anh/chị, hiện tại trong hệ thống của Công ty Cổ phần Viễn thông ACT, anh/chị có tổng cộng 1 tài khoản ngân hàng được ghi nhận.
+--------------------------------------------------------------------------------
+
+ID: user_bank_accounts_03
+Type: multi_row
+Question: Liệt kê tất cả tài khoản ngân hàng của tôi?
+Ground Truth: Bank Name: Vietcombank; Bank Code: 970436; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C; Is Default: True
+Chatbot Answer: Chào anh/chị, hiện tại hệ thống ghi nhận anh/chị có 1 tài khoản ngân hàng mặc định tại Vietcombank (số tài khoản: 97043668232985, chủ tài khoản: LÊ VĂN C).
+--------------------------------------------------------------------------------
+
+ID: user_bank_accounts_07
+Type: non_empty
+Question: Lương cơ bản hiện tại và tài khoản ngân hàng nhận lương của tôi là gì?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Bank Name: Vietcombank; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C
+Chatbot Answer: Chào anh/chị, lương cơ bản hiện tại của anh/chị là 15.000.000 VNĐ/tháng. Lương sẽ được chuyển vào tài khoản Vietcombank, số tài khoản 97043668232985, mang tên LÊ VĂN C.
+--------------------------------------------------------------------------------
+
+ID: user_bank_accounts_08
+Type: non_empty
+Question: Tài khoản nhận lương gần đây nhất của tôi là tài khoản nào?
+Ground Truth: Bank Name: Vietcombank; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C; Bank Code: 970436; Is Default: True
+Chatbot Answer: Chào anh/chị, tài khoản nhận lương mặc định của anh/chị là Vietcombank, số tài khoản 97043668232985 mang tên LÊ VĂN C.
+--------------------------------------------------------------------------------
+
+ID: user_permission_grants_03
+Type: single_number
+Question: Tôi được cấp tổng cộng bao nhiêu quyền?
+Ground Truth: [{'total_permissions': 16}]
+Chatbot Answer: Chào anh/chị, theo hệ thống của Công ty Cổ phần Viễn thông ACT, anh/chị được cấp tổng cộng 16 quyền.
+--------------------------------------------------------------------------------
+
+ID: user_permission_grants_04
+Type: single_number
+Question: Quyền gần nhất tôi được cấp là quyền gì, cấp khi nào?
+Ground Truth: [{'permission': 'EVALUATION_APPROVE', 'granted_at': '2026-10-05T11:29:56.926808'}]
+Chatbot Answer: Chào bạn, quyền gần nhất mà bạn được cấp là quyền phê duyệt đánh giá (EVALUATION_APPROVE), được cấp vào lúc 11:29:56 ngày 05/10/2026.
+--------------------------------------------------------------------------------
+
+ID: user_permission_grants_05
+Type: multi_row
+Question: Thống kê quyền của tôi theo nhóm: duyệt, xem, quản lý?
+Ground Truth: Approve Count: 4; View Count: 7; Manage Count: 2; Total Permissions: 16
+Chatbot Answer: Chào bạn, theo dữ liệu nhân sự tại ACT, thống kê các nhóm quyền của bạn như sau:
+- Quyền Xem: 7
+- Quyền Duyệt: 4
+- Quyền Quản lý: 2
+- Nhóm quyền Khác: 3
+--------------------------------------------------------------------------------
+
+ID: user_sessions_01
+Type: single_number
+Question: Tôi đang có bao nhiêu phiên đăng nhập còn hoạt động?
+Ground Truth: [{'active_sessions_count': 3}]
+Chatbot Answer: Chào bạn, hiện tại anh/chị đang có 3 phiên đăng nhập còn hoạt động nhé ạ.
+--------------------------------------------------------------------------------
+
+ID: user_sessions_03
+Type: multi_row
+Question: Liệt kê các phiên đăng nhập gần đây của tôi?
+Ground Truth: Có 7 bản ghi: [1] session_id=08ee92d7-db9b-4fef-98e5-2803ba5d3410, created_at=2026-10-06T00:00:00, revoked=False; [2] session_id=39cc34f3-8b63-499a-916f-363154030247, created_at=2026-10-05T00:00:00, revoked=False; [3] session_id=cf414db3-1fc8-4e97-97fd-90c6bf2bd545, created_at=2026-10-05T00:00:00, revoked=False; [4] session_id=444cb1e4-fdab-4ae6-9158-12204d87f770, created_at=2026-10-05T00:00:00, revoked=True; [5] session_id=ddb8f059-4304-48dd-8a74-843b1c43f0d4, created_at=2026-09-30T00:00:00, revoked=True; ... và 2 dòng khác.
+Chatbot Answer: Chào bạn, hệ thống ghi nhận bạn có tổng cộng 7 phiên đăng nhập, trong đó có 3 phiên đang hoạt động và 4 phiên đã bị thu hồi:
+
+* **Các phiên đang hoạt động:**
+  * Tạo ngày 06/10/2026
+  * 2 phiên tạo ngày 05/10/2026
+
+* **Các phiên đã bị thu hồi:**
+  * Tạo ngày 05/10/2026
+  * Tạo ngày 30/09/2026
+  * 2 phiên tạo ngày 24/09/2026
+
+Các phiên này hiện chưa ghi nhận thời gian hoạt động cuối (`last_active_at` là 0).
+--------------------------------------------------------------------------------
+
+ID: user_sessions_05
+Type: multi_row
+Question: Thống kê số phiên đăng nhập của tôi theo từng tháng năm nay?
+Ground Truth: Có 2 bản ghi: [1] month=9, year=2026, session_count=3; [2] month=10, year=2026, session_count=4;
+Chatbot Answer: Chào bạn, số phiên đăng nhập của bạn trong năm 2026 như sau:
+- Tháng 9: 3 phiên
+- Tháng 10: 4 phiên
+--------------------------------------------------------------------------------
+
+ID: resignation_requests_02
+Type: single_number
+Question: Từ trước tới nay tôi đã gửi bao nhiêu đơn xin nghỉ việc?
+Ground Truth: [{'total_resignation_requests': 1}]
+Chatbot Answer: Chào anh/chị, từ trước tới nay bạn đã gửi tổng cộng 1 đơn xin nghỉ việc.
+--------------------------------------------------------------------------------
+
+ID: work_shifts_02
+Type: non_empty
+Question: Ca làm của tôi bắt đầu và kết thúc lúc mấy giờ?
+Ground Truth: Shift Name: Giờ hành chính (T2-T6); Start Time: 08:00:00; End Time: 17:30:00; Day Of Week: 4
+Chatbot Answer: Chào bạn, ca làm việc theo giờ hành chính của bạn từ Thứ Hai đến Thứ Sáu bắt đầu từ 08:00 và kết thúc lúc 17:30. Riêng Thứ Bảy và Chủ Nhật, thời gian làm việc là 00:00 (ngày nghỉ).
+--------------------------------------------------------------------------------
+
+ID: work_shifts_04
+Type: multi_row
+Question: Lịch chi tiết cả tuần của ca tôi như thế nào?
+Ground Truth: Có 7 bản ghi: [1] shift_name=Giờ hành chính (T2-T6), day_of_week=1, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [2] shift_name=Giờ hành chính (T2-T6), day_of_week=2, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [3] shift_name=Giờ hành chính (T2-T6), day_of_week=3, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [4] shift_name=Giờ hành chính (T2-T6), day_of_week=4, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [5] shift_name=Giờ hành chính (T2-T6), day_of_week=5, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; ... và 2 dòng khác.
+Chatbot Answer: Chào anh/chị, lịch làm việc trong tuần của ca "Giờ hành chính (T2-T6)" như sau:
+
+* **Từ Thứ Hai đến Thứ Sáu:** Anh/chị làm việc từ 08:00 đến 17:30, nghỉ trưa từ 12:00 đến 13:30.
+* **Thứ Bảy và Chủ Nhật:** Nghỉ (không làm việc).
+--------------------------------------------------------------------------------
+
+ID: work_shifts_06
+Type: multi_row
+Question: So sánh giờ bắt đầu ca của tôi với các ca làm khác trong công ty?
+Ground Truth: Có 5 bản ghi: [1] day_of_week=1, my_start_time=08:00:00, other_start_time=08:00:00, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008; [2] day_of_week=2, my_start_time=08:00:00, other_start_time=08:00:00, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008; [3] day_of_week=3, my_start_time=08:00:00, other_start_time=08:00:00, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008; [4] day_of_week=4, my_start_time=08:00:00, other_start_time=08:00:00, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008; [5] day_of_week=5, my_start_time=08:00:00, other_start_time=08:00:00, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008;
+Chatbot Answer: Chào bạn, 
+
+Giờ bắt đầu ca làm việc của bạn (Giờ hành chính T2-T6) là 08:00, hoàn toàn trùng khớp với giờ bắt đầu của ca Kỹ Thuật & Vận Hành (T2-T7) là 08:00.
+--------------------------------------------------------------------------------
+
+ID: work_shifts_07
+Type: multi_row
+Question: Công ty có những ca làm việc nào, ca của tôi là ca nào trong số đó?
+Ground Truth: Có 2 bản ghi: [1] shift_id=c0a80107-a0db-177e-81a0-dbcf7e040008, shift_name=Ca Kỹ Thuật & Vận Hành (T2-T7), is_my_shift=False; [2] shift_id=52a5e36a-8fc5-4142-8d20-0a2436ab59a3, shift_name=Giờ hành chính (T2-T6), is_my_shift=True;
+Chatbot Answer: Chào bạn, theo dữ liệu của công ty, hiện có 2 ca làm việc là:
+1. Ca Kỹ Thuật & Vận Hành (T2-T7)
+2. Giờ hành chính (T2-T6)
+
+Ca làm việc hiện tại của bạn là **Giờ hành chính (T2-T6)**.
+--------------------------------------------------------------------------------
+
+ID: work_shift_schedules_01
+Type: non_empty
+Question: Lịch làm việc của tôi từ thứ 2 đến thứ 6 như thế nào?
+Ground Truth: Shift Name: Giờ hành chính (T2-T6); Day Of Week: 1; Start Time: 08:00:00; End Time: 17:30:00; Rest Start Time: 12:00:00; Rest End Time: 13:30:00
+Chatbot Answer: Chào anh/chị, lịch làm việc từ thứ Hai đến thứ Sáu của anh/chị thuộc ca "Giờ hành chính (T2-T6)". Cụ thể, thời gian làm việc là từ 08:00 đến 17:30 mỗi ngày, với thời gian nghỉ trưa từ 12:00 đến 13:30.
+--------------------------------------------------------------------------------
+
+ID: work_shift_schedules_04
+Type: single_number
+Question: Tổng số giờ làm chuẩn của tôi mỗi tuần là bao nhiêu?
+Ground Truth: [{'shift_name': 'Giờ hành chính (T2-T6)', 'total_standard_hours': 40.0}]
+Chatbot Answer: Chào bạn, tổng số giờ làm chuẩn mỗi tuần của bạn là 40 giờ.
+--------------------------------------------------------------------------------
+
+ID: work_shift_schedules_05
+Type: single_number
+Question: Ngày nào trong tuần tôi phải vào làm sớm nhất và về muộn nhất?
+Ground Truth: [{'day_of_week': 1, 'start_time': '08:00:00', 'end_time': '17:30:00'}]
+Chatbot Answer: Chào anh/chị, dựa trên dữ liệu chấm công của công ty, anh/chị bắt đầu làm việc sớm nhất vào lúc 08:00 và về muộn nhất lúc 17:30 vào thứ Hai (ngày đầu tuần).
+--------------------------------------------------------------------------------
+
+ID: work_shift_schedules_06
+Type: multi_row
+Question: Giờ nghỉ trưa các ngày trong tuần của tôi có giống nhau không?
+Ground Truth: Có 7 bản ghi: [1] day_of_week=1, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [2] day_of_week=2, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [3] day_of_week=3, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [4] day_of_week=4, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; [5] day_of_week=5, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00, is_working=True; ... và 2 dòng khác.
+Chatbot Answer: Chào bạn, giờ nghỉ trưa của bạn từ thứ Hai đến thứ Sáu hoàn toàn giống nhau, đều diễn ra từ 12:00 đến 13:30.
+--------------------------------------------------------------------------------
+
+ID: work_shift_schedules_07
+Type: two_period
+Question: So sánh lịch làm thứ 2 với thứ 7 của tôi?
+Ground Truth: Monday Day: 1; Monday Start: 08:00:00; Monday End: 17:30:00; Monday Is Working: True; Saturday Day: 6; Saturday Start: 00:00:00; Saturday End: 00:00:00; Saturday Is Working: False
+Chatbot Answer: Chào bạn, lịch làm việc của bạn như sau:
+
+* **Thứ Hai:** Bạn làm việc từ 08:00 đến 17:30.
+* **Thứ Bảy:** Bạn nghỉ (không làm việc).
+--------------------------------------------------------------------------------
+
+ID: departments_04
+Type: non_empty
+Question: Tôi vào công ty khi nào và hiện đang ở phòng ban nào?
+Ground Truth: Joined Date: 2024-07-01; Department Name: Human Resources
+Chatbot Answer: Chào bạn, bạn gia nhập công ty vào ngày 01/07/2024 và hiện đang công tác tại phòng Nhân sự (Human Resources).
+--------------------------------------------------------------------------------
+
+ID: departments_07
+Type: non_empty
+Question: Mã phòng ban của tôi là gì?
+Ground Truth: Department Id: 0190abcd-4567-7def-89ab-cdef0123456a
+Chatbot Answer: Mã phòng ban của bạn là: `0190abcd-4567-7def-89ab-cdef0123456a`.
+--------------------------------------------------------------------------------
+
+ID: jobs_07
+Type: non_empty
+Question: Mức lương cơ bản cho chức danh hiện tại của tôi là bao nhiêu?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Start Date: 2026-04-22
+Chatbot Answer: Chào bạn, mức lương cơ bản hiện tại của bạn là 15.000.000 VNĐ mỗi tháng, áp dụng từ ngày 22/04/2026.
+--------------------------------------------------------------------------------
+
+ID: holidays_02
+Type: single_number
+Question: Năm nay có tổng cộng bao nhiêu ngày lễ?
+Ground Truth: [{'total_holidays': 17}]
+Chatbot Answer: Chào anh/chị, tổng số ngày lễ trong năm nay là 17 ngày ạ.
+--------------------------------------------------------------------------------
+
+ID: holidays_03
+Type: multi_row
+Question: Liệt kê các ngày lễ trong năm nay theo thứ tự thời gian?
+Ground Truth: Có 17 bản ghi: [1] date=2026-01-01, description=New Year's Day (T?t Duong l?ch); [2] date=2026-02-16, description=T?t Nguyˆn d n (Lunar New Year) - Day 1; [3] date=2026-02-17, description=T?t Nguyˆn d n (Lunar New Year) - Day 2; [4] date=2026-02-18, description=T?t Nguyˆn d n (Lunar New Year) - Day 3; [5] date=2026-02-19, description=T?t Nguyˆn d n (Lunar New Year) - Day 4; ... và 12 dòng khác.
+Chatbot Answer: Chào bạn, dưới đây là danh sách các ngày lễ trong năm 2026 theo thứ tự thời gian tại Công ty Cổ phần Viễn thông ACT:
+
+1. **01/01/2026**: Tết Dương lịch
+2. **16/02/2026 - 20/02/2026**: Tết Nguyên đán (Mùng 1 đến Mùng 5)
+3. **26/04/2026 & 27/04/2026**: Giỗ Tổ Hùng Vương
+4. **30/04/2026**: Ngày Giải phóng miền Nam
+5. **01/05/2026**: Ngày Quốc tế Lao động
+
+Anh/chị cần hỗ trợ thêm thông tin gì khác không ạ?
+--------------------------------------------------------------------------------
+
+ID: holidays_06
+Type: two_period
+Question: 6 tháng đầu năm và 6 tháng cuối năm, nửa nào có nhiều ngày lễ hơn?
+Ground Truth: First Half Holidays: 10; Second Half Holidays: 7
+Chatbot Answer: Chào anh/chị, 
+
+Dựa trên dữ liệu của công ty ACT, 6 tháng đầu năm có nhiều ngày lễ hơn (10 ngày so với 7 ngày của 6 tháng cuối năm).
+--------------------------------------------------------------------------------
+
+ID: holidays_07
+Type: single_number
+Question: Tháng nào trong năm nay có nhiều ngày lễ nhất?
+Ground Truth: [{'month': 2, 'holiday_count': 5}]
+Chatbot Answer: Chào bạn, dựa trên dữ liệu hiện có, tháng 2 năm nay có 5 ngày lễ. Hiện hệ thống chưa có dữ liệu của các tháng khác để so sánh xem tháng nào có nhiều ngày lễ nhất.
+--------------------------------------------------------------------------------
+
+ID: holidays_08
+Type: multi_row
+Question: Dịp lễ 30/4 - 1/5 năm nay tôi được nghỉ những ngày nào?
+Ground Truth: Có 2 bản ghi: [1] date=2026-04-30, description=Reunification Day (Ng…y Gi?i ph¢ng mi?n Nam); [2] date=2026-05-01, description=Labour Day (Ng…y Qu?c t? Lao d?ng);
+Chatbot Answer: Chào bạn, lịch nghỉ lễ 30/4 - 1/5 năm nay của bạn bao gồm:
+- Ngày 30/04/2026: Ngày Giải phóng miền Nam.
+- Ngày 01/05/2026: Ngày Quốc tế Lao động.
+--------------------------------------------------------------------------------
+
+ID: performance_reviews_01
+Type: multi_row
+Question: Kết quả đánh giá hiệu suất của tôi trong năm nay như thế nào?
+Ground Truth: Có 12 bản ghi: [1] review_id=e733adea-1a20-4d94-a9a4-8c71aa3345d5, period_year=2026, period_month=12, period_type=MONTHLY, avg_self=2.0, avg_manager=2.0, overall_summary=Cần chú ý đến deadline và chất lượng deliverable., next_goals=Tăng năng suất, giảm lỗi trong quy trình làm việc., status=LOCKED; [2] review_id=cefd54d8-1f30-4baa-a4f1-a67e1f706251, period_year=2026, period_month=11, period_type=MONTHLY, avg_self=5.0, avg_manager=4.0, overall_summary=Đạt yêu cầu công việc, thái độ tích cực, hỗ trợ đồng nghiệp tốt., next_goals=Cải thiện kỹ năng presentation, tham gia đào tạo nội bộ., status=LOCKED; [3] review_id=c0a80106-a10c-18ef-81a1-0c4d69f90000, period_year=2026, period_month=10, period_type=MONTHLY, status=DRAFT; [4] review_id=c0a80106-a10c-18ef-81a1-0c4d8c85000b, period_year=2026, period_month=9, period_type=MONTHLY, status=DRAFT; [5] review_id=1e0257f5-6373-41e2-9f5c-53c5cc318e27, period_year=2026, period_month=8, period_type=MONTHLY, avg_self=3.6, overall_summary=Thể hiện tốt, chú trọng chi tiết và hỗ trợ đồng nghiệp hiệu quả., next_goals=Mentor nhân viên mới và hoàn thành đúng hạn mọi đầu việc., status=SELF_SUBMITTED; ... và 7 dòng khác.
+Chatbot Answer: Chào anh/chị, kết quả đánh giá hiệu suất năm 2026 của anh/chị (từ tháng 3 đến tháng 12) tóm tắt như sau:
+
+* **Tháng 12/2026:** Điểm tự đánh giá và quản lý đều là 2.0. Cần chú ý hơn đến deadline và chất lượng công việc.
+* **Tháng 11/2026:** Tự đánh giá 5.0, quản lý đánh giá 4.0. Đạt yêu cầu, thái độ tích cực và hỗ trợ đồng nghiệp tốt.
+* **Tháng 10 & 09/2026:** Đang ở trạng thái nháp (chưa có dữ liệu đánh giá).
+* **Tháng 08/2026:** Tự đánh giá 3.6, thể hiện tốt và hỗ trợ đồng nghiệp hiệu quả (quản lý chưa chốt điểm).
+* **Tháng 07/2026:** Điểm tự đánh giá và quản lý đều là 4.3. Đạt yêu cầu nhưng cần cải thiện kỹ năng phối hợp nhóm.
+* **Tháng 06/2026:** Tự đánh giá 4.0, quản lý đánh giá 4.3. Hoàn thành tốt nhiệm vụ, cần phát huy tính chủ động.
+* **Tháng 05/2026:** Tự đánh giá 4.2, quản lý đánh giá 4.3. Thể hiện tốt, chú trọng chi tiết và hỗ trợ đồng nghiệp hiệu quả.
+* **Tháng 03 & 04/2026:** Điểm dao động từ 4.3 đến 4.4. Nhìn chung hoàn thành tốt nhiệm vụ, cần cải thiện phối hợp nhóm hoặc tăng tính chủ động. 
+
+Anh/chị có cần em hỗ trợ chi tiết hơn về tháng nào không ạ?
+--------------------------------------------------------------------------------
+
+ID: performance_reviews_02
+Type: single_number
+Question: Điểm trung bình quản lý đánh giá tôi kỳ gần nhất là bao nhiêu?
+Ground Truth: [{'period_year': 2026, 'period_month': 12, 'period_type': 'MONTHLY', 'avg_manager': 2.0, 'overall_summary': 'Cần chú ý đến deadline và chất lượng deliverable.'}]
+Chatbot Answer: Điểm trung bình quản lý đánh giá bạn trong kỳ gần nhất (tháng 12/2026) là 2.0.
+--------------------------------------------------------------------------------
+
+ID: performance_reviews_03
+Type: single_number
+Question: Điểm tự đánh giá của tôi kỳ này chênh lệch với điểm quản lý bao nhiêu?
+Ground Truth: [{'period_year': 2026, 'period_month': 12, 'avg_self': 2.0, 'avg_manager': 2.0, 'diff_score': 0.0}]
+Chatbot Answer: Chào bạn, điểm tự đánh giá và điểm của quản lý kỳ tháng 12/2026 của bạn bằng nhau và không có sự chênh lệch (chênh lệch là 0.0).
+--------------------------------------------------------------------------------
+
+ID: performance_reviews_04
+Type: non_empty
+Question: Ai là người đánh giá hiệu suất của tôi kỳ vừa rồi?
+Ground Truth: Evaluator Id: fca9aa46-b141-415f-ab4c-9f336bdfd46e; Evaluator Name: Phạm Thị Cúc; Period Year: 2026; Period Month: 12; Period Type: MONTHLY; Status: LOCKED
+Chatbot Answer: Chào bạn, người đánh giá hiệu suất của bạn trong kỳ vừa rồi (tháng 12/2026) là chị Phạm Thị Cúc nhé.
+--------------------------------------------------------------------------------
+
+ID: performance_reviews_10
+Type: single_number
+Question: Năm nay tôi đã được đánh giá bao nhiêu kỳ?
+Ground Truth: [{'total_reviews': 12}]
+Chatbot Answer: Chào bạn, năm nay bạn đã được đánh giá tổng cộng 12 kỳ.
+--------------------------------------------------------------------------------
+
+ID: performance_scores_01
+Type: multi_row
+Question: Chi tiết điểm từng tiêu chí đánh giá của tôi kỳ vừa rồi?
+Ground Truth: Có 100 bản ghi: [1] period_year=2026, period_month=12, period_type=MONTHLY, status=LOCKED, criterion_code=KT, criterion_text=Kiến thức công việc, self_score=4, manager_score=4; [2] period_year=2026, period_month=12, period_type=MONTHLY, status=LOCKED, criterion_code=KT, criterion_text=Kiến thức công việc, self_score=4, manager_score=4; [3] period_year=2026, period_month=12, period_type=MONTHLY, status=LOCKED, criterion_code=CL, criterion_text=Chất lượng công việc, self_score=3, manager_score=5; [4] period_year=2026, period_month=12, period_type=MONTHLY, status=LOCKED, criterion_code=CL, criterion_text=Chất lượng công việc, self_score=4, manager_score=4; [5] period_year=2026, period_month=12, period_type=MONTHLY, status=LOCKED, criterion_code=ST, criterion_text=Tư duy sáng tạo, self_score=4, manager_score=4; ... và 95 dòng khác.
+Chatbot Answer: Chào anh/chị, kết quả đánh giá chi tiết các tiêu chí trong kỳ tháng 12/2026 của anh/chị như sau:
+
+* **Kiến thức công việc:** Điểm tự đánh giá là 4, quản lý đánh giá 4.
+* **Chất lượng công việc:** Điểm tự đánh giá từ 3 - 4, quản lý đánh giá từ 4 - 5.
+* **Tư duy sáng tạo:** Điểm tự đánh giá là 4, quản lý đánh giá từ 4 - 5.
+* **Chấm công/chuyên cần:** Điểm tự đánh giá từ 2 - 4, quản lý đánh giá đều là 4 (có ghi chú cần cải thiện ở một phần đánh giá).
+* **Năng suất làm việc:** Điểm tự đánh giá từ 3 - 4, quản lý đánh giá từ 3 - 4 (có ghi chú cần cải thiện ở một phần đánh giá).
+--------------------------------------------------------------------------------
+
+ID: performance_scores_04
+Type: single_number
+Question: Kỳ này tôi được chấm bao nhiêu tiêu chí?
+Ground Truth: [{'total_criteria': 20}]
+Chatbot Answer: Kỳ này bạn được chấm tổng cộng 20 tiêu chí.
+--------------------------------------------------------------------------------
+
+ID: asset_assignments_01
+Type: multi_row
+Question: Tôi đang được cấp những tài sản, thiết bị nào?
+Ground Truth: Có 2 bản ghi: [1] asset_code=LAP-001, category_name=Laptop, asset_name=Dell Latitude 7430 14 inch, assigned_at=2026-10-15T00:00:00, condition_on_assign=Mới 100%; [2] asset_code=MN-0001, category_name=Màn hình, asset_name=Dell UltraSharp U2723QE 27 inch 4K, assigned_at=2026-10-01T17:14:09.983656, condition_on_assign=Man moi, test diem chet ok;
+Chatbot Answer: Chào anh/chị, hiện tại anh/chị đang được công ty cấp phát 2 thiết bị gồm:
+
+1. **Laptop:** Dell Latitude 7430 14 inch (tình trạng: Mới 100%, nhận ngày 15/10/2026).
+2. **Màn hình:** Dell UltraSharp U2723QE 27 inch 4K (tình trạng: Mới, đã test điểm chết, nhận ngày 01/10/2026).
+--------------------------------------------------------------------------------
+
+ID: asset_assignments_02
+Type: single_number
+Question: Tôi đang giữ tổng cộng bao nhiêu tài sản công ty?
+Ground Truth: [{'total_assets': 2}]
+Chatbot Answer: Chào bạn, hiện tại bạn đang giữ tổng cộng 2 tài sản của công ty nhé.
+--------------------------------------------------------------------------------
+
+ID: asset_assignments_03
+Type: non_empty
+Question: Laptop của tôi được cấp khi nào, tình trạng lúc nhận ra sao?
+Ground Truth: Asset Code: LAP-001; Asset Name: Laptop; Assigned At: 2026-10-15T00:00:00; Condition On Assign: Mới 100%; Status: active
+Chatbot Answer: Chào bạn, chiếc laptop (mã LAP-001) của bạn được cấp vào ngày 15/10/2026 với tình trạng lúc nhận là mới 100%.
+--------------------------------------------------------------------------------
+
+ID: asset_requests_02
+Type: multi_row
+Question: Liệt kê các yêu cầu cấp thiết bị tôi đã gửi trong năm nay?
+Ground Truth: Request Id: 4b37b2d9-1d64-44b0-bdb5-28b0733f3111; Category Id: c0a80106-a105-116d-81a1-05517c2a0003; Reason: Can man 4K de thiet ke poster tuyen dung dot thang 10; Expected Return Date: 2026-10-08; Status: issued; Created At: 2026-10-01T17:14:09.982452
+Chatbot Answer: Chào anh/chị,
+
+Trong năm nay, anh/chị đã gửi 1 yêu cầu cấp thiết bị để mượn màn hình 4K phục vụ thiết kế poster tuyển dụng tháng 10. Yêu cầu này được tạo vào ngày 01/10/2026 và hiện trạng thái là đã được cấp phát (issued), dự kiến trả lại vào ngày 08/10/2026.
+--------------------------------------------------------------------------------
+
+ID: asset_requests_04
+Type: single_number
+Question: Năm nay tôi đã gửi bao nhiêu yêu cầu cấp tài sản?
+Ground Truth: [{'total_asset_requests': 1}]
+Chatbot Answer: Chào anh/chị, năm nay bạn đã gửi tổng cộng 1 yêu cầu cấp tài sản ạ.
+--------------------------------------------------------------------------------
+
+ID: assets_02
+Type: non_empty
+Question: Laptop của tôi còn bảo hành đến khi nào?
+Ground Truth: Asset Code: LT-0001; Category Name: Laptop; Asset Name: ThinkPad T14 Gen3; Assignment Status: returned
+Chatbot Answer: Chào anh/chị, laptop của anh/chị còn hạn bảo hành đến ngày 01/10/2028 ạ.
+--------------------------------------------------------------------------------
+
+ID: assets_03
+Type: non_empty
+Question: Tình trạng hiện tại của thiết bị tôi đang giữ?
+Ground Truth: Asset Code: LAP-001; Asset Name: Laptop; Asset Status: assigned; Location: Head Office; Assigned At: 2026-10-15T00:00:00; Condition On Assign: Mới 100%
+Chatbot Answer: Chào bạn, hiện tại bạn đang được cấp phát 2 thiết bị:
+
+1. **Laptop (Mã: LAP-001):** Trạng thái đang sử dụng, nhận bàn giao ngày 15/10/2026 với tình trạng mới 100%.
+2. **Màn hình (Mã: MN-0001):** Trạng thái đang sử dụng tại Văn phòng HCM, nhận bàn giao ngày 01/10/2026, tình trạng mới 100% và đã được kiểm tra điểm chết kỹ càng.
+--------------------------------------------------------------------------------
+
+ID: it_tickets_03
+Type: single_number
+Question: Năm nay tôi đã báo bao nhiêu sự cố IT?
+Ground Truth: [{'total_tickets': 42}]
+Chatbot Answer: Chào anh/chị, năm nay anh/chị đã báo cáo tổng cộng 42 sự cố IT nhé ạ.
+--------------------------------------------------------------------------------
+
+ID: multi_01
+Type: multi_row
+Question: Năm nay tôi được nghỉ những ngày nào?
+Ground Truth: Có 19 bản ghi: [1] ngay_nghi=Christmas Day (Giáng sinh) (2026-12-25); [2] ngay_nghi=Christmas Eve (Đêm Giáng sinh) (2026-12-24); [3] ngay_nghi=Giỗ Tổ Hùng Vương (2026-04-26); [4] ngay_nghi=Hung Kings' Commemoration (Gi? T? H—ng Vuong) (2026-04-27); [5] ngay_nghi=Labour Day (Ng…y Qu?c t? Lao d?ng) (2026-05-01); ... và 14 dòng khác.
+Chatbot Answer: Chào anh/chị, trong năm 2026, anh/chị đã được duyệt nghỉ phép vào các đợt sau:
+- Ngày 09/03 và 07/04: Nghỉ giải quyết thủ tục hành chính (mỗi đợt 1 ngày).
+- Ngày 23/07: Khám sức khỏe định kỳ (1 ngày).
+- Từ 08/10 đến 09/10: Nghỉ ốm/khám bệnh (3 ngày).
+- Từ 24/12 đến 26/12: Tiệc cưới/tang lễ (2 ngày). 
+
+Tổng cộng anh/chị đã nghỉ 8 ngày có lương trong năm nay.
+--------------------------------------------------------------------------------
+
+ID: multi_03
+Type: non_empty
+Question: Lương cơ bản hiện tại và tài khoản ngân hàng nhận lương của tôi là gì?
+Ground Truth: Base Salary: 15000000.0; Pay Frequency: MONTHLY; Bank Name: Vietcombank; Account Number: 97043668232985; Account Holder Name: LÊ VĂN C
+Chatbot Answer: Chào anh/chị, 
+
+Lương cơ bản hiện tại của anh/chị là 15.000.000 VNĐ/tháng. Lương sẽ được chuyển vào tài khoản Vietcombank số 97043668232985, mang tên LÊ VĂN C.
+--------------------------------------------------------------------------------
+
+ID: multi_04
+Type: multi_row
+Question: Ca làm và lịch chi tiết cả tuần của tôi như thế nào?
+Ground Truth: Có 7 bản ghi: [1] ten_ca=Giờ hành chính (T2-T6), day_of_week=1, is_working=True, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00; [2] ten_ca=Giờ hành chính (T2-T6), day_of_week=2, is_working=True, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00; [3] ten_ca=Giờ hành chính (T2-T6), day_of_week=3, is_working=True, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00; [4] ten_ca=Giờ hành chính (T2-T6), day_of_week=4, is_working=True, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00; [5] ten_ca=Giờ hành chính (T2-T6), day_of_week=5, is_working=True, start_time=08:00:00, end_time=17:30:00, rest_start_time=12:00:00, rest_end_time=13:30:00; ... và 2 dòng khác.
+Chatbot Answer: Chào anh/chị, lịch làm việc trong tuần của anh/chị theo ca "Giờ hành chính (T2-T6)" cụ thể như sau:
+
+* **Thứ Hai đến Thứ Sáu:** Làm việc từ 08:00 đến 17:30, thời gian nghỉ trưa từ 12:00 đến 13:30.
+* **Thứ Bảy và Chủ Nhật:** Nghỉ (không làm việc).
+--------------------------------------------------------------------------------
+
+ID: multi_10
+Type: non_empty
+Question: Tôi còn bao nhiêu ngày phép, và hiện có đơn xin nghỉ nào đang chờ duyệt không?
+Ground Truth: Thong Tin: Phep con lai: 11
+Chatbot Answer: Chào bạn, 
+
+Hiện tại bạn còn 11 ngày phép năm (đã dùng 1 ngày trên tổng số 12 ngày). Về đơn xin nghỉ, hiện không có đơn nào đang chờ duyệt bạn nhé.
+--------------------------------------------------------------------------------
+
+ID: multi_11
+Type: non_empty
+Question: Hợp đồng hiện tại và mức lương hiện tại của tôi là gì?
+Ground Truth: Contract Type: Fixed-term; Contract Start Date: 2026-04-22; Contract End Date: 2027-04-22; Base Salary: 15000000.0; Pay Frequency: MONTHLY
+Chatbot Answer: Chào bạn, hợp đồng hiện tại của bạn là hợp đồng xác định thời hạn có hiệu lực từ ngày 22/04/2026 đến ngày 22/04/2027. Mức lương cơ bản của bạn là 15.000.000 VNĐ mỗi tháng, áp dụng từ ngày 22/04/2026.
+--------------------------------------------------------------------------------
+
+ID: multi_12
+Type: non_empty
+Question: Hồ sơ tổng hợp của tôi gồm họ tên, số điện thoại, email và tài khoản nhận lương?
+Ground Truth: First Name: Lê; Last Name: Văn C; Email: hr.employee@company.com; Phone Number: 0912345678; Personal Email: hr.employee@personal.com; Bank Name: Vietcombank; Account Number: 97043668232985
+Chatbot Answer: Chào anh/chị, hồ sơ của anh/chị (Lê Văn C) gồm các thông tin sau:
+- Số điện thoại: 0912345678
+- Email: hr.employee@personal.com
+- Tài khoản nhận lương: Ngân hàng Vietcombank, số tài khoản 97043668232985 (Chủ tài khoản: LÊ VĂN C).
+--------------------------------------------------------------------------------
+

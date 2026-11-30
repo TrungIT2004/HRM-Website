@@ -1,0 +1,153 @@
+version: '3.8'
+
+# ============================================================
+# HRM Backend Stack - Spring Boot + FastAPI AI Service
+# Deploy on EC2 Instance 3 (Backend Server)
+# PostgreSQL runs on separate instance (or can be local)
+# Redis runs on EC2 Instance 2
+# Next.js Frontend runs on EC2 Instance 1
+# All in VPC CIDR 172.16.0.0/24
+# ============================================================
+
+services:
+  # Spring Boot Backend API
+  hrm-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hrm-backend
+    environment:
+      # Database - PostgreSQL (external or local)
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://${POSTGRES_HOST:-172.16.0.30}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-hrm}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-postgres}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      # Redis Cache - on EC2 Instance 2
+      - SPRING_DATA_REDIS_HOST=${REDIS_HOST:-172.16.0.20}
+      - SPRING_DATA_REDIS_PORT=${REDIS_PORT:-6379}
+      # AI Service - FastAPI on same instance (localhost)
+      - AI_SERVICE_URL=http://hrm-ai-service:8000
+      - AI_SERVICE_SECRET=${AI_SERVICE_SECRET}
+      # JWT Secrets
+      - JWT_SECRET_ACCESS=${JWT_SECRET_ACCESS}
+      - JWT_SECRET_REFRESH=${JWT_SECRET_REFRESH}
+      # File Upload
+      - FILE_UPLOAD_DIR=/app/uploads
+      # Logging
+      - LOGGING_LEVEL_COM_MINHTRUNG_HRM=DEBUG
+      - LOGGING_FILE_NAME=/app/logs/myapp.log
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/logs:/app/logs
+    depends_on:
+      - hrm-ai-service
+    restart: unless-stopped
+    networks:
+      - hrm-backend-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # FastAPI AI RAG Service
+  hrm-ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: hrm-ai-service
+    environment:
+      # AI Database (pgvector) - PostgreSQL with pgvector extension
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-172.16.0.30}:${POSTGRES_PORT:-5432}/hrm_ai
+      # Business DB for Text-to-SQL (read-only)
+      - HRM_DATABASE_URL=postgresql://${HRM_DB_USER:-hrm_ai_reader}:${HRM_DB_PASSWORD}@${POSTGRES_HOST:-172.16.0.30}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-hrm}
+      # Internal API Secret (must match backend)
+      - INTERNAL_API_SECRET=${AI_SERVICE_SECRET}
+      # LLM Provider Configuration
+      - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
+      # Gemini
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      - GEMINI_MODEL_ROUTE=${GEMINI_MODEL_ROUTE:-gemini-3.5-flash-lite}
+      - GEMINI_MODEL_SQL=${GEMINI_MODEL_SQL:-gemini-3.5-flash-lite}
+      - GEMINI_MODEL_ANS=${GEMINI_MODEL_ANS:-gemini-3.5-flash-lite}
+      - GEMINI_EMBEDDING_MODEL=${GEMINI_EMBEDDING_MODEL:-models/gemini-embedding-001}
+      # OpenAI
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      # Ollama
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      - OLLAMA_API_KEY=${OLLAMA_API_KEY:-ollama}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gemma4:31b}
+      # Local Embedding (Offline)
+      - LOCAL_EMBEDDING_MODEL=${LOCAL_EMBEDDING_MODEL:-google/embeddinggemma-300m}
+      # NVIDIA NIM
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY}
+      - NVIDIA_BASE_URL=${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
+      - NVIDIA_MODEL_ROUTE=${NVIDIA_MODEL_ROUTE:-nvidia/nemotron-3.5-super-vl-120b-a12b}
+      - NVIDIA_MODEL_SQL=${NVIDIA_MODEL_SQL:-nvidia/nemotron-3.5-super-vl-120b-a12b}
+      - NVIDIA_MODEL_ANS=${NVIDIA_MODEL_ANS:-minimaxai/minimax-m3.1-flash}
+      - NVIDIA_MODEL_OCR=${NVIDIA_MODEL_OCR:-nvidia/nemotron-3.5-parse}
+      - NVIDIA_MODEL_ENRICH=${NVIDIA_MODEL_ENRICH:-nvidia/nemotron-3-ultra}
+      # Rate Limits
+      - GEMINI_RPM_ROUTE=${GEMINI_RPM_ROUTE:-30}
+      - GEMINI_RPM_SQL=${GEMINI_RPM_SQL:-15}
+      - GEMINI_RPM_ANS=${GEMINI_RPM_ANS:-15}
+      - GEMINI_RPM_ENRICH=${GEMINI_RPM_ENRICH:-30}
+      # Ingestion Settings
+      - MAX_CHUNK_TOKENS=${MAX_CHUNK_TOKENS:-1000}
+      - MIN_CHUNK_TOKENS=${MIN_CHUNK_TOKENS:-50}
+      - GENERATE_HYPOTHETICAL_QUESTIONS=${GENERATE_HYPOTHETICAL_QUESTIONS:-true}
+      - NUM_HYPOTHETICAL_QUESTIONS=${NUM_HYPOTHETICAL_QUESTIONS:-3}
+    ports:
+      - "${AI_SERVICE_PORT:-8001}:8000"
+    volumes:
+      - ./ai-service/uploads:/app/uploads
+    restart: unless-stopped
+    networks:
+      - hrm-backend-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Cloudflare Tunnel for Backend API (Optional)
+  cloudflared-api:
+    image: cloudflare/cloudflared:latest
+    container_name: hrm-cloudflared-api
+    command: tunnel --no-autoupdate --protocol http2 --url http://hrm-backend:8080
+    depends_on:
+      - hrm-backend
+    restart: unless-stopped
+    networks:
+      - hrm-backend-network
+    profiles:
+      - tunnel
+
+  # Cloudflare Tunnel for AI Service (Optional)
+  cloudflared-ai:
+    image: cloudflare/cloudflared:latest
+    container_name: hrm-cloudflared-ai
+    command: tunnel --no-autoupdate --protocol http2 --url http://hrm-ai-service:8000
+    depends_on:
+      - hrm-ai-service
+    restart: unless-stopped
+    networks:
+      - hrm-backend-network
+    profiles:
+      - tunnel
+
+networks:
+  hrm-backend-network:
+    driver: bridge
+    name: hrm-backend-network
+
+# Volumes for persistent data (if PostgreSQL runs locally on this instance)
+# Uncomment if running PostgreSQL on this same EC2 instance:
+# volumes:
+#   postgres_data:
+#   redis_data:

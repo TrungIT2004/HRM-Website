@@ -1,0 +1,82 @@
+Total failures: 88
+
+users_07 [non_empty]: Tài khoản của tôi có đang hoạt động không?
+  GEN: SELECT is_active FROM users WHERE user_id = %(uid)s
+  GOLD: SELECT u.is_active, u.email, u.employee_code FROM users u WHERE u.user_id = %(uid)s
+
+attendances_01 [non_empty]: Hôm nay tôi check-in lúc mấy giờ, check-out lúc mấy giờ?
+  GEN: SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status FROM attendances a WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date 
+  GOLD: SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status FROM attendances a WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date 
+
+attendances_02 [single_number]: Tháng này tôi đi muộn mấy lần?
+  GEN: SELECT mt.period_month, mt.late_count, mt.total_late_minutes FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s ORDER BY mt.period_year DESC, mt.pe
+  GOLD: SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s ORDER BY mt.period_
+
+attendances_05 [single_number]: Tổng số giờ làm việc thực tế của tôi trong tuần này là bao nhiêu?
+  GEN: SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours FROM attendances WHERE user_id = %(uid)s AND i
+  GOLD: SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours FROM attendances WHERE user_id = %(uid)s AND i
+
+attendances_06 [multi_row]: Những ngày nào trong tháng này tôi bị tính vắng không phép?
+  GEN: SELECT a.work_date, a.status FROM attendances a WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE   AND a.status = 'UNEXCUSED_ABSENCE'   AND EXTRACT(
+  GOLD: SELECT a.work_date, a.status FROM attendances a WHERE a.user_id = %(uid)s AND a.is_deleted = FALSE   AND a.status = 'UNEXCUSED_ABSENCE'   AND a.work_d
+
+monthly_timesheets_10 [multi_row]: Bảng công 3 tháng gần nhất của tôi như thế nào, tháng nào đi muộn nhiề
+  GEN: WITH recent_timesheets AS (     SELECT period_year, period_month, actual_work_hours, late_count, total_late_minutes     FROM monthly_timesheets     WH
+  GOLD: SELECT mt.period_year, mt.period_month, mt.actual_work_hours, mt.late_count, mt.total_late_minutes FROM monthly_timesheets mt WHERE mt.user_id = %(uid
+
+leave_requests_03 [multi_row]: Thống kê số đơn nghỉ phép của tôi theo từng trạng thái (chờ duyệt, đã 
+  GEN: SELECT lr.status, COUNT(*) AS cnt,         MIN(lr.from_date) AS earliest_date,         MAX(lr.to_date) AS latest_date FROM leave_requests lr WHERE lr.
+  GOLD: SELECT lr.status, COUNT(*) AS cnt FROM leave_requests lr WHERE lr.requestor_id = %(uid)s GROUP BY lr.status ORDER BY lr.status
+
+leave_requests_06 [non_empty]: Đơn xin nghỉ nào của tôi bị từ chối và lý do từ chối là gì?
+  GEN: SELECT lr.from_date, lr.to_date, lr.reason, lr.status, lr.rejection_reason FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'rej
+  GOLD: SELECT lr.from_date, lr.to_date, lr.reason, lr.rejection_reason FROM leave_requests lr WHERE lr.requestor_id = %(uid)s AND lr.status = 'rejected' ORDE
+
+overtime_records_04 [two_period]: Quý này so với quý trước, giờ OT của tôi tăng hay giảm?
+  GEN: SELECT     (SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600), 0) FROM overtime_records o WHERE o.requestor_id = %(ui
+  GOLD: WITH q AS (SELECT (SELECT EXTRACT(QUARTER FROM make_date(period_year, period_month, 1))::int FROM monthly_timesheets WHERE user_id = %(uid)s ORDER BY 
+
+overtime_records_07 [multi_row]: Liệt kê 10 lần OT gần nhất của tôi, mỗi lần mấy giờ và lý do gì?
+  GEN: SELECT o.approved_date, o.approved_start_time, o.approved_end_time,        EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600 AS gio_ot,   
+  GOLD: SELECT o.approved_date, o.approved_start_time, o.approved_end_time,        ROUND(EXTRACT(EPOCH FROM (o.clock_out_time - o.clock_in_time))/3600::numeri
+
+payrolls_06 [two_period]: So với tháng trước, lương tháng này của tôi tăng hay giảm bao nhiêu?
+  GEN: SELECT      (SELECT net_pay FROM payrolls WHERE user_id = %(uid)s ORDER BY period_year DESC, period_month DESC LIMIT 1) AS current_net_pay,     (SELEC
+  GOLD: WITH m AS (     SELECT date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) AS cur,            (date_trunc('month'
+
+payrolls_08 [single_number]: Năm nay tôi đã đóng tổng cộng bao nhiêu tiền thuế TNCN và bảo hiểm?
+  GEN: SELECT COALESCE(SUM(p.tax_deduction), 0) AS total_tax_deduction,        COALESCE(SUM(p.insurance_deduction), 0) AS total_insurance_deduction,        C
+  GOLD: SELECT COALESCE(SUM(p.tax_deduction), 0) AS total_tax_deduction,        COALESCE(SUM(p.insurance_deduction), 0) AS total_insurance_deduction FROM payr
+
+salaries_06 [single_number]: Mức lương cao nhất tôi từng nhận là bao nhiêu, áp dụng từ khi nào?
+  GEN: SELECT base_salary, start_date, end_date FROM salaries WHERE user_id = %(uid)s ORDER BY base_salary DESC LIMIT 1
+  GOLD: SELECT base_salary, start_date FROM salaries WHERE user_id = %(uid)s ORDER BY base_salary DESC LIMIT 1
+
+salaries_07 [non_empty]: Mức lương hiện tại của tôi có hiệu lực từ ngày nào đến ngày nào?
+  GEN: SELECT start_date, end_date, base_salary FROM salaries WHERE user_id = %(uid)s AND is_active = TRUE
+  GOLD: SELECT s.start_date, s.end_date FROM salaries s WHERE s.user_id = %(uid)s AND s.is_active = TRUE
+
+user_contracts_02 [multi_row]: Liệt kê tất cả các hợp đồng tôi đã ký với công ty?
+  GEN: SELECT c.contract_id, c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active FROM user_contracts c WHERE c.user_id = %(uid)s ORDER B
+  GOLD: SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active FROM user_contracts c WHERE c.user_id = %(uid)s ORDER BY c.contract_st
+
+user_contracts_03 [single_number]: Hợp đồng của tôi còn bao nhiêu ngày nữa thì hết hạn?
+  GEN: SELECT c.contract_type, c.contract_end_date,        (c.contract_end_date - CURRENT_DATE) AS days_until_expiration FROM user_contracts c WHERE c.user_i
+  GOLD: SELECT c.contract_type, c.contract_start_date, c.contract_end_date,        (c.contract_end_date - (SELECT MAX(contract_end_date) FROM user_contracts W
+
+user_contracts_07 [two_period]: So sánh thời hạn hợp đồng mới nhất với hợp đồng trước đó của tôi?
+  GEN: WITH c AS (     SELECT contract_type, contract_start_date, contract_end_date, is_active,            (contract_end_date - contract_start_date) AS durat
+  GOLD: WITH c AS (     SELECT contract_type, contract_start_date, contract_end_date,            (contract_end_date - contract_start_date) AS duration_days,  
+
+user_contracts_10 [single_number]: Hợp đồng của tôi có hết hạn trong 60 ngày tới không?
+  GEN: SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active,        CASE             WHEN c.contract_end_date IS NOT NULL AND c.co
+  GOLD: SELECT c.contract_type, c.contract_start_date, c.contract_end_date, c.is_active,        (c.contract_end_date BETWEEN (SELECT MAX(contract_end_date) FR
+
+user_profiles_05 [single_number]: Tính đến nay tôi đã tham gia BHXH được bao nhiêu năm?
+  GEN: SELECT      EXTRACT(YEAR FROM AGE(CURRENT_DATE, p.social_insurance_start_date))::int AS years,     EXTRACT(MONTH FROM AGE(CURRENT_DATE, p.social_insur
+  GOLD: SELECT      EXTRACT(YEAR FROM AGE((SELECT MAX(granted_at) FROM user_permission_grants WHERE user_id = %(uid)s), p.social_insurance_start_date))::int A
+
+user_profiles_06 [non_empty]: Hồ sơ cá nhân của tôi còn thiếu thông tin gì không?
+  GEN: SELECT      CASE WHEN p.phone_number IS NULL OR p.phone_number = '' THEN 'Số điện thoại' END AS thieu_so_dien_thoai,     CASE WHEN p.personal_email IS
+  GOLD: SELECT      CASE WHEN p.phone_number IS NULL OR p.phone_number = '' THEN 'missing_phone' END AS missing_phone,     CASE WHEN p.personal_email IS NULL 
+
