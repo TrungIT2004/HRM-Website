@@ -678,13 +678,15 @@ def compute_row_f1(gold_rows: List[Dict], pred_rows: List[Dict]) -> Tuple[float,
 # LOAD QUESTIONS
 # =========================================================================
 
-def load_questions(max_n: Optional[int] = None) -> List[Question]:
+def load_questions(max_n: Optional[int] = None, exclude_cross_check: bool = False) -> List[Question]:
     data = json.loads(QS_FILE.read_text(encoding="utf-8"))
     questions = []
 
     for table_info in data["tables"]:
         for q in table_info["questions"]:
             if q["expected_route"] == "DB_ONLY":
+                if exclude_cross_check and q["check_type"] == "cross_check":
+                    continue
                 questions.append(Question(
                     id=q["id"],
                     question=q["question"],
@@ -697,6 +699,8 @@ def load_questions(max_n: Optional[int] = None) -> List[Question]:
 
     for q in data.get("multi_table_questions", []):
         if q["expected_route"] == "DB_ONLY":
+            if exclude_cross_check and q["check_type"] == "cross_check":
+                continue
             questions.append(Question(
                 id=q["id"],
                 question=q["question"],
@@ -1280,6 +1284,7 @@ def main():
     parser.add_argument("--resume", action="store_true", help="Resume from latest checkpoint")
     parser.add_argument("--enhanced", action="store_true", default=True, help="Use enhanced prompt with semantic layer (default: True)")
     parser.add_argument("--no-enhanced", dest="enhanced", action="store_false", help="Disable enhanced prompt (baseline)")
+    parser.add_argument("--exclude-cross-check", action="store_true", default=False, help="Exclude cross_check type questions (default: False)")
     args = parser.parse_args()
 
     # Load API keys
@@ -1287,11 +1292,12 @@ def main():
     pool = GeminiKeyPool(api_keys)
 
     # Load questions
-    questions = load_questions(args.n)
+    questions = load_questions(args.n, exclude_cross_check=args.exclude_cross_check)
     print(f"[eval] {len(questions)} cau DB_ONLY, uid={TEST_UID[:8]}", flush=True)
     print(f"  Models: route={ROUTE_MODEL}, sql={SQL_MODEL}, ans={ANS_MODEL}")
     print(f"  RPM: route={ROUTE_RPM}, sql={SQL_RPM}, ans={ANS_RPM}")
     print(f"  Enhanced prompt (semantic layer): {'ENABLED' if args.enhanced else 'DISABLED'}")
+    print(f"  Exclude cross_check: {args.exclude_cross_check}")
 
     # Output directory
     out_dir = Path(__file__).resolve().parent / args.output

@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Tôi còn bao nhiêu ngày phép năm nay?",
+    "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+    "generated_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tôi đã dùng bao nhiêu ngày phép trên tổng số ngày được cấp?",
+    "gold_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+    "generated_sql": "SELECT annual_leave_days, used_leave_days,\n       (annual_leave_days - used_leave_days) AS remaining_days\nFROM users WHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Mã nhân viên và ngày vào làm của tôi là gì?",
+    "gold_sql": "SELECT employee_code, joined_date\nFROM users\nWHERE user_id = %(uid)s",
+    "generated_sql": "SELECT employee_code, joined_date\nFROM users\nWHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tôi vào công ty được bao lâu rồi, thâm niên của tôi là mấy năm mấy tháng?",
+    "gold_sql": "SELECT joined_date,\n       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,\n       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months\nFROM users WHERE user_id = %(uid)s",
+    "generated_sql": "SELECT joined_date,\n       EXTRACT(YEAR FROM AGE(CURRENT_DATE, joined_date))::int AS years,\n       EXTRACT(MONTH FROM AGE(CURRENT_DATE, joined_date))::int AS months\nFROM users WHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Email công ty, họ tên và mã nhân viên của tôi là gì?",
+    "gold_sql": "SELECT email, first_name, last_name, employee_code\nFROM users\nWHERE user_id = %(uid)s",
+    "generated_sql": "SELECT email, first_name, last_name, employee_code\nFROM users\nWHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tôi đang thuộc phòng ban nào và giữ chức danh gì?",
+    "gold_sql": "SELECT d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s",
+    "generated_sql": "SELECT d.name AS department_name, j.title AS job_title\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN jobs j ON j.job_id = u.job_id\nWHERE u.user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tài khoản của tôi có đang hoạt động không?",
+    "gold_sql": "SELECT u.is_active, u.email, u.employee_code\nFROM users u\nWHERE u.user_id = %(uid)s",
+    "generated_sql": "SELECT u.is_active, u.email, u.employee_code\nFROM users u\nWHERE u.user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Ngày sinh và giới tính của tôi mà hệ thống đang lưu có đúng không?",
+    "gold_sql": "SELECT birth_date, gender\nFROM users\nWHERE user_id = %(uid)s",
+    "generated_sql": "SELECT birth_date, gender\nFROM users\nWHERE user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Ca làm việc, phòng ban và mã nhân viên hiện tại của tôi là gì?",
+    "gold_sql": "SELECT u.employee_code, d.name AS department_name, s.name AS shift_name\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN work_shifts s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s",
+    "generated_sql": "SELECT u.employee_code, d.name AS department_name, s.name AS shift_name\nFROM users u\nLEFT JOIN departments d ON d.department_id = u.department_id\nLEFT JOIN work_shifts s ON s.shift_id = u.shift_id\nWHERE u.user_id = %(uid)s",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Hôm nay tôi check-in lúc mấy giờ, check-out lúc mấy giờ?",
+    "gold_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date = (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE)",
+    "generated_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE AND a.work_date = (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE)",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tháng này tôi đi muộn mấy lần?",
+    "gold_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1",
+    "generated_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Thống kê số lần đi muộn và về sớm của tôi theo từng tháng trong năm nay?",
+    "gold_sql": "SELECT mt.period_month AS month,\n       COALESCE(mt.late_count, 0) AS late_count,\n       COALESCE(mt.early_departure_count, 0) AS early_departure_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month",
+    "generated_sql": "SELECT mt.period_month AS month,\n       COALESCE(mt.late_count, 0) AS late_count,\n       COALESCE(mt.early_departure_count, 0) AS early_departure_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 4,
+    "match_gold": true
+  },
+  {
+    "question": "Tháng này so với tháng trước, tôi đi muộn nhiều hơn hay ít hơn?",
+    "gold_sql": "WITH m AS (\n    SELECT date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) AS cur,\n           (date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s)) - INTERVAL '1 month')::date AS prev\n)\nSELECT (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.cur)::int AND mt.period_month = EXTRACT(MONTH FROM m.cur)::int) AS this_month,\n       (SELECT COALESCE(mt.late_count,0) FROM monthly_timesheets mt, m WHERE mt.user_id = %(uid)s AND mt.period_year = EXTRACT(YEAR FROM m.prev)::int AND mt.period_month = EXTRACT(MONTH FROM m.prev)::int) AS last_month",
+    "generated_sql": "SELECT\n    (SELECT COALESCE(mt.late_count, 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1) AS this_month,\n    (SELECT COALESCE(mt.late_count, 0) FROM monthly_timesheets mt WHERE mt.user_id = %(uid)s ORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1 OFFSET 1) AS last_month",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": false
+  },
+  {
+    "question": "Tổng số giờ làm việc thực tế của tôi trong tuần này là bao nhiêu?",
+    "gold_sql": "SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours\nFROM attendances\nWHERE user_id = %(uid)s AND is_deleted = FALSE\n  AND clock_in_time IS NOT NULL AND clock_out_time IS NOT NULL\n  AND work_date >= date_trunc('week', (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE))::date",
+    "generated_sql": "SELECT ROUND(SUM(EXTRACT(EPOCH FROM (clock_out_time - clock_in_time))/3600)::numeric, 2) AS total_hours\nFROM attendances\nWHERE user_id = %(uid)s AND is_deleted = FALSE\n  AND clock_in_time IS NOT NULL AND clock_out_time IS NOT NULL\n  AND work_date >= date_trunc('week', (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE))::date",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Những ngày nào trong tháng này tôi bị tính vắng không phép?",
+    "gold_sql": "SELECT a.work_date, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\n  AND a.status = 'UNEXCUSED_ABSENCE'\n  AND a.work_date >= date_trunc('month', (SELECT MAX(created_at) FROM user_sessions WHERE user_id = %(uid)s))\n  AND a.work_date <= CURRENT_DATE\nORDER BY a.work_date DESC LIMIT 50",
+    "generated_sql": "SELECT a.work_date, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\n  AND a.status = 'UNEXCUSED_ABSENCE'\n  AND a.work_date >= date_trunc('month', (SELECT MAX(work_date) FROM attendances WHERE user_id = %(uid)s AND is_deleted = FALSE))::date\nORDER BY a.work_date DESC LIMIT 50",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 0,
+    "match_gold": false
+  },
+  {
+    "question": "Tháng nào trong năm nay tôi đi muộn nhiều nhất?",
+    "gold_sql": "SELECT mt.period_month AS month, mt.late_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.late_count DESC, mt.period_month LIMIT 1",
+    "generated_sql": "SELECT mt.period_month AS month, mt.late_count\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.late_count DESC, mt.period_month LIMIT 1",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Cho tôi xem lịch sử chấm công 10 ngày gần nhất của tôi?",
+    "gold_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\nORDER BY a.work_date DESC LIMIT 10",
+    "generated_sql": "SELECT a.work_date, a.clock_in_time, a.clock_out_time, a.status\nFROM attendances a\nWHERE a.user_id = %(uid)s AND a.is_deleted = FALSE\nORDER BY a.work_date DESC LIMIT 10",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 10,
+    "match_gold": true
+  },
+  {
+    "question": "Năm nay tôi làm tổng cộng bao nhiêu giờ, bao nhiêu ngày công?",
+    "gold_sql": "SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS total_hours,\n       COALESCE(SUM(mt.actual_worked_days), 0) AS total_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)",
+    "generated_sql": "SELECT COALESCE(SUM(mt.actual_work_hours), 0) AS total_hours,\n       COALESCE(SUM(mt.actual_worked_days), 0) AS total_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\n  AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Tháng này tôi đi muộn mấy lần, tổng cộng bao nhiêu phút?",
+    "gold_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1",
+    "generated_sql": "SELECT mt.period_month, mt.period_year, mt.late_count, mt.total_late_minutes\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s\nORDER BY mt.period_year DESC, mt.period_month DESC LIMIT 1",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 1,
+    "match_gold": true
+  },
+  {
+    "question": "Liệt kê giờ làm và ngày công của tôi theo từng tháng trong năm nay?",
+    "gold_sql": "SELECT mt.period_month, mt.period_year, mt.actual_work_hours, mt.actual_worked_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month LIMIT 100",
+    "generated_sql": "SELECT mt.period_month, mt.period_year, mt.actual_work_hours, mt.actual_worked_days\nFROM monthly_timesheets mt\nWHERE mt.user_id = %(uid)s AND mt.period_year = (SELECT MAX(period_year) FROM monthly_timesheets WHERE user_id = %(uid)s)\nORDER BY mt.period_month LIMIT 100",
+    "exec_ok": true,
+    "exec_error": null,
+    "row_count": 4,
+    "match_gold": true
+  }
+]
