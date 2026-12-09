@@ -59,6 +59,7 @@ services:
       HRM_DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@hrm-database:5432/${POSTGRES_DB:-hrm}
       INTERNAL_API_SECRET: ${AI_SERVICE_SECRET}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      USE_RERANKER: ${USE_RERANKER:-false}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-1.5-flash}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -68,6 +69,7 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gpt-oss:120b}
     volumes:
       - ./ai-service/uploads:/app/uploads
+      - ./ai-service/models:/app/models
     depends_on:
       hrm-database:
         condition: service_healthy
@@ -87,8 +89,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_DATA_REDIS_HOST: hrm-cache
       SPRING_DATA_REDIS_PORT: ${REDIS_PORT:-6379}
-      AI_SERVICE_URL: http://hrm-ai-service:8000
-      AI_SERVICE_SECRET: ${AI_SERVICE_SECRET}
+      AI_SERVICE_BASE_URL: http://hrm-ai-service:8000
+      AI_SERVICE_INTERNAL_SECRET: ${AI_SERVICE_SECRET}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     volumes:

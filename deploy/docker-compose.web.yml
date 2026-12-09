@@ -1,5 +1,3 @@
-version: '3.8'
-
 # ============================================================
 # HRM Web Stack - Next.js Frontend
 # Deploy on EC2 Instance 1 (WebServer)
@@ -11,17 +9,15 @@ version: '3.8'
 services:
   # Next.js Frontend (Standalone Output)
   hrm-frontend:
-    build:
-      context: ./HRM Website
-      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-yourdockerhub}/hrm-frontend:latest
     container_name: hrm-frontend
     environment:
       # Backend API URL - points to Spring Boot on EC2 Instance 3
-      - INTERNAL_BACKEND_URL=${INTERNAL_BACKEND_URL:-http://172.16.0.10:8080}
+      - INTERNAL_BACKEND_URL=${INTERNAL_BACKEND_URL}
       # Next.js Public API URL (can be same as internal or public URL)
-      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://172.16.0.10:8080}
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
       # Redis URL for caching/sessions - points to Redis on EC2 Instance 2
-      - REDIS_URL=${REDIS_URL:-redis://172.16.0.20:6379}
+      - REDIS_URL=${REDIS_URL}
       - NODE_ENV=production
       - NEXT_TELEMETRY_DISABLED=1
       - PORT=3000
@@ -54,7 +50,3 @@ services:
 networks:
   hrm-web-network:
     driver: bridge
-    name: hrm-web-network
-
-# No volumes needed for stateless frontend
-# Redis and PostgreSQL are external (on other EC2 instances)
