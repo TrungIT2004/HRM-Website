@@ -11,3 +11,4 @@ uploads/
 .git
 .gitignore
 tests/
+models/
