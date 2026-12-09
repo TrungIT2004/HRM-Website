@@ -251,18 +251,33 @@ class MetadataEnricher:
                 self.gemini_affinity[chunk_id] = wait_idx
         return wait_idx
 
+    def _next_gemini_key(self, after_idx: int) -> Optional[int]:
+        """Key kế tiếp sau khi 503/429. Key vừa lỗi cần ~20s mới trả lời, nên gọi lại
+        chính nó (sticky affinity) là lý do enrichment từng mất 90s."""
+        n = len(self.gemini_clients)
+        for step in range(1, n + 1):
+            idx = (after_idx + step) % n
+            if idx not in self.gemini_invalid_keys:
+                return idx
+        return None
+
     def _llm_complete_gemini(self, prompt: str, chunk_id: Optional[str] = None) -> str:
-        """1 LLM call using Gemini with token bucket + sticky key assignment.
-        Retries up to 15 times on transient errors (503, 429) with fixed 5s delay."""
+        """1 LLM call using Gemini with token bucket + key rotation.
+        Enrichment chạy sau khi đã lưu nên không cần nhanh: thử mỗi key một lần trong
+        ngân sách 90s (503 của Gemini về sau ~20s), hết giờ mới dùng fallback."""
         if not self.gemini_clients:
             print(f"[MetadataEnricher] No Gemini clients available for enrichment")
             return ""
 
-        max_retries = 15  # 15 attempts total
-        fixed_delay = 5.0  # Fixed 5s delay between retries
+        max_retries = max(1, len(self.gemini_clients))  # mỗi key một lần
+        fixed_delay = 2.0
+        deadline = time.time() + 90.0
+        key_idx = self._pick_gemini_key(chunk_id)
 
         for attempt in range(max_retries):
-            key_idx = self._pick_gemini_key(chunk_id)
+            if time.time() > deadline:
+                print(f"[MetadataEnricher] Enrichment budget exhausted after {attempt} attempt(s) - using fallback")
+                break
             client = self.gemini_clients[key_idx]
 
             try:
@@ -298,13 +313,15 @@ class MetadataEnricher:
                     print(f"[MetadataEnricher] Key {key_idx} marked INVALID (401/unauth)")
                     break  # Don't retry on auth failures
 
-                # Transient failures - retry with fixed 5s delay
+                # Transient failures - rotate key, don't retry the same one
                 if is_transient and attempt < max_retries - 1:
-                    with self.gemini_key_buckets[key_idx]._lock:
-                        self.gemini_key_buckets[key_idx]._tokens = 0
-                        self.gemini_key_buckets[key_idx]._last_refill = time.time()
-
-                    print(f"[MetadataEnricher] Transient error ({'rate limit' if is_rate_limit else '503'}) - waiting {fixed_delay:.1f}s before retry...")
+                    next_idx = self._next_gemini_key(key_idx)
+                    if next_idx is None:
+                        print(f"[MetadataEnricher] Không còn key khả dụng - dùng fallback")
+                        break
+                    key_idx = next_idx
+                    print(f"[MetadataEnricher] Transient error ({'rate limit' if is_rate_limit else '503'}) - "
+                          f"switching to key {key_idx} after {fixed_delay:.1f}s...")
                     time.sleep(fixed_delay)
                     continue
 
@@ -413,6 +430,8 @@ class MetadataEnricher:
         # 3. Fallback (heuristic)
         if not result:
             result = self._fallback_enrichment(chunk)
+        else:
+            chunk.enriched_by_llm = True
 
         chunk.summary = result.summary
         chunk.keywords = result.keywords
@@ -426,6 +445,9 @@ class MetadataEnricher:
         Always tries LLM enrichment first for every chunk; falls back to rule-based enrichment
         only when the LLM call fails.
         """
+        if not chunks:
+            print(f"[MetadataEnricher] Không có chunk nào để làm giàu, bỏ qua.")
+            return []
         print(f"[MetadataEnricher] Bắt đầu làm giàu {len(chunks)} chunks bằng LLM đa luồng...")
         # Use ThreadPoolExecutor but limit workers to avoid overwhelming rate limits
         max_workers = min(3, len(chunks))  # Limit to 3 concurrent to respect 30 RPM
