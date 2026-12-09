@@ -42,6 +42,10 @@ class ProcessedChunk(BaseModel):
         default_factory=list, 
         description="3-5 hypothetical questions that this chunk answers (Reverse HyDE)"
     )
+    enriched_by_llm: bool = Field(
+        default=False,
+        description="True nếu metadata đến từ LLM (không phải heuristic fallback)"
+    )
     
     # Access Control (PBAC: Job & Department)
     allowed_jobs: List[str] = Field(default_factory=lambda: ["ALL"], description="Danh sách chức danh được phép truy cập (Job titles), hoặc ['ALL']")

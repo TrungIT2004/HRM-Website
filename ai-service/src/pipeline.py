@@ -31,7 +31,8 @@ class IngestionPipeline:
         file_path: Path | str, 
         allowed_jobs: Optional[List[str]] = None,
         allowed_departments: Optional[List[str]] = None,
-        allowed_roles: Optional[List[str]] = None
+        allowed_roles: Optional[List[str]] = None,
+        enrich: bool = True
     ) -> List[ProcessedChunk]:
         """
         Full end-to-end ingestion:
@@ -70,7 +71,7 @@ class IngestionPipeline:
             c.allowed_departments = effective_depts
 
         # Step 3: Metadata creation & enrichment
-        if self.enrich_with_llm and self.enricher:
+        if enrich and self.enrich_with_llm and self.enricher:
             chunks = self.enricher.enrich_all(chunks)
 
         return chunks

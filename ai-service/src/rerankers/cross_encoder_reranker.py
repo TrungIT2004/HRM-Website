@@ -1,5 +1,6 @@
 import os
 import torch
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 from sentence_transformers import CrossEncoder
 
@@ -15,12 +16,23 @@ class CrossEncoderReranker:
     _model: Optional[CrossEncoder] = None
     _load_failed: bool = False
 
+    # Map HF repo names to local model folders baked into the image at build time
+    _LOCAL_MODEL_MAP = {
+        "AITeamVN/Vietnamese_Reranker": "/app/models/Vietnamese_Reranker",
+        "BAAI/bge-reranker-base": "/app/models/bge-reranker-base",
+        "BAAI/bge-reranker-v2-m3": "/app/models/bge-reranker-v2-m3",
+    }
+
     def __init__(self, model_name: Optional[str] = None):
         self.model_name = (
             model_name 
             or os.getenv("RERANKER_MODEL") 
             or "AITeamVN/Vietnamese_Reranker"
         )
+        # Prefer local copy if mounted in container, else fall back to HF hub
+        local_path = self._LOCAL_MODEL_MAP.get(self.model_name)
+        if local_path and Path(local_path).exists():
+            self.model_name = local_path
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
         if CrossEncoderReranker._model is None and not CrossEncoderReranker._load_failed:
