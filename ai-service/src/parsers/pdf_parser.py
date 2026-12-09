@@ -116,7 +116,8 @@ class PDFParser:
                     page_num = futures[future]
                     try:
                         ocr_text = future.result()
-                    except Exception:
+                    except Exception as e:
+                        print(f"[OCR] Trang {page_num} that bai: {e}")
                         ocr_text = ""
                     if ocr_text:
                         ocr_results[page_num] = ocr_text
@@ -149,12 +150,14 @@ def _ocr_page_to_text(page) -> str:
     try:
         import io
         from PIL import Image
-    except ImportError:
+    except ImportError as e:
+        print(f"[OCR] Vision failed (thieu Pillow: {e}).")
         return ""
     try:
         png = page.get_pixmap(dpi=200).tobytes("png")
         img = Image.open(io.BytesIO(png))
-    except Exception:
+    except Exception as e:
+        print(f"[OCR] Render trang PDF that bai: {e}")
         return ""
     return ocr_pil_image_to_text(img)
 
@@ -183,12 +186,11 @@ def ocr_pil_image_to_text(img) -> str:
         except Exception:
             pass
 
-    # 1. Try NVIDIA nemotron-3.5-parse first (if configured)
-    text = _nvidia_vision_ocr(img)
+    # 1. Try NVIDIA nemotron-3.5-parse first (if configured) - disabled due to 404
+    # text = _nvidia_vision_ocr(img)
 
-    # 2. Fallback to Gemini Vision
-    if not text:
-        text = _vision_ocr(img)
+    # 2. Fallback to Gemini Vision (primary)
+    text = _vision_ocr(img)
 
     if text:
         if digest:
@@ -238,16 +240,18 @@ def _nvidia_vision_ocr(img) -> str:
     model_name = os.getenv("NVIDIA_MODEL_OCR", "nvidia/nemotron-3.5-parse")
 
     if not api_key:
-        print("[OCR] NVIDIA Vision failed (thieu NVIDIA_API_KEY).")
+        print("[OCR] NVIDIA Vision skipped (no NVIDIA_API_KEY).")
         return ""
 
     try:
         from openai import OpenAI
-    except ImportError:
-        print("[OCR] NVIDIA Vision failed (thieu openai package).")
+        # OpenAI 1.x doesn't accept proxies param; create client without any proxy config
+        import httpx
+        http_client = httpx.Client(trust_env=False)  # Disable env proxy config
+        client = OpenAI(api_key=api_key, base_url=base_url, http_client=http_client)
+    except Exception as e:
+        print(f"[OCR] NVIDIA Vision client init failed: {e}")
         return ""
-
-    client = OpenAI(api_key=api_key, base_url=base_url)
 
     # Convert PIL image to WebP (smaller than PNG for scanned docs)
     try:
@@ -262,6 +266,7 @@ def _nvidia_vision_ocr(img) -> str:
     max_retries = 3
     retry_delay = 5.0
 
+    global _last_nvidia_ts
     for attempt in range(max_retries):
         # Rate limiting: 30 req/min = 2s gap (thread-safe)
         with _nvidia_lock:
@@ -305,34 +310,36 @@ def _nvidia_vision_ocr(img) -> str:
 
 
 def _vision_ocr(img) -> str:
-    """Gemini Vision, trả "" khi lỗi để caller fallback. Model qua env
-    GEMINI_OCR_MODEL vì tên model Gemini đổi liên tục.
+    """Gemini Vision qua SDK google-genai (SDK legacy google-generativeai đã bị
+    gỡ khỏi requirements — dùng nó thì mọi trang scan fail âm thầm). Model qua
+    env GEMINI_OCR_MODEL vì tên model Gemini đổi liên tục.
     ponytail: retry 429 (rate-limit free tier theo phút) với backoff, tối đa
     ~1 phút/page; lỗi khác fail-fast. Muốn ingest nhanh hơn thì nâng gói
     trả phí hoặc giảm dpi render ở caller."""
     import os
+    import io
     import time
-
-    import google.generativeai as genai
 
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         print("[OCR] Vision failed (thieu GEMINI_API_KEY).")
         return ""
-    genai.configure(api_key=key)
-    model_name = os.getenv("GEMINI_OCR_MODEL", "models/gemini-flash-latest")
     try:
-        from google.generativeai.types import HarmCategory, HarmBlockThreshold
-        _safety = [{"category": c, "threshold": HarmBlockThreshold.BLOCK_NONE}
-                   for c in (
-                       HarmCategory.HARM_CATEGORY_HARASSMENT,
-                       HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-                       HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-                       HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT)]
-    except Exception:
-        _safety = None
-    model = genai.GenerativeModel(model_name, safety_settings=_safety)
+        from google import genai
+        from google.genai import types
+    except ImportError as e:
+        print(f"[OCR] Vision failed (thieu google-genai SDK: {e}).")
+        return ""
+
+    model_name = os.getenv("GEMINI_OCR_MODEL", "gemini-flash-latest").removeprefix("models/")
+    client = genai.Client(api_key=key)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    image_part = types.Part.from_bytes(data=buf.getvalue(), mime_type="image/png")
+    config = types.GenerateContentConfig(temperature=0.0, max_output_tokens=4096)
+
     min_gap = float(os.getenv("VISION_MIN_GAP", str(_VISION_MIN_GAP)))
+    global _last_vision_ts
     # ponytail: toi da 1 retry sau 90s (transient 429). Retry them chi them
     # failed-reqs len dashboard ma khong cuu duoc page; loi khac fail-fast.
     for attempt, wait in ((1, 0), (2, 90)):
@@ -342,18 +349,18 @@ def _vision_ocr(img) -> str:
             # Rate limiting: thread-safe gap between Gemini calls
             with _vision_lock:
                 gap = min_gap - (time.monotonic() - _last_vision_ts)
-                if gap > 0:
-                    wait_v = gap
-                else:
-                    wait_v = 0.0
+                wait_v = gap if gap > 0 else 0.0
                 _last_vision_ts = time.monotonic()
             if wait_v > 0:
                 time.sleep(wait_v)
-            res = model.generate_content(
-                [_VISION_PROMPT, img], request_options={"timeout": 180})
+            res = client.models.generate_content(
+                model=model_name,
+                contents=[_VISION_PROMPT, image_part],
+                config=config,
+            )
             text = (res.text or "").strip()
             if text:
-                print(f"[OCR] Vision OK in {time.monotonic() - _last_vision_ts:.1f}s ({len(text)} chars).")
+                print(f"[OCR] Vision OK ({len(text)} chars).")
             return text
         except Exception as e:  # noqa: BLE001
             err = str(e)
@@ -361,4 +368,5 @@ def _vision_ocr(img) -> str:
                 print(f"[OCR] Vision failed ({err}).")
                 return ""
             print(f"[OCR] Vision 429, retry sau {wait}s (lan {attempt}/2)...")
+    return ""
 

@@ -1,6 +1,7 @@
 import os
 import sys
 import hashlib
+import threading
 from pathlib import Path
 from typing import List, Optional
 import urllib.parse
@@ -30,6 +31,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 # Internal security secret shared between Spring Boot & FastAPI
 INTERNAL_API_SECRET = os.getenv("INTERNAL_API_SECRET")
 
@@ -58,6 +64,40 @@ DOCS_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 # Disabled public static mount to protect confidential documents from unauthorized downloads.
 # All document downloads must pass through Spring Boot Gateway with PBAC authorization.
 # app.mount("/static", StaticFiles(directory=str(BASE_UPLOAD_DIR)), name="static")
+
+
+# AI DB lưu allowed_departments bằng tên chuẩn, còn HRM DB/JWT dùng tên ngắn (vd "IT").
+# Chuẩn hóa tại đây để chat và fallback đều khớp, kể cả khi gateway chưa normalize.
+_DEPT_ALIASES = {"IT": "Information Technology"}
+
+
+def normalize_department(name: str | None) -> str | None:
+    """Map tên phòng ban ngắn về tên chuẩn dùng trong allowed_departments."""
+    if not name or not name.strip():
+        return None
+    trimmed = name.strip()
+    return _DEPT_ALIASES.get(trimmed.upper(), trimmed)
+
+
+def get_hrm_user_department(user_id: str) -> str | None:
+    """Fallback: lookup department name from HRM DB if gateway didn't send it."""
+    if not user_id or user_id == "ANONYMOUS":
+        return None
+    try:
+        conn = get_hrm_connection()
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT d.name
+            FROM users u
+            JOIN departments d ON d.department_id = u.department_id
+            WHERE u.user_id = %s
+        """, (user_id,))
+        row = cur.fetchone()
+        cur.close()
+        conn.close()
+        return normalize_department(row[0]) if row else None
+    except Exception:
+        return None
 
 
 def get_unique_filename(directory: Path, original_filename: str, current_hash: str) -> str:
@@ -105,6 +145,46 @@ def get_unique_filename(directory: Path, original_filename: str, current_hash: s
         version += 1
 
 
+def enrich_saved_chunks(document_id: str, chunks: List) -> None:
+    """Bổ sung metadata SAU khi chunks đã lưu và đã search được.
+
+    Gemini 503 giữ một request 15-20s. Nếu enrich trước khi lưu thì document nằm
+    PROCESSING suốt thời gian đó mà nội dung vẫn chưa dùng được. Chạy sau khi lưu:
+    tìm kiếm bằng content_vector có ngay, metadata vào DB muộn hơn nhưng chất lượng
+    như cũ. Chunk nào LLM thất bại thì giữ nguyên (không ghi metadata rác của fallback).
+    """
+    if not pipeline.enricher:
+        return
+    try:
+        enriched = pipeline.enricher.enrich_all(chunks)
+        done = [c for c in enriched if c.enriched_by_llm]
+        if not done:
+            print(f"[Enricher] Không enrich được chunk nào cho {document_id} - giữ nguyên")
+            return
+
+        embedder.embed_chunks(done)  # dựng questions_vector từ câu hỏi thật
+
+        rows = [
+            (c.summary, c.keywords, c.hypothetical_questions, c.questions_vector,
+             document_id, i + 1)
+            for i, c in enumerate(enriched) if c.enriched_by_llm
+        ]
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cur:
+                cur.executemany(
+                    "UPDATE document_chunks SET summary=%s, keywords=%s, hypothetical_questions=%s, "
+                    "questions_vector=%s WHERE document_id=%s AND chunk_index=%s;",
+                    rows
+                )
+            conn.commit()
+        finally:
+            conn.close()
+        print(f"[Enricher] Đã cập nhật metadata cho {len(rows)}/{len(chunks)} chunks của {document_id}")
+    except Exception as e:
+        print(f"[Enricher] Enrichment nền lỗi cho {document_id}: {e}")
+
+
 def process_document_background(
     document_id: str,
     file_path: Path,
@@ -138,18 +218,25 @@ def process_document_background(
         print(f"[Worker] Jobs: {effective_jobs}, Depts: {effective_depts}")
         print(f"{'='*60}")
 
-        # Step 1 & 2: Parse, Chunk, and Enrich
+        # Step 1 & 2: Parse & chunk only. Enrichment chạy SAU khi lưu để 503 Gemini
+        # không giữ document ở trạng thái PROCESSING.
         print(f"[Worker] Step 1/4: Parsing document with PDFParser...")
         parse_start = time.time()
         chunks = pipeline.process_file(
             file_path=file_path,
             allowed_jobs=effective_jobs,
-            allowed_departments=effective_depts
+            allowed_departments=effective_depts,
+            enrich=False
         )
         parse_time = time.time() - parse_start
         print(f"[Worker] Step 1/4: Parsed & chunked in {parse_time:.2f}s - {len(chunks)} chunks created")
+        if not chunks:
+            raise RuntimeError(
+                "Không trích xuất được nội dung từ file (PDF scan và OCR thất bại). "
+                "Xem log [OCR] phía trên để biết lý do."
+            )
 
-        # Log chunk details
+        # Log chunk details (metadata rỗng ở bước này — enrich_saved_chunks điền sau khi lưu)
         for i, chunk in enumerate(chunks):
             print(f"  [Chunk {i+1}] Type: {chunk.chunk_type}, Page: {chunk.page_number}, "
                   f"Chars: {len(chunk.content)}, HasSummary: {bool(chunk.summary)}, "
@@ -226,6 +313,14 @@ def process_document_background(
                 print(f"[Worker] Warning: could not remove old file {old_file_path}: {e}")
 
         print(f"[Worker] ✅ Successfully finished processing {filename} ({len(chunks)} chunks).")
+
+        # Enrichment chạy nền sau khi document đã search được. Thread riêng để lỗi
+        # enrichment không thể rơi vào except bên dưới và đánh FAILED một doc đã lưu.
+        threading.Thread(
+            target=enrich_saved_chunks,
+            args=(document_id, chunks),
+            daemon=True
+        ).start()
 
     except Exception as e:
         conn.rollback()
@@ -790,7 +885,14 @@ async def chat_query(request: ChatQueryRequest, background_tasks: BackgroundTask
     try:
         # Chuẩn hóa chức danh và phòng ban của nhân viên phục vụ phân quyền dữ liệu (PBAC)
         jobs = request.user_jobs if (request.user_jobs and request.user_jobs != ["ALL"]) else (request.user_roles or request.user_jobs or ["ALL"])
-        depts = [request.department] if request.department else ["ALL"]
+
+        # DEPT FALLBACK: ưu tiên request.department, fallback lookup HRM DB nếu "ALL" hoặc rỗng
+        dept = normalize_department(request.department)
+        if dept and dept != "ALL":
+            depts = [dept]
+        else:
+            fallback_dept = get_hrm_user_department(request.user_id or "ANONYMOUS")
+            depts = [fallback_dept] if fallback_dept else ["ALL"]
 
         result = chat_service.answer_query(
             question=request.question,
@@ -834,7 +936,14 @@ async def chat_stream(request: ChatQueryRequest, background_tasks: BackgroundTas
     try:
         # Chuẩn hóa chức danh và phòng ban của nhân viên phục vụ phân quyền dữ liệu (PBAC)
         jobs = request.user_jobs if (request.user_jobs and request.user_jobs != ["ALL"]) else (request.user_roles or request.user_jobs or ["ALL"])
-        depts = [request.department] if request.department else ["ALL"]
+
+        # DEPT FALLBACK: ưu tiên request.department, fallback lookup HRM DB nếu "ALL" hoặc rỗng
+        dept = normalize_department(request.department)
+        if dept and dept != "ALL":
+            depts = [dept]
+        else:
+            fallback_dept = get_hrm_user_department(request.user_id or "ANONYMOUS")
+            depts = [fallback_dept] if fallback_dept else ["ALL"]
 
         generator = chat_service.answer_query_stream(
             question=request.question,

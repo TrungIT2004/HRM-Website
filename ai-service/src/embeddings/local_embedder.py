@@ -19,24 +19,29 @@ class LocalEmbedder:
     - Runs 100% locally on CUDA GPU (or CPU if no GPU available).
     - 100% Free forever: No API Key, No Network Latency, No Rate Limits (0% 429).
     - Produces exact 768-dimensional vectors matching PostgreSQL pgvector schema.
-    - Model: google/embeddinggemma-300m (doi tu bkai 2026-10-13: cosine cau
-      cut cao gap 3-5x; doi model phai embed lai TOAN BO + calib lai nguong).
+    - Model: google/embeddinggemma-300m (768d, gated repo - requires HF_TOKEN at build time)
+      Pre-downloaded during Docker build via --secret=hf_token to avoid runtime auth.
     """
     _instance: Optional["LocalEmbedder"] = None
     _model: Optional[SentenceTransformer] = None
 
+    # Local path where Dockerfile saves the converted model
+    _LOCAL_MODEL_PATH = Path("/app/models/embeddinggemma-300m")
+
     def __init__(self, model_name: Optional[str] = None):
         self.model_name = (
-            model_name 
-            or os.getenv("LOCAL_EMBEDDING_MODEL") 
+            model_name
+            or os.getenv("LOCAL_EMBEDDING_MODEL")
             or "google/embeddinggemma-300m"
         )
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        
+
         # Load model once (singleton pattern)
         if LocalEmbedder._model is None:
-            print(f"[LocalEmbedder] Loading embedding model '{self.model_name}' on {self.device.upper()}...")
-            LocalEmbedder._model = SentenceTransformer(self.model_name, device=self.device)
+            # Prefer local model path (set at Docker build time), fall back to HF Hub model name
+            load_path = str(self._LOCAL_MODEL_PATH) if self._LOCAL_MODEL_PATH.exists() else self.model_name
+            print(f"[LocalEmbedder] Loading embedding model from '{load_path}' on {self.device.upper()}...")
+            LocalEmbedder._model = SentenceTransformer(load_path, device=self.device)
             print(f"[LocalEmbedder] Model ready! Vectors will be 768 dimensions.")
 
         self.model = LocalEmbedder._model

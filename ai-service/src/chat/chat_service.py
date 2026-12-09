@@ -255,8 +255,10 @@ TRẢ VỀ CHỈ MỘT DÒNG:
 # thay vì từ chối (đo 2026-10-13: ~54/240 câu oan nằm đây; rác trong band vẫn bị
 # gắn cờ + không cache). Dưới SOFT_THRESHOLD thì từ chối như cũ.
 # Calib 2026-11-25 tren embeddinggemma-300m: T=0.60 chan 0/30 cau am, valid dat 0.56-0.79.
+# Fix 2026-12-07: SOFT_THRESHOLD raised to 0.60 to eliminate soft band — valid scores
+# start at 0.56, so [0.45, 0.60) was incorrectly flagging good retrievals as low confidence.
 RELEVANCE_THRESHOLD = 0.60
-SOFT_THRESHOLD = 0.45
+SOFT_THRESHOLD = 0.60
 LOW_CONF_NOTE = ("[Độ tin cậy thấp: chỉ tìm thấy căn cứ liên quan một phần, "
                  "bạn nên kiểm chứng thêm với Phòng Nhân sự.]\n\n")
 
@@ -271,7 +273,11 @@ Summary must be in the same language as the conversation (Vietnamese or English)
 
 class ChatService:
     def __init__(self):
-        self.retriever = HybridRetriever(use_reranker=True, reranker_model="BAAI/bge-reranker-v2-m3")
+        self._use_reranker = os.getenv("USE_RERANKER", "true").strip().lower() in ("true", "1", "yes", "on")
+        reranker_model = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+        self.retriever = HybridRetriever(use_reranker=self._use_reranker, reranker_model=reranker_model)
+        if not self._use_reranker:
+            print("[ChatService] Reranker disabled (USE_RERANKER=false)")
         self.cache = SemanticCache()
 
         # Determine LLM provider
@@ -1489,7 +1495,7 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
         chunks = self.retriever.retrieve(
             query=rewritten, jobs=user_jobs, departments=departments, top_k=top_k,
             alt_queries=[question],   # fallback khi LLM rewrite hỏng
-            use_reranker=True,        # bật lại cross-encoder reranker
+            use_reranker=self._use_reranker,
         )
         if chunks and chunks[0].get("matched_query") != rewritten:
             print(f"[ChatService {tag}] Fallback: 'cau goc' khop tot hon 'rewrite'")
