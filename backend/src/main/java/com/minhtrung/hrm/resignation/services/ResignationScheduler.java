@@ -2,6 +2,7 @@ package com.minhtrung.hrm.resignation.services;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -9,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.minhtrung.hrm.auth.entities.UserSession;
 import com.minhtrung.hrm.auth.repositories.UserSessionRepository;
-import com.minhtrung.hrm.auth.services.SessionBlacklistService;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import com.minhtrung.hrm.employees.entities.User;
 import com.minhtrung.hrm.employees.repositories.UserRepository;
 import com.minhtrung.hrm.resignation.entities.ResignationRequest;
@@ -27,7 +28,7 @@ public class ResignationScheduler {
     private final ResignationRequestRepository resignationRequestRepository;
     private final UserRepository userRepository;
     private final UserSessionRepository userSessionRepository;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
 
     /**
      * Cron job: Chạy vào lúc 00:05:00 mỗi ngày
@@ -65,7 +66,7 @@ public class ResignationScheduler {
                 for (UserSession s : activeSessions) {
                     s.setRevoked(true);
                     userSessionRepository.save(s);
-                    sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+                    redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
                 }
 
                 log.info("CronJob: Đã khóa tài khoản và thu hồi toàn bộ session của nhân viên {} ({} {}) do đã hoàn tất thôi việc.",

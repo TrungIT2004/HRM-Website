@@ -7,6 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -34,7 +35,19 @@ import lombok.extern.slf4j.Slf4j;
 public class AuthController {
     private final AuthService authService;
 
-    AuthController(AuthService authService) {
+    @Value("${cookie.secure:false}")
+    private boolean cookieSecure;
+
+    @Value("${cookie.same-site:Lax}")
+    private String cookieSameSite;
+
+    @Value("${cookie.refresh.max-age:604800}")
+    private int cookieRefreshMaxAge;
+
+    @Value("${cookie.device.max-age:31536000}")
+    private int cookieDeviceMaxAge;
+
+    public AuthController(AuthService authService) {
         this.authService = authService;
     }
     
@@ -64,18 +77,18 @@ public class AuthController {
 
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", refreshToken)
                 .httpOnly(true)
-                .secure(false)
+                .secure(cookieSecure)
                 .path("/")
-                .maxAge(7 * 24 * 60 * 60) // 7 days
-                .sameSite("Lax")
+                .maxAge(cookieRefreshMaxAge) // 7 days
+                .sameSite(cookieSameSite)
                 .build();
 
         ResponseCookie deviceCookie = ResponseCookie.from("deviceId", deviceId.toString())
                 .httpOnly(true)
-                .secure(false)
+                .secure(cookieSecure)
                 .path("/")
-                .maxAge(365 * 24 * 60 * 60) // 1 year
-                .sameSite("Lax")
+                .maxAge(cookieDeviceMaxAge) // 1 year
+                .sameSite(cookieSameSite)
                 .build();
 
         return ResponseEntity.ok()
@@ -99,18 +112,18 @@ public class AuthController {
 
         ResponseCookie deleteRefreshCookie = ResponseCookie.from("refreshToken", "")
                 .httpOnly(true)
-                .secure(false)
+                .secure(cookieSecure)
                 .path("/")
                 .maxAge(0)
-                .sameSite("Lax")
+                .sameSite(cookieSameSite)
                 .build();
 
         ResponseCookie deleteDeviceCookie = ResponseCookie.from("deviceId", "")
                 .httpOnly(true)
-                .secure(false)
+                .secure(cookieSecure)
                 .path("/")
                 .maxAge(0)
-                .sameSite("Lax")
+                .sameSite(cookieSameSite)
                 .build();
 
         try {
@@ -121,10 +134,10 @@ public class AuthController {
 
             ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", refreshToken)
                     .httpOnly(true)
-                    .secure(false)
+                    .secure(cookieSecure)
                     .path("/")
-                    .maxAge(7 * 24 * 60 * 60) // 7 days
-                    .sameSite("Lax")
+                    .maxAge(cookieRefreshMaxAge) // 7 days
+                    .sameSite(cookieSameSite)
                     .build();
 
             return ResponseEntity.ok()
@@ -157,7 +170,7 @@ public class AuthController {
 
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", "")
             .httpOnly(true)
-            .secure(false) 
+            .secure(cookieSecure) 
             .path("/")     
             .maxAge(0)    
             .build();

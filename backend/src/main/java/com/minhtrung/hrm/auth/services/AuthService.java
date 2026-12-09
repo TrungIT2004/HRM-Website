@@ -7,10 +7,13 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.minhtrung.hrm.auth.dtos.internals.ClientMetaData;
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
@@ -43,7 +46,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final DepartmentRepository departmentRepository;
     private final JobRepository jobRepository;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
     private final PermissionService permissionService;
 
     @Value("${jwt.secret.access}")
@@ -55,7 +58,7 @@ public class AuthService {
     AuthService(EmailService emailService, JwtService jwtService, UserRepository userRepository,
             UserSessionRepository userSessionRepository, PasswordEncoder passwordEncoder,
             DepartmentRepository departmentRepository, JobRepository jobRepository,
-            SessionBlacklistService sessionBlacklistService, PermissionService permissionService) {
+            StringRedisTemplate redisTemplate, PermissionService permissionService) {
         this.emailService = emailService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
@@ -63,10 +66,11 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
         this.departmentRepository = departmentRepository;
         this.jobRepository = jobRepository;
-        this.sessionBlacklistService = sessionBlacklistService;
+        this.redisTemplate = redisTemplate;
         this.permissionService = permissionService;
     }
     
+    @Transactional
     public User register(SignUpRequest request) {
         try {
             Department department = departmentRepository.getReferenceById(request.getDepartmentId());
@@ -286,7 +290,7 @@ public class AuthService {
                         userId, user.getEmail(), sessionId);
                 session.setRevoked(true);
                 userSessionRepository.save(session);
-                sessionBlacklistService.blacklistSession(sessionId, 15);
+                redisTemplate.opsForValue().set("revoked:session:" + sessionId, "true", 15, TimeUnit.MINUTES);
                 throw new AuthenticationException(AuthErrorCode.ACCOUNT_DISABLED,
                         "Tài khoản của bạn đã bị vô hiệu hóa hoặc đã thôi việc. Vui lòng liên hệ phòng Nhân sự!");
             }
@@ -295,7 +299,7 @@ public class AuthService {
                 log.error("CẢNH BÁO NGHIÊM TRỌNG: Phát hiện Token bị làm giả / Session bị tấn công! SessionId: {}, UserId: {}. Đang thu hồi phiên.", sessionId, userId);
                 session.setRevoked(true);
                 userSessionRepository.save(session);
-                sessionBlacklistService.blacklistSession(sessionId, 15);
+                redisTemplate.opsForValue().set("revoked:session:" + sessionId, "true", 15, TimeUnit.MINUTES);
                 throw new AuthenticationException(AuthErrorCode.SESSION_COMPROMISED, "Session compromised");
             }     
 
@@ -307,6 +311,7 @@ public class AuthService {
         throw new AuthenticationException(AuthErrorCode.SESSION_MISMATCH, "User's session not match");
     }
     
+    @Transactional
     public void signOut(String token) {
         if (jwtService.isTokenValid(token, refreshSecret)) {
             TokenPayload payload = jwtService.extractAll(token, refreshSecret);
@@ -319,13 +324,14 @@ public class AuthService {
             
             session.setRevoked(true);
             userSessionRepository.save(session);
-            sessionBlacklistService.blacklistSession(sessionId, 15);
+            redisTemplate.opsForValue().set("revoked:session:" + sessionId, "true", 15, TimeUnit.MINUTES);
             log.info("Đăng xuất thành công. SessionId: {}, UserId: {}", sessionId, session.getUserId());
         } else {
             return;
         }
     }
 
+    @Transactional
     public void changePassword(UUID userId, ChangePasswordRequest request) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new AuthenticationException(AuthErrorCode.USER_NOT_FOUND, "Không tìm thấy người dùng"));
@@ -352,7 +358,7 @@ public class AuthService {
         for (UserSession s : activeSessions) {
             s.setRevoked(true);
             userSessionRepository.save(s);
-            sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+            redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
         }
 
         log.info("Người dùng {} đã đổi mật khẩu thành công và các phiên cũ đã được thu hồi.", userId);

@@ -2,7 +2,6 @@ package com.minhtrung.hrm.configs;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
@@ -40,11 +39,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 .withSockJS();
     }
 
-    @Override
-    public void configureClientInboundChannel(ChannelRegistration registration) {
-        registration.interceptors(new ChannelInterceptorAdapter());
-    }
-
     private HandshakeInterceptor jwtHandshakeInterceptor() {
         return new HandshakeInterceptor() {
             @Override
@@ -80,10 +74,5 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         };
     }
 
-    private static class ChannelInterceptorAdapter implements org.springframework.messaging.support.ChannelInterceptor {
-        @Override
-        public org.springframework.messaging.Message<?> preSend(org.springframework.messaging.Message<?> message, org.springframework.messaging.MessageChannel channel) {
-            return message;
-        }
-    }
+
 }
