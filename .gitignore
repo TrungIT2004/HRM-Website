@@ -198,6 +198,9 @@ $RECYCLE.BIN/
 # Test Dataset (Biometrics LFW benchmark)
 Check Attendance/test/
 
+# Runtime captured attendance photos (biometric data, generated locally)
+**/attendance_photos/
+
 # ==========================================
 # 7. LOCAL TOOLING & GENERATED TEST ARTIFACTS
 # ==========================================
@@ -214,6 +217,7 @@ scratch/
 .codebase-memory/
 .codegraph/
 .playwright-mcp/
+graphify-out/
 
 # Claude Code local settings
 .claude/
@@ -241,6 +245,9 @@ ai-service/chat_result.txt
 ai-service/check_answers.txt
 ai-service/chunk_output.txt
 ai-service/verify_output.txt
+ai-service/docs_output.txt
+ai-service/retrieval_*.txt
+ai-service/xe_chunks.txt
 ai-service/clear_cache.py
 ai-service/update_target.py
 ai-service/verify_results.py
@@ -261,3 +268,7 @@ init-db/Postman Collections/
 init-db/Testing Docs/
 
 .mcp.json
+
+deploy
+
+.hf_token
