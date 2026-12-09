@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -13,7 +14,6 @@ import com.minhtrung.hrm.auth.dtos.internals.ClientMetaData;
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
 import com.minhtrung.hrm.auth.services.ClientInfoService;
 import com.minhtrung.hrm.auth.services.JwtService;
-import com.minhtrung.hrm.auth.services.SessionBlacklistService;
 import com.minhtrung.hrm.common.context.RequestContext;
 import com.minhtrung.hrm.common.context.RequestContextHolder;
 
@@ -28,17 +28,18 @@ import lombok.extern.slf4j.Slf4j;
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final ClientInfoService clientInfoService;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
 
     @Value("${jwt.secret.access}")
     private String secretAccessKey;
+
+    private static final String BLACKLIST_KEY_PREFIX = "revoked:session:";
 
     private static final List<String> PROTECTED_PATHS = List.of(
         "/api/attendances",
         "/api/leave",
         "/api/overtime",
         "/api/employees",
-                        
         "/api/payrolls",
         "/api/dashboard",
         "/api/work-shifts",
@@ -57,15 +58,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     );
 
     JwtAuthFilter(JwtService jwtService, ClientInfoService clientInfoService,
-            SessionBlacklistService sessionBlacklistService) {
+            StringRedisTemplate redisTemplate) {
         this.jwtService = jwtService;
         this.clientInfoService = clientInfoService;
-        this.sessionBlacklistService = sessionBlacklistService;
+        this.redisTemplate = redisTemplate;
     }
 
     private boolean isCameraCheckInEndpoint(String path, String method) {
         if ("PUT".equalsIgnoreCase(method)) {
             return path.matches("^/api/attendances/[0-9a-fA-F-]+$") ||
+                   path.matches("^/api/attendances/[0-9a-fA-F-]+/photo/presigned$") ||
                    path.matches("^/api/overtime/[0-9a-fA-F-]+$");
         }
         return false;
@@ -77,19 +79,20 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
         return PROTECTED_PATHS.stream().anyMatch(path::startsWith);
     }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         String traceId = UUID.randomUUID().toString();
         MDC.put("traceId", traceId);
-        
+
         ClientMetaData clientMetaData = clientInfoService.getClientMetaData(request);
-        
+
         RequestContext.RequestContextBuilder builder = RequestContext.builder().metaData(clientMetaData);
         String path = request.getRequestURI();
         String method = request.getMethod();
         TokenPayload payload = null;
-        
+
         if (isProtectedPath(path, method)) {
             String header = request.getHeader("Authorization");
 
@@ -106,7 +109,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 if (jwtService.isTokenValid(token, secretAccessKey)) {
                     payload = jwtService.extractAll(token, secretAccessKey);
 
-                    if (sessionBlacklistService.isSessionBlacklisted(payload.getSessionId())) {
+                    Boolean blacklisted = redisTemplate.hasKey(BLACKLIST_KEY_PREFIX + payload.getSessionId());
+                    if (Boolean.TRUE.equals(blacklisted)) {
                         log.warn("[{}] {} | Từ chối truy cập: Phiên làm việc đã bị thu hồi | SessionId: {} | Trace: {}",
                                 method, path, payload.getSessionId(), traceId);
                         response.setStatus(401);
@@ -126,9 +130,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 response.setStatus(500);
                 response.getWriter().write("Server Error");
                 return;
-            } 
+            }
         }
-        
+
         RequestContext ctx = builder.build();
         RequestContextHolder.set(ctx);
 

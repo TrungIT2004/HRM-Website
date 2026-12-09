@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,7 +26,7 @@ import com.minhtrung.hrm.auth.entities.PendingUser;
 import com.minhtrung.hrm.auth.entities.UserSession;
 import com.minhtrung.hrm.auth.repositories.PendingUserRepository;
 import com.minhtrung.hrm.auth.repositories.UserSessionRepository;
-import com.minhtrung.hrm.auth.services.SessionBlacklistService;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import com.minhtrung.hrm.employees.entities.Salary;
 import com.minhtrung.hrm.employees.entities.User;
 import com.minhtrung.hrm.employees.entities.UserContract;
@@ -56,7 +57,7 @@ public class AdminService {
     private final UserContractRepository userContractRepository;
     private final SalaryRepository salaryRepository;
     private final UserSessionRepository userSessionRepository;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
     private final PasswordEncoder passwordEncoder;
     private final PermissionService permissionService;
     private final DepartmentRepository departmentRepository;
@@ -368,7 +369,7 @@ public class AdminService {
             for (UserSession s : sessions) {
                 s.setRevoked(true);
                 userSessionRepository.save(s);
-                sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+                redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
             }
             log.warn("Admin {} đã khóa tài khoản của nhân viên {} ({}). Lý do: {}",
                     currentUser.getUserId(), targetUser.getUserId(), targetUser.getEmail(), request.getReason());
@@ -395,7 +396,7 @@ public class AdminService {
         for (UserSession s : sessions) {
             s.setRevoked(true);
             userSessionRepository.save(s);
-            sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+            redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
         }
 
         log.info("Admin {} đã đặt lại mật khẩu tạm thời cho nhân viên {} ({})",
@@ -466,7 +467,7 @@ public class AdminService {
 
         session.setRevoked(true);
         userSessionRepository.save(session);
-        sessionBlacklistService.blacklistSession(sessionId, 15);
+        redisTemplate.opsForValue().set("revoked:session:" + sessionId, "true", 15, TimeUnit.MINUTES);
 
         log.info("User {} đã thu hồi phiên đăng nhập {} của user {}", currentUser.getUserId(), sessionId, session.getUserId());
     }
@@ -485,7 +486,7 @@ public class AdminService {
         for (UserSession s : sessions) {
             s.setRevoked(true);
             userSessionRepository.save(s);
-            sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+            redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
         }
 
         log.info("Admin {} đã thu hồi toàn bộ {} phiên đăng nhập của user {}",

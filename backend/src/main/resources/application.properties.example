@@ -47,3 +47,8 @@ logging.logback.rollingpolicy.total-size-cap=100MB
 # ====================== AI RAG Service ======================
 ai.service.base-url=http://localhost:8000
 ai.service.internal-secret=[REDACTED]
+
+# ====================== CORS ======================
+# Comma-separated allowed origins (Spring MVC pattern syntax)
+# Production example: http://172.16.0.10:3000,https://your-frontend-domain.com
+cors.allowed-origins=http://localhost:[*],http://127.0.0.1:[*],https://*.trycloudflare.com

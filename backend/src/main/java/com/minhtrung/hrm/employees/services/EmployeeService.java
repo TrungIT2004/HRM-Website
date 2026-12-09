@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -56,7 +57,7 @@ import com.minhtrung.hrm.auth.entities.PendingUser;
 import com.minhtrung.hrm.auth.repositories.PendingUserRepository;
 import com.minhtrung.hrm.auth.entities.UserSession;
 import com.minhtrung.hrm.auth.repositories.UserSessionRepository;
-import com.minhtrung.hrm.auth.services.SessionBlacklistService;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import com.minhtrung.hrm.services.FileStorageService;
 import com.minhtrung.hrm.employees.dtos.requests.UpdateEmployeeStatusRequest;
 import com.minhtrung.hrm.employees.dtos.responses.AvatarUploadResponse;
@@ -90,7 +91,7 @@ public class EmployeeService {
     private final OvertimeRecordRepository overtimeRecordRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserSessionRepository userSessionRepository;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
     private final FileStorageService fileStorageService;
     private final PendingUserRepository pendingUserRepository;
     private final PermissionService permissionService;
@@ -110,7 +111,7 @@ public class EmployeeService {
             OvertimeRecordRepository overtimeRecordRepository,
             PasswordEncoder passwordEncoder,
             UserSessionRepository userSessionRepository,
-            SessionBlacklistService sessionBlacklistService,
+            StringRedisTemplate redisTemplate,
             FileStorageService fileStorageService,
             PendingUserRepository pendingUserRepository,
             PermissionService permissionService
@@ -128,7 +129,7 @@ public class EmployeeService {
         this.overtimeRecordRepository = overtimeRecordRepository;
         this.passwordEncoder = passwordEncoder;
         this.userSessionRepository = userSessionRepository;
-        this.sessionBlacklistService = sessionBlacklistService;
+        this.redisTemplate = redisTemplate;
         this.fileStorageService = fileStorageService;
         this.pendingUserRepository = pendingUserRepository;
         this.permissionService = permissionService;
@@ -903,7 +904,7 @@ public class EmployeeService {
             for (UserSession s : activeSessions) {
                 s.setRevoked(true);
                 userSessionRepository.save(s);
-                sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+                redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
             }
             log.warn("HR {} đã khóa tài khoản của nhân viên {} ({}). Lý do: {}",
                     currentUser.getUserId(), targetUser.getUserId(), targetUser.getEmail(), request.getReason());

@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.minhtrung.hrm.auth.entities.UserSession;
 import com.minhtrung.hrm.auth.repositories.UserSessionRepository;
-import com.minhtrung.hrm.auth.services.SessionBlacklistService;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import com.minhtrung.hrm.asset.services.AssetService;
 import com.minhtrung.hrm.employees.dtos.internals.UserRole;
 import com.minhtrung.hrm.notifications.entities.NotificationPriority;
@@ -50,7 +51,7 @@ public class ResignationService {
     private final UserContractRepository userContractRepository;
     private final UserRepository userRepository;
     private final UserSessionRepository userSessionRepository;
-    private final SessionBlacklistService sessionBlacklistService;
+    private final StringRedisTemplate redisTemplate;
     private final PermissionService permissionService;
     private final AssetService assetService;
     private final ApplicationEventPublisher eventPublisher;
@@ -321,7 +322,7 @@ public class ResignationService {
                 for (UserSession s : activeSessions) {
                     s.setRevoked(true);
                     userSessionRepository.save(s);
-                    sessionBlacklistService.blacklistSession(s.getSessionId(), 15);
+                    redisTemplate.opsForValue().set("revoked:session:" + s.getSessionId(), "true", 15, TimeUnit.MINUTES);
                 }
             }
             resignationRequest.setStatus(ResignationStatus.COMPLETED);
