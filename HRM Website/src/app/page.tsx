@@ -1,10 +1,11 @@
 'use client';
 
 import React from 'react';
+import { getAccessToken } from '@/services/apiClient';
 
 export default function LandingPage() {
   React.useEffect(() => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+    const token = typeof window !== 'undefined' ? getAccessToken() : null;
     window.location.replace(token ? '/home' : '/login');
   }, []);
 

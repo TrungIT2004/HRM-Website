@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useMemo, useCall
 import { User, RoleLevel, DepartmentName, JobTitle } from '@/types';
 import { authService } from '@/services/authService';
 import { employeeService } from '@/services/employeeService';
+import { getAccessToken, setAccessToken } from '@/services/apiClient';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -104,7 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // (grant đổi → backend đá session → login lại → currentUser đổi → tính lại)
   const permissions = useMemo((): string[] => {
     try {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+      const token = typeof window !== 'undefined' ? getAccessToken() : null;
       if (!token) return [];
       const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
       return Array.isArray(payload.permissions) ? payload.permissions : [];
@@ -117,10 +118,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Load active user session from backend
   const refreshProfile = async () => {
     try {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+      let token = typeof window !== 'undefined' ? getAccessToken() : null;
       if (!token) {
-        setCurrentUser(null);
-        return;
+        // Không có token trong state → thử auto-login từ refresh cookie
+        try {
+          const res = await authService.autoLogin();
+          if (res && res.accessToken) {
+            setAccessToken(res.accessToken);
+            token = res.accessToken;
+          } else {
+            setCurrentUser(null);
+            return;
+          }
+        } catch {
+          setCurrentUser(null);
+          return;
+        }
       }
 
       const detailed = await employeeService.getMyDetailedProfile();
@@ -157,7 +170,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setCurrentUser(null);
       // ponytail: only drop the token on 401 — a 500 (e.g. profile query bug) must not log the user out
       if (err?.status === 401 && typeof window !== 'undefined') {
-        localStorage.removeItem('act_hrm_access_token');
+        setAccessToken(null);
         localStorage.removeItem('act_hrm_user_id');
       }
     }
@@ -167,9 +180,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const initAuth = async () => {
       setIsLoading(true);
       try {
-        const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+        await refreshProfile();
+        const token = typeof window !== 'undefined' ? getAccessToken() : null;
         if (token) {
-          await refreshProfile();
           const res = await employeeService.getEmployees({ size: 100 });
           if (res && res.content && res.content.length > 0) {
             setAllUsers(res.content);
@@ -190,7 +203,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await authService.login(email, password);
       if (res && res.accessToken) {
         if (typeof window !== 'undefined') {
-          localStorage.setItem('act_hrm_access_token', res.accessToken);
+          setAccessToken(res.accessToken);
         }
         await refreshProfile();
         try {
@@ -220,7 +233,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setCurrentUser(null);
       if (typeof window !== 'undefined') {
-        localStorage.removeItem('act_hrm_access_token');
+        setAccessToken(null);
         localStorage.removeItem('act_hrm_user_id');
         window.location.href = '/login';
       }

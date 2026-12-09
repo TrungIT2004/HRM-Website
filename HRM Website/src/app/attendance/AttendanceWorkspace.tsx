@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import { AttendanceRecord, AttendanceStatus } from '@/types';
 import { attendanceService } from '@/services/attendanceService';
 import MyOverviewTab from '@/components/attendance/MyOverviewTab';
@@ -37,7 +36,7 @@ export type AttendanceTab = 'overview' | 'daily' | 'schedule';
 // ponytail: workspace cá nhân — chỉ số liệu của chính mình, vào thẳng route con.
 export default function AttendanceWorkspace({ tab }: { tab: AttendanceTab }) {
   const { currentUser, isHR, isExecutive } = useAuth();
-  const { attendances } = useHRMData(); // ponytail: mock fallback khi API lỗi
+  const attendances: any[] = [];
 
   // ponytail: tab cố định theo route (/overview, /daily, /schedule, /summary, /requests)
   // ponytail: trang cá nhân chỉ xem của mình — scope cố định, không pill chuyển phạm vi

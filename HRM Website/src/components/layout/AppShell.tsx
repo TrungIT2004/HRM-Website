@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 import { useAuth } from '@/context/AuthContext';
-import { useNotifications } from '@/components/providers/NotificationProvider';
+import { getAccessToken } from '@/services/apiClient';
+import { useNotificationsWebSocket } from '@/hooks/useNotificationsWebSocket';
 import { useDocumentTitleBadge } from '@/hooks/useDocumentTitleBadge';
 import {
   LayoutDashboard,
@@ -24,15 +25,13 @@ export default function AppShell({ children, noSidebar = false, fullWidth = fals
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const pathname = usePathname();
   const { currentUser, isLoading } = useAuth();
-  const { unreadCount } = useNotifications();
-
-  // Document title badge for background tab notifications
+  const { unreadCount } = useNotificationsWebSocket();
   useDocumentTitleBadge(unreadCount);
 
-  // ponytail: redirect only when token is missing (old check on !currentUser bounced to /login during profile fetch, causing redirect loops)
+  // ponytail: redirect only when token is missing
   useEffect(() => {
     if (isLoading) return;
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+    const token = typeof window !== 'undefined' ? getAccessToken() : null;
     if (!token) {
       window.location.replace('/login');
     }

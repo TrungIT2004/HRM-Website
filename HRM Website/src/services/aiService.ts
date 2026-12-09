@@ -1,4 +1,4 @@
-import { apiClient, API_BASE_URL, ApiError } from './apiClient';
+import { apiClient, API_BASE_URL, ApiError, getAccessToken, setAccessToken } from './apiClient';
 
 export interface Citation {
   document_name: string;
@@ -82,7 +82,7 @@ export const aiService = {
     });
 
     const token = () => (typeof window !== 'undefined'
-      ? localStorage.getItem('act_hrm_access_token')
+      ? getAccessToken()
       : null);
 
     try {
@@ -94,7 +94,7 @@ export const aiService = {
         const refreshed = await apiClient.post<any>('/auth/auto-login').catch(() => null);
         const newToken = refreshed?.accessToken || refreshed?.token;
         if (newToken) {
-          localStorage.setItem('act_hrm_access_token', newToken);
+          setAccessToken(newToken);
           response = await post(newToken);
         }
       }

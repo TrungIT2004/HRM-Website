@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { getAccessToken } from '@/services/apiClient';
 import { 
   Lock, 
   Mail, 
@@ -91,7 +92,7 @@ export default function LoginPage() {
   const { login } = useAuth();
 
   useEffect(() => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+    const token = typeof window !== 'undefined' ? getAccessToken() : null;
     if (token) {
       router.replace('/home');
     }

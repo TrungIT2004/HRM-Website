@@ -127,7 +127,12 @@ export default function OvertimePage() {
     setPreviewLoading(true);
     overtimeService.previewOvertime(otDate, startTime, endTime)
       .then(res => { if (isMounted) setPreview(res); })
-      .catch(() => { if (isMounted) setPreview(null); })
+      .catch(err => {
+        if (isMounted) {
+          setPreview(null);
+          showToast('Không thể xem trước giờ làm thêm: ' + (err?.message || 'Lỗi kết nối'), 'error');
+        }
+      })
       .finally(() => { if (isMounted) setPreviewLoading(false); });
     return () => { isMounted = false; };
   }, [otDate, startTime, endTime]);
@@ -175,8 +180,26 @@ export default function OvertimePage() {
     e.preventDefault();
     if (!currentUser) return;
 
-    if (totalHours <= 0) {
-      showToast('Thời gian kết thúc phải sau thời gian bắt đầu!');
+    // Validate: không cho phép giờ bắt đầu trong quá khứ (nếu chọn hôm nay)
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    if (otDate === todayStr) {
+      const [sh, sm] = startTime.split(':').map(Number);
+      const startDateTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sh, sm);
+      if (startDateTime < now) {
+        showToast('Không thể đăng ký OT cho giờ đã trôi qua. Vui lòng chọn giờ sau giờ hiện tại.', 'error');
+        return;
+      }
+    }
+
+    // Validate: giờ kết thúc phải sau giờ bắt đầu (ít nhất 15 phút)
+    const [sh, sm] = startTime.split(':').map(Number);
+    const [eh, em] = endTime.split(':').map(Number);
+    const startMinutes = sh * 60 + sm;
+    const endMinutes = eh * 60 + em;
+    const diffMinutes = endMinutes <= startMinutes ? endMinutes + 24 * 60 - startMinutes : endMinutes - startMinutes;
+    if (diffMinutes < 15) {
+      showToast('Thời gian tăng ca phải ít nhất 15 phút.', 'error');
       return;
     }
 
@@ -193,7 +216,7 @@ export default function OvertimePage() {
       setReason('');
       fetchOvertimes();
     } catch (err: any) {
-      showToast(err?.response?.data?.msg || err?.message || 'Có lỗi xảy ra khi tạo đơn');
+      showToast(err?.response?.data?.msg || err?.message || 'Có lỗi xảy ra khi tạo đơn', 'error');
     } finally {
       setSubmitting(false);
     }

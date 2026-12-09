@@ -5,7 +5,6 @@ import Link from 'next/link';
 import AppShell from '@/components/layout/AppShell';
 import TodayStatusBadge from '@/components/TodayStatusBadge';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import { employeeService, CreateEmployeePayload } from '@/services/employeeService';
 import { organizationService, DepartmentDto, JobDto } from '@/services/organizationService';
 import { DEPARTMENTS } from '@/constants/departments';
@@ -27,7 +26,6 @@ import { DepartmentName, TodayAttendanceStatus, User } from '@/types';
 
 export default function EmployeeDirectoryPage() {
   const { allUsers, isHR, isExecutive, currentUser, can } = useAuth();
-  const { employeeDetails } = useHRMData();
 
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
 
@@ -510,6 +508,7 @@ export default function EmployeeDirectoryPage() {
                       type="password"
                       required
                       minLength={8}
+                      autoComplete="new-password"
                       value={newEmp.password}
                       onChange={e => setNewEmp({ ...newEmp, password: e.target.value })}
                       placeholder="••••••••"

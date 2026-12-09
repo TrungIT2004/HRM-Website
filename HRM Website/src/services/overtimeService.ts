@@ -67,34 +67,36 @@ export interface OvertimePreview {
   paidHours: number;
 }
 
+type OvertimeScope = 'my' | 'department' | 'company';
+
+function getOvertimesEndpoint(scope: OvertimeScope): string {
+  switch (scope) {
+    case 'my': return '/api/overtime/my-records';
+    case 'department': return '/api/overtime/approvals';
+    case 'company': return '/api/overtime/company';
+  }
+}
+
+function mapOvertimesResponse(res: PageResponse<any>): PageResponse<OvertimeRecord> {
+  if (res && Array.isArray(res.content)) {
+    res.content = res.content.map(mapOtItem);
+  }
+  return res;
+}
+
 export const overtimeService = {
-  getMyOvertimes: async (params: OvertimeFilterParams = {}): Promise<PageResponse<OvertimeRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/overtime/my-records${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapOtItem);
-    }
-    return res;
+  getOvertimes: async (scope: OvertimeScope, params: OvertimeFilterParams = {}): Promise<PageResponse<OvertimeRecord>> => {
+    const res = await apiClient.get<PageResponse<any>>(`${getOvertimesEndpoint(scope)}${buildQuery(params)}`);
+    return mapOvertimesResponse(res);
   },
 
-  getDepartmentOvertimes: async (params: OvertimeFilterParams = {}): Promise<PageResponse<OvertimeRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/overtime/approvals${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapOtItem);
-    }
-    return res;
-  },
-
-  getCompanyOvertimes: async (params: OvertimeFilterParams = {}): Promise<PageResponse<OvertimeRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/overtime/company${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapOtItem);
-    }
-    return res;
-  },
+  // Backward compatibility
+  getMyOvertimes: (params?: OvertimeFilterParams) => overtimeService.getOvertimes('my', params),
+  getDepartmentOvertimes: (params?: OvertimeFilterParams) => overtimeService.getOvertimes('department', params),
+  getCompanyOvertimes: (params?: OvertimeFilterParams) => overtimeService.getOvertimes('company', params),
 
   previewOvertime: async (date: string, startTime: string, endTime: string): Promise<OvertimePreview> => {
-    const qs = new URLSearchParams({ date, startTime, endTime });
-    return apiClient.get<OvertimePreview>(`/api/overtime/preview?${qs.toString()}`);
+    return apiClient.get<OvertimePreview>(`/api/overtime/preview${buildQuery({ date, startTime, endTime })}`);
   },
 
   createOvertime: async (data: CreateOvertimeRequest): Promise<OvertimeRecord> => {

@@ -474,7 +474,7 @@ export default function DocumentsPage() {
   useEffect(() => {
     if (!pdfBlobUrl || !pdfContainerRef.current) return;
     let cancelled = false;
-    pdfContainerRef.current.innerHTML = '';
+    pdfContainerRef.current.replaceChildren();
     (async () => {
       try {
         const pdfjsLib = await import('pdfjs-dist');
@@ -1521,14 +1521,14 @@ export default function DocumentsPage() {
                   // DOCX tài liệu AI: HTML từ mammoth
                   if ((type.includes('doc') || type.includes('word')) && isAiDoc && docxHtml) {
                     return (
-                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200" dangerouslySetInnerHTML={{ __html: docxHtml }} />
+                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200 document-preview" dangerouslySetInnerHTML={{ __html: docxHtml }} />
                     );
                   }
 
                   // DOCX mẫu đơn: HTML từ mammoth
                   if ((type.includes('doc') || type.includes('word')) && !isAiDoc && docxHtml) {
                     return (
-                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200" dangerouslySetInnerHTML={{ __html: docxHtml }} />
+                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200 document-preview" dangerouslySetInnerHTML={{ __html: docxHtml }} />
                     );
                   }
 

@@ -1,4 +1,4 @@
-import { apiClient } from './apiClient';
+import { apiClient, buildQuery } from './apiClient';
 import { Notification, NotificationPage, NotificationType } from '@/types';
 
 export interface NotificationFilters {
@@ -10,13 +10,7 @@ export interface NotificationFilters {
 
 export const notificationService = {
   async getNotifications(filters: NotificationFilters = {}): Promise<NotificationPage> {
-    const params = new URLSearchParams();
-    if (filters.page !== undefined) params.set('page', filters.page.toString());
-    if (filters.size !== undefined) params.set('size', filters.size.toString());
-    if (filters.type) params.set('type', filters.type);
-    if (filters.readStatus) params.set('readStatus', filters.readStatus);
-
-    return apiClient.get<NotificationPage>(`/api/notifications?${params.toString()}`);
+    return apiClient.get<NotificationPage>(`/api/notifications?${buildQuery(filters)}`);
   },
 
   async getUnreadCount(): Promise<{ count: number }> {
