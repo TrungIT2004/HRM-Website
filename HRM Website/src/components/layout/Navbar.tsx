@@ -3,21 +3,15 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import {
-  LogOut,
-  User as UserIcon,
   Clock,
   Menu,
-  Sparkles,
-  ShieldCheck,
-  Building2,
-  Settings as SettingsIcon,
   LayoutGrid
 } from 'lucide-react';
 
 import { attendanceService } from '@/services/attendanceService';
 import { NotificationBell } from '@/components/layout/NotificationBell';
+import { UserMenu } from '@/components/layout/UserMenu';
 
 interface NavbarProps {
   onToggleMobileMenu?: () => void;
@@ -26,8 +20,8 @@ interface NavbarProps {
 
 export default function Navbar({ onToggleMobileMenu, showMenuButton = true }: NavbarProps) {
   const { currentUser, roleLevel, isAdmin, logout } = useAuth();
-  const { attendances, isLoadingData } = useHRMData();
-  const [showUserMenu, setShowUserMenu] = useState(false);
+  const attendances: any[] = [];
+  const isLoadingData = false;
   const [isPunching, setIsPunching] = useState(false);
 
   const todayStr = new Date().toISOString().split('T')[0];
@@ -60,6 +54,40 @@ export default function Navbar({ onToggleMobileMenu, showMenuButton = true }: Na
       setIsPunching(false);
     }
   };
+
+  const navbarMenuItems = (
+    <>
+      <Link
+        href="/security/password"
+        onClick={() => {}}
+        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
+      >
+        <svg className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        Cài đặt
+      </Link>
+      <Link
+        href="/attendance/daily"
+        onClick={() => {}}
+        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
+      >
+        <Clock className="h-4 w-4 text-slate-400" />
+        Lịch sử chấm công
+      </Link>
+      <Link
+        href="/chat"
+        onClick={() => {}}
+        className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
+      >
+        <svg className="h-4 w-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        Hỏi đáp Quy chế với AI
+      </Link>
+    </>
+  );
 
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between px-4 sm:px-6 glass-nav shadow-xs">
@@ -132,75 +160,12 @@ export default function Navbar({ onToggleMobileMenu, showMenuButton = true }: Na
 
         {/* User Dropdown */}
         {currentUser && (
-          <div className="relative">
-            <button
-              onClick={() => setShowUserMenu(!showUserMenu)}
-              className="flex items-center gap-2 rounded-xl p-1 hover:bg-slate-100 transition cursor-pointer"
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-800 font-bold text-sm ring-1 ring-blue-500/20">
-                {currentUser.lastName?.[0] || currentUser.fullName?.[0] || 'U'}
-              </div>
-              <div className="hidden text-left md:block leading-tight">
-                <div className="text-xs font-bold text-slate-900 max-w-[130px] truncate">{currentUser.fullName}</div>
-                <div className="text-[11px] text-slate-500 max-w-[130px] truncate">{currentUser.job}</div>
-              </div>
-            </button>
-
-            {showUserMenu && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white p-2.5 shadow-xl ring-1 ring-black/5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-3 py-2.5 border-b border-slate-100">
-                  <p className="text-sm font-bold text-slate-900 truncate">{currentUser.fullName}</p>
-                  <p className="text-xs text-slate-500 truncate">{currentUser.email}</p>
-                  <div className="mt-2 flex items-center justify-between">
-                    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold border ${currentRoleBadge.color}`}>
-                      {currentRoleBadge.label}
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-400">{currentUser.employeeCode}</span>
-                  </div>
-                </div>
-
-                <div className="py-1.5 space-y-0.5">
-                  <Link
-                    href="/security/password"
-                    onClick={() => setShowUserMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
-                  >
-                    <SettingsIcon className="h-4 w-4 text-slate-400" />
-                    Cài đặt
-                  </Link>
-                  <Link
-                    href="/attendance/daily"
-                    onClick={() => setShowUserMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
-                  >
-                    <Clock className="h-4 w-4 text-slate-400" />
-                    Lịch sử chấm công
-                  </Link>
-                  <Link
-                    href="/chat"
-                    onClick={() => setShowUserMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-xl transition"
-                  >
-                    <Sparkles className="h-4 w-4 text-purple-500" />
-                    Hỏi đáp Quy chế với AI
-                  </Link>
-                </div>
-
-                <div className="pt-1.5 border-t border-slate-100">
-                  <button
-                    onClick={() => {
-                      setShowUserMenu(false);
-                      logout();
-                    }}
-                    className="flex w-full items-center gap-2.5 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    Đăng xuất khỏi hệ thống
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+          <UserMenu
+            currentUser={currentUser}
+            onLogout={logout}
+            menuItems={navbarMenuItems}
+            theme="light"
+          />
         )}
       </div>
     </header>

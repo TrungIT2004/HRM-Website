@@ -1,4 +1,4 @@
-import { apiClient } from './apiClient';
+import { apiClient, setAccessToken } from './apiClient';
 import { User } from '@/types';
 
 export interface LoginResponse {
@@ -23,6 +23,9 @@ const dispatchLogout = () => {
 export const authService = {
   login: async (email: string, password = 'test@123'): Promise<LoginResponse> => {
     const response = await apiClient.post<LoginResponse>('/auth/login', { email, password });
+    if (response && response.accessToken && typeof window !== 'undefined') {
+      setAccessToken(response.accessToken);
+    }
     dispatchTokenChanged();
     return response;
   },

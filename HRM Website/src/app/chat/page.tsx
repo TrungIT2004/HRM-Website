@@ -137,7 +137,7 @@ export default function ChatPage() {
     try {
       const res = await aiService.getConversations();
       if (res?.conversations) {
-        const sorted = [...res.conversations].sort((a, b) => (b.is_pinned ? 1 : 0) - (a.is_pinned ? 1 : 0));
+        const sorted = res.conversations.toSorted((a, b) => (b.is_pinned ? 1 : 0) - (a.is_pinned ? 1 : 0));
         setConversations(sorted);
       }
     } catch {
@@ -458,7 +458,7 @@ export default function ChatPage() {
                           value={editingTitle}
                           onChange={(e) => setEditingTitle(e.target.value)}
                           onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleSaveRename(c.id);
+                            if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.nativeEvent.keyCode !== 229) handleSaveRename(c.id);
                             if (e.key === 'Escape') setEditingConvId(null);
                           }}
                           autoFocus

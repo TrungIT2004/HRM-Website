@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -414,6 +414,25 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
     </div>
   );
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === dialogRef.current) {
+      onClose?.();
+    }
+  };
+
   return (
     <>
       {/* Desktop Persistent Sidebar */}
@@ -421,19 +440,34 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
         {content}
       </aside>
 
-      {/* Mobile Drawer (Slide-Over with Backdrop) */}
+      {/* Mobile Drawer — native <dialog popover> handles backdrop + focus trap */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
+        <dialog
+          ref={dialogRef}
+          popover="manual"
+          className="fixed inset-0 md:hidden flex z-50"
+          onClick={handleBackdropClick}
+        >
           {/* Backdrop overlay */}
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity animate-in fade-in"
-            onClick={onClose}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"
+            onClick={handleBackdropClick}
           />
           {/* Drawer content */}
           <div className="relative flex-1 flex flex-col max-w-xs w-full bg-white animate-in slide-in-from-left duration-200 shadow-2xl">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-100">
+              <span className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">{activeModuleTitle}</span>
+              <button
+                onClick={() => onClose?.()}
+                className="p-1 text-slate-400 hover:bg-slate-100 rounded-md transition cursor-pointer"
+                aria-label="Đóng menu"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
             {content}
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

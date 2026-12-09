@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import { PayrollRecord } from '@/types';
 import { payrollService } from '@/services/payrollService';
 import { DEPARTMENTS } from '@/constants/departments';
@@ -30,7 +29,7 @@ import {
 
 export default function PayrollPage() {
   const { currentUser, isExecutive, isAccounting, isChiefAccountant, isHR, can, isLoading: isAuthLoading } = useAuth();
-  const { payrolls } = useHRMData(); // ponytail: fallback khi API lỗi
+  const payrolls: any[] = [];
 
   const [activeTab, setActiveTab] = useState<'my' | 'company'>('my');
   // Kỳ lương (tháng/năm) là biến toàn cục dùng chung cho cả 2 tab + bộ lọc bảng lương.
@@ -140,7 +139,7 @@ export default function PayrollPage() {
   // Nếu danh sách lớn hơn 1 trang thì chuyển sort xuống tầng DB (ORDER BY user_id = me DESC).
   const companyRows = useMemo(() => {
     if (!selfId) return companyPayrolls;
-    return [...companyPayrolls].sort((a, b) => Number(isSelf(b.userId)) - Number(isSelf(a.userId)));
+    return companyPayrolls.toSorted((a, b) => Number(isSelf(b.userId)) - Number(isSelf(a.userId)));
   }, [companyPayrolls, selfId]);
 
   // Chỉ dòng DRAFT mới tính lại được; APPROVED/PAID đã khoá số liệu.

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import AppShell from '@/components/layout/AppShell';
 import TodayStatusBadge from '@/components/TodayStatusBadge';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import { EmployeeDetailed, TodayAttendanceStatus } from '@/types';
 import { employeeService } from '@/services/employeeService';
 import { formatDateVN } from '@/utils/format';
@@ -55,7 +54,6 @@ export default function EmployeeDetailPage({
   const userId = userIdOverride || resolvedParams.id;
 
   const { isHR, isExecutive, currentUser, can } = useAuth();
-  const { employeeDetails } = useHRMData();
 
   const [activeTab, setActiveTab] = useState<'basic' | 'legal' | 'contract' | 'salary' | 'assignment'>('basic');
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -188,7 +186,7 @@ export default function EmployeeDetailPage({
   }, [userId]);
 
   // Retrieve target employee
-  const employee: EmployeeDetailed | null = liveEmployee || employeeDetails[userId] || null;
+  const employee: EmployeeDetailed | null = liveEmployee || null;
 
   // Form states for modal editing (Must be declared before any conditional return)
   const [formData, setFormData] = useState({
@@ -866,7 +864,7 @@ export default function EmployeeDetailPage({
                 ];
 
             // Ensure 7 days sorted Monday (1) to Sunday (7)
-            const sortedSchedules = [...rawSchedules].sort((a, b) => a.dayOfWeek - b.dayOfWeek);
+            const sortedSchedules = rawSchedules.toSorted((a, b) => a.dayOfWeek - b.dayOfWeek);
 
             const calcHours = (start?: string, end?: string): number => {
               if (!start || !end) return 0;

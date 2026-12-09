@@ -12,17 +12,13 @@
   },
   "dependencies": {
     "@stomp/stompjs": "^7.5.0",
-    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "lucide-react": "^1.39.0",
-    "mammoth": "^1.13.0",
-    "next": "16.3.4",
+    "next": "^16.5.0",
     "pdfjs-dist": "^6.5.438",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "sockjs-client": "^1.6.1",
-    "tailwind-merge": "^3.6.0",
-    "xlsx": "^0.18.5"
+    "sockjs-client": "^1.6.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -34,14 +30,13 @@
     "@types/react-dom": "^19",
     "@types/sockjs-client": "^1.5.4",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/ui": "^2.0.0",
+    "@vitest/ui": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "jsdom": "^24.0.0",
-    "pg": "^8.23.0",
-    "playwright-core": "^1.63.0",
+
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^2.0.0"
+    "vitest": "^3.2.7"
   }
 }

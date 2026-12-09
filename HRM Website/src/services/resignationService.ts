@@ -1,4 +1,4 @@
-import { apiClient, PageResponse } from './apiClient';
+import { apiClient, buildQuery, PageResponse } from './apiClient';
 
 export interface ResignationResponse {
   resignationId: string;
@@ -45,28 +45,15 @@ export const resignationService = {
   },
 
   getMyRequests: async (params: { page?: number; size?: number } = {}): Promise<PageResponse<ResignationResponse>> => {
-    const q = new URLSearchParams();
-    if (params.page !== undefined) q.append('page', String(params.page));
-    if (params.size !== undefined) q.append('size', String(params.size));
-    const qs = q.toString() ? `?${q.toString()}` : '';
-    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/my-requests${qs}`);
+    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/my-requests${buildQuery(params)}`);
   },
 
   getApprovals: async (params: { page?: number; size?: number } = {}): Promise<PageResponse<ResignationResponse>> => {
-    const q = new URLSearchParams();
-    if (params.page !== undefined) q.append('page', String(params.page));
-    if (params.size !== undefined) q.append('size', String(params.size));
-    const qs = q.toString() ? `?${q.toString()}` : '';
-    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/approvals${qs}`);
+    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/approvals${buildQuery(params)}`);
   },
 
   getCompanyRequests: async (params: { status?: string; page?: number; size?: number } = {}): Promise<PageResponse<ResignationResponse>> => {
-    const q = new URLSearchParams();
-    if (params.status && params.status !== 'ALL') q.append('status', params.status);
-    if (params.page !== undefined) q.append('page', String(params.page));
-    if (params.size !== undefined) q.append('size', String(params.size));
-    const qs = q.toString() ? `?${q.toString()}` : '';
-    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/company${qs}`);
+    return apiClient.get<PageResponse<ResignationResponse>>(`/api/resignations/company${buildQuery(params)}`);
   },
 
   transferResignation: async (payload: TransferResignationPayload): Promise<ResignationResponse> => {

@@ -18,18 +18,25 @@ export interface CreateLeaveRequest {
   paidLeaveDays?: number;
 }
 
+type LeaveScope = 'my' | 'department' | 'company';
+
+function getLeavesEndpoint(scope: LeaveScope): string {
+  switch (scope) {
+    case 'my': return '/api/leave/my-requests';
+    case 'department': return '/api/leave/approvals';
+    case 'company': return '/api/leave/company';
+  }
+}
+
 export const leaveService = {
-  getMyLeaves: async (params: LeaveFilterParams = {}): Promise<PageResponse<LeaveRequest>> => {
-    return apiClient.get<PageResponse<LeaveRequest>>(`/api/leave/my-requests${buildQuery(params)}`);
+  getLeaves: async (scope: LeaveScope, params: LeaveFilterParams = {}): Promise<PageResponse<LeaveRequest>> => {
+    return apiClient.get<PageResponse<LeaveRequest>>(`${getLeavesEndpoint(scope)}${buildQuery(params)}`);
   },
 
-  getDepartmentLeaves: async (params: LeaveFilterParams = {}): Promise<PageResponse<LeaveRequest>> => {
-    return apiClient.get<PageResponse<LeaveRequest>>(`/api/leave/approvals${buildQuery(params)}`);
-  },
-
-  getCompanyLeaves: async (params: LeaveFilterParams = {}): Promise<PageResponse<LeaveRequest>> => {
-    return apiClient.get<PageResponse<LeaveRequest>>(`/api/leave/company${buildQuery(params)}`);
-  },
+  // Backward compatibility
+  getMyLeaves: (params?: LeaveFilterParams) => leaveService.getLeaves('my', params),
+  getDepartmentLeaves: (params?: LeaveFilterParams) => leaveService.getLeaves('department', params),
+  getCompanyLeaves: (params?: LeaveFilterParams) => leaveService.getLeaves('company', params),
 
   previewLeave: async (fromDate: string, toDate: string): Promise<any> => {
     return apiClient.get<any>(`/api/leave/preview?fromDate=${fromDate}&toDate=${toDate}`);

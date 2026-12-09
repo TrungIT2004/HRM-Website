@@ -1,4 +1,4 @@
-import { apiClient, PageResponse } from './apiClient';
+import { apiClient, PageResponse, buildQuery as sharedBuildQuery } from './apiClient';
 import { PayrollRecord } from '@/types';
 
 export interface PayrollFilterParams {
@@ -11,21 +11,11 @@ export interface PayrollFilterParams {
 }
 
 function buildQuery(params: Record<string, any>): string {
-  const q = new URLSearchParams();
-  Object.entries(params).forEach(([key, val]) => {
-    // Backend bind @ModelAttribute theo TÊN FIELD của DTO (periodMonth/periodYear).
-    // Gửi month/year sẽ bị Spring bỏ qua âm thầm → filter null → trả về mọi tháng.
-    const name = key === 'month' ? 'periodMonth' : key === 'year' ? 'periodYear' : key;
-    if (val !== undefined && val !== null && val !== '' && val !== 'ALL') {
-      if (Array.isArray(val)) {
-        val.forEach(v => q.append(name, String(v)));
-      } else {
-        q.append(name, String(val));
-      }
-    }
-  });
-  const qs = q.toString();
-  return qs ? `?${qs}` : '';
+  const mapped: Record<string, any> = {};
+  for (const [k, v] of Object.entries(params)) {
+    mapped[k === 'month' ? 'periodMonth' : k === 'year' ? 'periodYear' : k] = v;
+  }
+  return sharedBuildQuery(mapped);
 }
 
 function mapPayrollItem(item: any): PayrollRecord {
@@ -61,26 +51,39 @@ function mapPayrollItem(item: any): PayrollRecord {
   };
 }
 
-export const payrollService = {
-  getMyPayrolls: async (params: PayrollFilterParams = {}): Promise<PageResponse<PayrollRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/payrolls/me${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
+type PayrollScope = 'my' | 'company';
+
+function getPayrollsEndpoint(scope: PayrollScope): string {
+  switch (scope) {
+    case 'my': return '/api/payrolls/me';
+    case 'company': return '/api/payrolls/company';
+  }
+}
+
+function mapPayrollsResponse(res: PageResponse<any>, scope: PayrollScope): PageResponse<PayrollRecord> {
+  if (res && Array.isArray(res.content)) {
+    if (scope === 'my') {
       const myId = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_user_id') : undefined;
       res.content = res.content.map(p => ({
         ...mapPayrollItem(p),
         userId: p.userId || myId || ''
       }));
-    }
-    return res;
-  },
-
-  getCompanyPayrolls: async (params: PayrollFilterParams = {}): Promise<PageResponse<PayrollRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/payrolls/company${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
+    } else {
       res.content = res.content.map(mapPayrollItem);
     }
-    return res;
+  }
+  return res;
+}
+
+export const payrollService = {
+  getPayrolls: async (scope: PayrollScope, params: PayrollFilterParams = {}): Promise<PageResponse<PayrollRecord>> => {
+    const res = await apiClient.get<PageResponse<any>>(`${getPayrollsEndpoint(scope)}${buildQuery(params)}`);
+    return mapPayrollsResponse(res, scope);
   },
+
+  // Backward compatibility
+  getMyPayrolls: (params?: PayrollFilterParams) => payrollService.getPayrolls('my', params),
+  getCompanyPayrolls: (params?: PayrollFilterParams) => payrollService.getPayrolls('company', params),
 
   /**
    * filter: bộ lọc đang xem. userIds: vùng đang tick trên bảng (ưu tiên hơn filter).

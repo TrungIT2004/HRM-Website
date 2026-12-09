@@ -44,6 +44,49 @@ export class ApiError extends Error {
 
 let isRefreshing = false;
 let refreshSubscribers: ((token: string) => void)[] = [];
+let accessToken: string | null = null;
+
+const TOKEN_KEY = 'act_hrm_access_token';
+
+function loadTokenFromStorage(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveTokenToStorage(token: string | null) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+// Initialize from localStorage on module load
+if (typeof window !== 'undefined') {
+  accessToken = loadTokenFromStorage();
+}
+
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
+export function setAccessToken(token: string | null) {
+  accessToken = token;
+  saveTokenToStorage(token);
+  if (typeof window !== 'undefined') {
+    if (token) {
+      window.dispatchEvent(new CustomEvent('act-hrm:token-changed'));
+    } else {
+      window.dispatchEvent(new CustomEvent('act-hrm:logout'));
+    }
+  }
+}
 
 function subscribeTokenRefresh(cb: (token: string) => void) {
   refreshSubscribers.push(cb);
@@ -59,7 +102,7 @@ export async function request<T = any>(
   options: RequestInit = {}
 ): Promise<T> {
   const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
-  const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+  const token = getAccessToken();
 
   const headers = new Headers(options.headers || {});
   if (token && !headers.has('Authorization')) {
@@ -96,7 +139,7 @@ export async function request<T = any>(
           const refreshData = await refreshRes.json();
           const newToken = refreshData.accessToken || refreshData.token;
           if (newToken && typeof window !== 'undefined') {
-            localStorage.setItem('act_hrm_access_token', newToken);
+            setAccessToken(newToken);
             isRefreshing = false;
             onRefreshed(newToken);
             headers.set('Authorization', `Bearer ${newToken}`);
@@ -110,8 +153,7 @@ export async function request<T = any>(
       }
 
       if (typeof window !== 'undefined') {
-        localStorage.removeItem('act_hrm_access_token');
-        localStorage.removeItem('act_hrm_user_id');
+        setAccessToken(null);
         if (window.location.pathname !== '/login') {
           window.location.replace('/login');
         }
@@ -196,7 +238,7 @@ export const apiClient = {
     }),
 
   fetchBlob: async (endpoint: string): Promise<Blob> => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+    const token = getAccessToken();
     const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
     const headers = new Headers();
     if (token) headers.set('Authorization', `Bearer ${token}`);
@@ -209,28 +251,11 @@ export const apiClient = {
   },
 
   downloadBlob: async (endpoint: string, defaultFilename = 'download.xlsx') => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
-    const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
-    const headers = new Headers();
-    if (token) headers.set('Authorization', `Bearer ${token}`);
-
-    const res = await fetch(url, { headers, credentials: 'include' });
-    if (!res.ok) {
-      throw new Error(`Tải file thất bại (Mã lỗi ${res.status})`);
-    }
-
-    const blob = await res.blob();
-    const disposition = res.headers.get('content-disposition');
-    let filename = defaultFilename;
-    if (disposition && disposition.includes('filename=')) {
-      const match = disposition.match(/filename=['"]?([^'";]+)['"]?/);
-      if (match && match[1]) filename = match[1];
-    }
-
+    const blob = await apiClient.fetchBlob(endpoint);
     const downloadUrl = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = downloadUrl;
-    a.download = filename;
+    a.download = defaultFilename;
     document.body.appendChild(a);
     a.click();
     a.remove();

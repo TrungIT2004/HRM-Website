@@ -63,34 +63,56 @@ function mapTimesheetItem(item: any): MonthlyTimesheetSummary {
   };
 }
 
-export const attendanceService = {
-  getMyAttendances: async (params: AttendanceFilterParams = {}): Promise<PageResponse<AttendanceRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/my-attendances${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
+type AttendanceScope = 'my' | 'department' | 'company';
+
+function getAttendancesEndpoint(scope: AttendanceScope): string {
+  switch (scope) {
+    case 'my': return '/api/attendances/my-attendances';
+    case 'department': return '/api/attendances/department';
+    case 'company': return '/api/attendances/company';
+  }
+}
+
+function mapAttendanceResponse(res: PageResponse<any>, scope: AttendanceScope): PageResponse<AttendanceRecord> {
+  if (res && Array.isArray(res.content)) {
+    if (scope === 'my') {
       const myId = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_user_id') : undefined;
       res.content = res.content.map((item: any) => ({
         ...mapAttendanceItem(item),
         userId: item.userId || myId || ''
       }));
-    }
-    return res;
-  },
-
-  getDepartmentAttendances: async (params: AttendanceFilterParams = {}): Promise<PageResponse<AttendanceRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/department${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
+    } else {
       res.content = res.content.map(mapAttendanceItem);
     }
-    return res;
+  }
+  return res;
+}
+
+function getMonthlySummaryEndpoint(scope: AttendanceScope): string {
+  switch (scope) {
+    case 'my': return '/api/attendances/summary/me';
+    case 'department': return '/api/attendances/summary/department';
+    case 'company': return '/api/attendances/summary/company';
+  }
+}
+
+function mapMonthlySummaryResponse(res: PageResponse<any>): PageResponse<MonthlyTimesheetSummary> {
+  if (res && Array.isArray(res.content)) {
+    res.content = res.content.map(mapTimesheetItem);
+  }
+  return res;
+}
+
+export const attendanceService = {
+  getAttendances: async (scope: AttendanceScope, params: AttendanceFilterParams = {}): Promise<PageResponse<AttendanceRecord>> => {
+    const res = await apiClient.get<PageResponse<any>>(`${getAttendancesEndpoint(scope)}${buildQuery(params)}`);
+    return mapAttendanceResponse(res, scope);
   },
 
-  getCompanyAttendances: async (params: AttendanceFilterParams = {}): Promise<PageResponse<AttendanceRecord>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/company${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapAttendanceItem);
-    }
-    return res;
-  },
+  // Backward compatibility
+  getMyAttendances: (params?: AttendanceFilterParams) => attendanceService.getAttendances('my', params),
+  getDepartmentAttendances: (params?: AttendanceFilterParams) => attendanceService.getAttendances('department', params),
+  getCompanyAttendances: (params?: AttendanceFilterParams) => attendanceService.getAttendances('company', params),
 
   checkAttendance: async (userId: string): Promise<{ action: string; msg: string }> => {
     return apiClient.put<{ action: string; msg: string }>(`/api/attendances/${userId}`);
@@ -115,29 +137,15 @@ export const attendanceService = {
   },
 
   // Monthly Timesheets
-  getMyMonthlySummary: async (params: TimesheetFilterParams = {}): Promise<PageResponse<MonthlyTimesheetSummary>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/summary/me${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapTimesheetItem);
-    }
-    return res;
+  getMonthlySummary: async (scope: AttendanceScope, params: TimesheetFilterParams = {}): Promise<PageResponse<MonthlyTimesheetSummary>> => {
+    const res = await apiClient.get<PageResponse<any>>(`${getMonthlySummaryEndpoint(scope)}${buildQuery(params)}`);
+    return mapMonthlySummaryResponse(res);
   },
 
-  getDepartmentMonthlySummary: async (params: TimesheetFilterParams = {}): Promise<PageResponse<MonthlyTimesheetSummary>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/summary/department${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapTimesheetItem);
-    }
-    return res;
-  },
-
-  getCompanyMonthlySummary: async (params: TimesheetFilterParams = {}): Promise<PageResponse<MonthlyTimesheetSummary>> => {
-    const res = await apiClient.get<PageResponse<any>>(`/api/attendances/summary/company${buildQuery(params)}`);
-    if (res && Array.isArray(res.content)) {
-      res.content = res.content.map(mapTimesheetItem);
-    }
-    return res;
-  },
+  // Backward compatibility
+  getMyMonthlySummary: (params?: TimesheetFilterParams) => attendanceService.getMonthlySummary('my', params),
+  getDepartmentMonthlySummary: (params?: TimesheetFilterParams) => attendanceService.getMonthlySummary('department', params),
+  getCompanyMonthlySummary: (params?: TimesheetFilterParams) => attendanceService.getMonthlySummary('company', params),
 
   generateMonthlySummary: async (month: number, year: number) => {
     return apiClient.post(`/api/attendances/summary/generate?month=${month}&year=${year}`);
@@ -149,9 +157,7 @@ export const attendanceService = {
 
   /** userIds rỗng = chốt cả tháng; có giá trị = chỉ chốt nhóm nhân viên đang tick trên bảng. */
   lockMonthlySummary: async (month: number, year: number, userIds: string[] = []) => {
-    const qs = new URLSearchParams({ month: String(month), year: String(year) });
-    userIds.forEach(id => qs.append('userIds', id));
-    return apiClient.put(`/api/attendances/summary/lock?${qs.toString()}`);
+    return apiClient.put(`/api/attendances/summary/lock?${buildQuery({ month, year, userIds })}`);
   },
 
   exportMyMonthlySummary: async (params: TimesheetFilterParams = {}) => {

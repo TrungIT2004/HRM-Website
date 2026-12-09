@@ -262,7 +262,7 @@ export default function AdminWorkspace({ tab }: { tab: AdminTab }) {
 
   // ponytail: disable Lưu khi chưa đổi gì — mỗi lần lưu backend đá văng sessions của người ta
   const permDirty =
-    JSON.stringify([...permChecked].sort()) !== JSON.stringify(permGrants.map(g => g.key).sort());
+    JSON.stringify(permChecked.toSorted()) !== JSON.stringify(permGrants.map(g => g.key).sort());
 
   const handleSavePermissions = async () => {
     if (!permSelected || !permDirty) return;

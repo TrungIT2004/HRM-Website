@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/context/AuthContext';
-import { useHRMData } from '@/context/HRMDataContext';
 import { AttendanceRecord, AttendanceStatus, MonthlyTimesheetSummary } from '@/types';
 import { attendanceService } from '@/services/attendanceService';
 import Link from 'next/link';
@@ -44,7 +43,7 @@ export type ManageTab = 'overview' | 'daily' | 'summary' | 'requests';
 export default function ManageWorkspace({ tab }: { tab: ManageTab }) {
   const router = useRouter();
   const { currentUser, isHR, isManager, isExecutive, can, isLoading: isAuthLoading } = useAuth();
-  const { attendances } = useHRMData(); // ponytail: mock fallback khi API lỗi
+  const attendances: any[] = [];
 
   // ponytail: scope suy từ quyền — HR/BGĐ/grant-ALL xem công ty; trưởng phòng/grant-DEPT xem phòng ban.
   // Có cả 2 (vd Trưởng phòng HR) → tabs Công ty / Phòng ban ở đầu trang. Không có pill nào khác.
