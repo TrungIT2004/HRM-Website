@@ -12,6 +12,7 @@ import com.minhtrung.hrm.attendance.dtos.requests.StaffTimesheetFilterRequest;
 import com.minhtrung.hrm.attendance.dtos.response.CompanyMonthlyTimesheetResponse;
 import com.minhtrung.hrm.attendance.dtos.response.AttendanceOverviewResponse;
 import com.minhtrung.hrm.attendance.services.AttendanceOverviewService;
+import com.minhtrung.hrm.attendance.services.R2PhotoService;
 import com.minhtrung.hrm.attendance.dtos.response.HrAttendanceResponse;
 import com.minhtrung.hrm.attendance.dtos.response.ManagerAttendanceResponse;
 import com.minhtrung.hrm.attendance.dtos.response.StaffAttendanceResponse;
@@ -54,10 +55,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class AttendanceController {
     private final AttendanceService attendanceService;
     private final AttendanceOverviewService overviewService;
+    private final R2PhotoService r2PhotoService;
 
-    public AttendanceController(AttendanceService attendanceService, AttendanceOverviewService overviewService) {
+    public AttendanceController(AttendanceService attendanceService, AttendanceOverviewService overviewService, R2PhotoService r2PhotoService) {
         this.attendanceService = attendanceService;
         this.overviewService = overviewService;
+        this.r2PhotoService = r2PhotoService;
     }
 
     private UserRole getCurrentUserRole() {
@@ -110,6 +113,19 @@ public class AttendanceController {
         return ResponseEntity.status(200).body(Map.of(
             "action", action,
             "msg", "Check attendance completed"));
+    }
+
+    // Lay presigned URL de may cham cong PUT anh len R2 (khong can Secret Key tren thiet bi canh)
+    @PutMapping("/{userId}/photo/presigned")
+    public ResponseEntity<Map<String, String>> getPhotoUploadPresignedUrl(
+            @PathVariable UUID userId,
+            @RequestParam String object_key) {
+        String presignedUrl = r2PhotoService.generatePresignedPutUrl(object_key);
+        return ResponseEntity.ok(Map.of(
+            "url", presignedUrl,
+            "objectKey", object_key,
+            "method", "PUT"
+        ));
     }
     
     @PutMapping("/edit/{attendanceId}")
