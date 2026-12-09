@@ -30,6 +30,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.minhtrung.hrm.ai.configs.AiClientConfig;
 import com.minhtrung.hrm.ai.dtos.responses.ChatQueryResponse;
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
+import com.minhtrung.hrm.employees.enums.DepartmentName;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -52,6 +53,18 @@ public class AiServiceClient {
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Internal-Secret", aiConfig.getInternalSecret());
         return headers;
+    }
+
+    /**
+     * PBAC: AI DB lưu allowed_departments bằng tên chuẩn enum ("Information Technology"),
+     * còn JWT/DB dùng tên ngắn ("IT") -> phải chuẩn hóa thì phép giao mảng mới khớp.
+     */
+    static String normalizeDept(String dept) {
+        if (dept == null || dept.isBlank()) {
+            return "ALL";
+        }
+        String normalized = DepartmentName.fromString(dept.trim());
+        return normalized != null ? normalized : dept.trim();
     }
 
     /**
@@ -78,9 +91,7 @@ public class AiServiceClient {
         String currentJob = (currentUser != null && currentUser.getJob() != null && !currentUser.getJob().isBlank())
                 ? currentUser.getJob().trim()
                 : "ALL";
-        String currentDept = (currentUser != null && currentUser.getDepartment() != null && !currentUser.getDepartment().isBlank())
-                ? currentUser.getDepartment().trim()
-                : "ALL";
+        String currentDept = normalizeDept(currentUser != null ? currentUser.getDepartment() : null);
 
         List<String> userJobs = List.of(currentJob, "ALL");
         requestBody.put("user_jobs", userJobs);
@@ -135,9 +146,7 @@ public class AiServiceClient {
         String currentStreamJob = (currentUser != null && currentUser.getJob() != null && !currentUser.getJob().isBlank())
                 ? currentUser.getJob().trim()
                 : "ALL";
-        String currentStreamDept = (currentUser != null && currentUser.getDepartment() != null && !currentUser.getDepartment().isBlank())
-                ? currentUser.getDepartment().trim()
-                : "ALL";
+        String currentStreamDept = normalizeDept(currentUser != null ? currentUser.getDepartment() : null);
 
         List<String> streamUserJobs = List.of(currentStreamJob, "ALL");
         requestBody.put("user_jobs", streamUserJobs);
