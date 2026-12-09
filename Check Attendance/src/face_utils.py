@@ -1,0 +1,353 @@
+"""Shared face preprocessing, detection, and embedding utilities for Check Attendance."""
+import os
+import json
+import cv2
+import numpy as np
+from pathlib import Path
+from deepface import DeepFace
+
+# Load environment variables from .env file
+try:
+    from dotenv import load_dotenv
+    _env_path = Path(__file__).resolve().parent.parent / ".env"
+    if _env_path.exists():
+        load_dotenv(_env_path)
+except ImportError:
+    # Fallback: manual parsing (for environments without python-dotenv)
+    _env_path = Path(__file__).resolve().parent.parent / ".env"
+    if _env_path.exists():
+        for _line in _env_path.read_text(encoding="utf-8").splitlines():
+            _line = _line.strip()
+            if not _line or _line.startswith("#") or "=" not in _line:
+                continue
+            _key, _, _value = _line.partition("=")
+            os.environ.setdefault(_key.strip(), _value.strip().strip('"').strip("'"))
+
+# === PATHS ===
+BASE_DIR = Path(__file__).parent
+CASCADES_DIR = BASE_DIR / "cascades"
+AUDIO_DIR = BASE_DIR / "audios"
+PHOTO_DIR = BASE_DIR / "attendance_photos"
+FACE_DIR = BASE_DIR / "faces"
+
+# === MODEL PATHS ===
+YUNET_MODEL_PATH = CASCADES_DIR / "face_detection_yunet_2023mar.onnx"
+ANTI_SPOOF_MODEL_PATH = CASCADES_DIR / "anti_spoof.onnx"  # FP32 model
+
+# === DEEPFACE CONFIG ===
+DEEPFACE_MODEL = "ArcFace"
+DEEPFACE_DETECTOR = "yunet"
+DETECTOR_BACKEND = "skip"  # face already detected by YuNet
+
+# Single source of truth for bbox expansion (matches prepare_data.py training pipeline)
+BBOX_EXPANSION_FACTOR = 1.5
+
+# Recognition threshold (cosine distance) used by recognize_face_aggregated
+RECOGNITION_THRESHOLD = 0.27
+
+# === DB CONFIG ===
+DB_CONFIG = {
+    "host": os.getenv("DB_HOST", "localhost"),
+    "database": os.getenv("DB_NAME", "hrm"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD", ""),
+}
+
+# === RECOGNITION CONFIG ===
+RECOGNITION_THRESHOLD = 0.27
+
+# === ANTI-SPOOFING CONFIG ===
+ANTI_SPOOFING_ENABLED = os.getenv("ANTI_SPOOF_ENABLED", "true").lower() == "true"
+ANTI_SPOOF_THRESHOLD = float(os.getenv("ANTI_SPOOF_THRESHOLD", "0.5"))
+SPOOF_CONSECUTIVE_FRAMES = int(os.getenv("SPOOF_CONSECUTIVE_FRAMES", "3"))
+
+# === AGGREGATION CONFIG ===
+NUM_FRAMES_AGGREGATE = int(os.getenv("NUM_FRAMES_AGGREGATE", "5"))
+MIN_VALID_FRAMES = int(os.getenv("MIN_VALID_FRAMES", "3"))
+
+# === BACKEND API CONFIG ===
+BACKEND_BASE_URL = os.getenv("BACKEND_BASE_URL", "http://localhost:8080")
+ATTENDANCE_API_URL = f"{BACKEND_BASE_URL}/api/attendances"
+OVERTIME_API_URL = f"{BACKEND_BASE_URL}/api/overtime"
+
+# === CLOUDFLARE R2 CONFIG ===
+R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID", "")
+R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID", "")
+R2_SECRET_ACCESS_KEY = os.getenv("R2_SECRET_ACCESS_KEY", "")
+R2_BUCKET_NAME = os.getenv("R2_BUCKET_NAME", "")
+
+# === CACHE ===
+_yunet_detector = None
+_deepface_models = {}
+_anti_spoof_session = None
+_anti_spoof_input_name = None
+
+
+def get_db_connection():
+    import psycopg2
+    return psycopg2.connect(**DB_CONFIG)
+
+
+def get_yunet_detector():
+    global _yunet_detector
+    if _yunet_detector is None:
+        print(f"[INFO] Loading YuNet face detector...")
+        if not YUNET_MODEL_PATH.exists():
+            raise FileNotFoundError(f"YuNet model not found at {YUNET_MODEL_PATH}")
+        _yunet_detector = cv2.FaceDetectorYN_create(
+            model=str(YUNET_MODEL_PATH),
+            config="",
+            input_size=(640, 480),
+            score_threshold=0.6,
+            nms_threshold=0.3,
+            top_k=5000,
+            backend_id=cv2.dnn.DNN_BACKEND_OPENCV,
+            target_id=cv2.dnn.DNN_TARGET_CPU,
+        )
+        print("[OK] YuNet detector loaded")
+    return _yunet_detector
+
+
+def detect_faces_yunet(frame: np.ndarray):
+    """Detect faces using YuNet. Returns list of (top, right, bottom, left)."""
+    yunet = get_yunet_detector()
+    yunet.setInputSize((frame.shape[1], frame.shape[0]))
+    _, faces = yunet.detect(frame)
+
+    if faces is None or len(faces) == 0:
+        return []
+
+    face_locations = []
+    for face in faces:
+        x, y, w, h = face[:4].astype(int)
+        left, top = x, y
+        right, bottom = x + w, y + h
+
+        left = max(0, left)
+        top = max(0, top)
+        right = min(frame.shape[1], right)
+        bottom = min(frame.shape[0], bottom)
+
+        if right > left and bottom > top:
+            face_locations.append((top, right, bottom, left))
+
+    return face_locations
+
+
+def expand_and_crop_face(frame: np.ndarray, x: int, y: int, w: int, h: int) -> np.ndarray:
+    """
+    Expand YuNet bbox by BBOX_EXPANSION_FACTOR and crop with reflect padding.
+    Matches prepare_data.py logic: expand around center, pad with BORDER_REFLECT_101 if needed.
+    """
+    center_x = x + w // 2
+    center_y = y + h // 2
+    side_len = int(max(w, h) * BBOX_EXPANSION_FACTOR)
+
+    x1 = center_x - side_len // 2
+    y1 = center_y - side_len // 2
+    x2 = x1 + side_len
+    y2 = y1 + side_len
+
+    pad_top = max(0, -y1)
+    pad_bottom = max(0, y2 - frame.shape[0])
+    pad_left = max(0, -x1)
+    pad_right = max(0, x2 - frame.shape[1])
+
+    crop_y1 = max(0, y1)
+    crop_y2 = min(frame.shape[0], y2)
+    crop_x1 = max(0, x1)
+    crop_x2 = min(frame.shape[1], x2)
+
+    face_crop = frame[crop_y1:crop_y2, crop_x1:crop_x2]
+
+    if pad_top or pad_bottom or pad_left or pad_right:
+        face_crop = cv2.copyMakeBorder(
+            face_crop,
+            pad_top, pad_bottom, pad_left, pad_right,
+            cv2.BORDER_REFLECT_101
+        )
+
+    return face_crop
+
+
+def get_deepface_models():
+    global _deepface_models
+    if "recognition" not in _deepface_models:
+        print(f"[INFO] Loading DeepFace recognition model: {DEEPFACE_MODEL}")
+        _deepface_models["recognition"] = DeepFace.build_model(DEEPFACE_MODEL)
+        print(f"[OK] Loaded {DEEPFACE_MODEL}")
+    return _deepface_models
+
+
+def extract_face_embedding(face_crop_bgr: np.ndarray) -> np.ndarray:
+    """
+    Extract ArcFace 512-dim embedding from face crop using DeepFace.
+    Returns L2-normalized embedding or None on failure.
+    """
+    try:
+        face_rgb = cv2.cvtColor(face_crop_bgr, cv2.COLOR_BGR2RGB)
+        get_deepface_models()
+
+        embedding_objs = DeepFace.represent(
+            img_path=face_rgb,
+            model_name=DEEPFACE_MODEL,
+            detector_backend=DETECTOR_BACKEND,
+            enforce_detection=False,
+            align=True,
+        )
+
+        if not embedding_objs:
+            return None
+
+        embedding = np.array(embedding_objs[0]["embedding"], dtype=np.float64)
+
+        norm = np.linalg.norm(embedding)
+        if norm > 0:
+            embedding = embedding / norm
+
+        return embedding
+
+    except Exception as e:
+        print(f"[WARN] Lỗi trích xuất embedding: {e}")
+        return None
+
+
+def aggregate_embeddings(embeddings_list):
+    """Aggregate multiple embeddings by averaging, then L2 normalize."""
+    if not embeddings_list:
+        return None
+    stacked = np.stack(embeddings_list, axis=0)
+    mean_emb = np.mean(stacked, axis=0)
+    norm = np.linalg.norm(mean_emb)
+    if norm > 0:
+        mean_emb = mean_emb / norm
+    return mean_emb
+
+
+def load_employees(cur):
+    """Load employees with face embeddings from database."""
+    cur.execute("""
+        SELECT user_id, first_name, last_name, face_embedding
+        FROM users
+        WHERE face_embedding IS NOT NULL
+    """)
+    rows = cur.fetchall()
+
+    employee_ids = []
+    employee_names = []
+    employee_embeddings = []
+
+    for user_id, first_name, last_name, embedding in rows:
+        try:
+            if isinstance(embedding, str):
+                emb_list = json.loads(embedding)
+            elif hasattr(embedding, 'tolist'):
+                emb_list = embedding.tolist()
+            else:
+                emb_list = list(embedding)
+
+            emb_array = np.array(emb_list, dtype=np.float64)
+            norm = np.linalg.norm(emb_array)
+            if norm > 0:
+                emb_array = emb_array / norm
+
+            employee_ids.append(user_id)
+            employee_names.append(f"{first_name} {last_name}")
+            employee_embeddings.append(emb_array)
+        except Exception as e:
+            print(f"[ERROR] Lỗi chuyển đổi embedding user {user_id}: {e}")
+            continue
+    return employee_ids, employee_names, employee_embeddings
+
+
+def recognize_face_aggregated(face_embeddings_buffer, employee_embeddings, employee_ids, employee_names, threshold=0.27):
+    """Recognize face using aggregated embedding. Returns (user_id, fullname, error)."""
+    if not face_embeddings_buffer:
+        return None, None, "face_not_found"
+
+    agg_embedding = aggregate_embeddings(face_embeddings_buffer)
+    if agg_embedding is None:
+        return None, None, "face_not_found"
+
+    best_idx = -1
+    best_similarity = -1.0
+
+    for idx, emp_emb in enumerate(employee_embeddings):
+        similarity = np.dot(agg_embedding, emp_emb)
+        if similarity > best_similarity:
+            best_similarity = similarity
+            best_idx = idx
+
+    distance = 1.0 - best_similarity  # cosine distance
+
+    print(f"[INFO] Best match: {employee_names[best_idx] if best_idx >= 0 else 'None'} "
+          f"(similarity={best_similarity:.4f}, distance={distance:.4f}, threshold={threshold})")
+
+    if best_idx >= 0 and distance <= threshold:
+        return employee_ids[best_idx], employee_names[best_idx], None
+
+    return None, None, "face_not_registered"
+
+
+# === ANTI-SPOOFING (FP32 ONNX) ===
+def _load_anti_spoof_model():
+    global _anti_spoof_session, _anti_spoof_input_name
+    if _anti_spoof_session is None:
+        if not ANTI_SPOOF_MODEL_PATH.exists():
+            raise FileNotFoundError(f"Anti-spoof model not found at {ANTI_SPOOF_MODEL_PATH}")
+        import onnxruntime as ort
+        sess_options = ort.SessionOptions()
+        sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        _anti_spoof_session = ort.InferenceSession(
+            str(ANTI_SPOOF_MODEL_PATH),
+            sess_options=sess_options,
+            providers=["CPUExecutionProvider"]
+        )
+        _anti_spoof_input_name = _anti_spoof_session.get_inputs()[0].name
+        print(f"[OK] Anti-spoof FP32 model loaded: {_anti_spoof_input_name}")
+
+
+def preprocess_face_for_anti_spoof(face_crop_bgr: np.ndarray) -> np.ndarray:
+    """
+    Preprocess face crop for FP32 anti-spoof model.
+    Matches prepare_data.py training pipeline: direct square resize + reflect padding + normalize [0,1], CHW format.
+    NO letterbox - direct square resize like training data preparation.
+    """
+    face_rgb = cv2.cvtColor(face_crop_bgr, cv2.COLOR_BGR2RGB)
+    INPUT_SIZE = 128
+
+    h, w = face_rgb.shape[:2]
+    interpolation = cv2.INTER_LANCZOS4 if max(h, w) < INPUT_SIZE else cv2.INTER_AREA
+    face_resized = cv2.resize(face_rgb, (INPUT_SIZE, INPUT_SIZE), interpolation=interpolation)
+
+    face_norm = face_resized.transpose(2, 0, 1).astype(np.float32) / 255.0
+    blob = np.expand_dims(face_norm, axis=0)
+    return blob
+
+
+def check_anti_spoof(face_crop_bgr: np.ndarray) -> dict:
+    """
+    Run anti-spoofing inference on a face crop using FP32 ONNX model.
+    Matches test_celeba_spoof_benchmark.py process_logits exactly:
+    same preprocessing (preprocess_face_for_anti_spoof) and same output
+    interpretation (index 0 = real, index 1 = spoof).
+    """
+    _load_anti_spoof_model()
+
+    blob = preprocess_face_for_anti_spoof(face_crop_bgr)
+    output = _anti_spoof_session.run([], {_anti_spoof_input_name: blob})[0][0]
+
+    max_logit = np.max(output)
+    exp_logits = np.exp(output - max_logit)
+    probs = exp_logits / np.sum(exp_logits)
+    real_prob = float(probs[0])
+    spoof_prob = float(probs[1])
+    is_real = real_prob > 0.5
+    antispoof_score = real_prob
+
+    return {
+        "is_real": is_real,
+        "antispoof_score": antispoof_score,
+        "real_prob": real_prob,
+        "spoof_prob": spoof_prob,
+    }
