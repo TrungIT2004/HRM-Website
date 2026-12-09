@@ -366,6 +366,7 @@ public class OvertimeService {
         return false;
     }
 
+    @Transactional
     public String checkOTAttenndance(UUID userId) {
         LocalDate now = LocalDate.now();
         LocalDateTime clockingTime = LocalDateTime.now();
