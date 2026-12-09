@@ -6,6 +6,7 @@ import SockJS from 'sockjs-client';
 import { Notification, NotificationPage, NotificationType } from '@/types';
 import { notificationService } from '@/services/notificationService';
 import { useAuth } from '@/context/AuthContext';
+import { getAccessToken } from '@/services/apiClient';
 
 interface WebSocketNotificationPayload {
   notificationId: string;
@@ -36,7 +37,7 @@ export function useNotificationsWebSocket() {
   const connect = useCallback(() => {
     if (!currentUser) return;
 
-    const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+    const token = typeof window !== 'undefined' ? getAccessToken() : null;
     if (!token) return;
 
     // Clean up existing connection
@@ -44,8 +45,26 @@ export function useNotificationsWebSocket() {
       clientRef.current.deactivate();
     }
 
+    // Xây dựng URL WebSocket theo đúng giao thức của trang hiện tại:
+    // - Trang chạy HTTPS (production AWS) → phải dùng wss://. Trình duyệt chặn ws:// từ trang HTTPS.
+    // - Trang chạy HTTP (dev localhost) → dùng ws://.
+    // Giữ nguyên host từ NEXT_PUBLIC_API_URL, chỉ thay đổi giao thức cho khớp với trang.
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+    const wsUrl = (() => {
+      if (typeof window !== 'undefined' && window.location.protocol === 'https:') {
+        try {
+          const u = new URL(apiUrl);
+          u.protocol = 'wss:';
+          return `${u.origin}/ws/notifications`;
+        } catch {
+          return `wss://${window.location.host}/ws/notifications`;
+        }
+      }
+      return `${apiUrl}/ws/notifications`;
+    })();
+
     const client = new Client({
-      webSocketFactory: () => new SockJS(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080'}/ws/notifications`),
+      webSocketFactory: () => new SockJS(wsUrl),
       connectHeaders: {
         Authorization: `Bearer ${token}`,
       },

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AlertTriangle } from 'lucide-react';
 
 type ConfirmDialogProps = {
@@ -18,20 +18,43 @@ type ConfirmDialogProps = {
 export default function ConfirmDialog({
   open, title, body, confirmLabel = 'Xác nhận', busy = false, onConfirm, onClose
 }: ConfirmDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+    }
+  }, [open]);
+
+  const handleClose = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    onClose();
+  };
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
+    // Only close on backdrop click, not on dialog content click
+    if (e.target === dialogRef.current) {
+      handleClose();
+    }
+  };
+
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-dialog-title"
+      onClick={handleBackdropClick}
+      className="rounded-3xl bg-white p-6 shadow-2xl border border-slate-200 max-w-md w-full mx-auto"
     >
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-dialog-title"
-        onClick={e => e.stopPropagation()}
-        className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-slate-200"
-      >
+      <form method="dialog">
         <div className="flex items-start gap-3">
           <span className="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-600">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
@@ -45,14 +68,14 @@ export default function ConfirmDialog({
         <div className="mt-6 flex items-center justify-end gap-2">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             disabled={busy}
             className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer disabled:opacity-50"
           >
             Hủy
           </button>
           <button
-            type="button"
+            type="submit"
             onClick={onConfirm}
             disabled={busy}
             className="rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white px-5 py-2.5 text-xs font-bold shadow-sm transition cursor-pointer"
@@ -60,7 +83,7 @@ export default function ConfirmDialog({
             {busy ? 'Đang xử lý…' : confirmLabel}
           </button>
         </div>
-      </div>
-    </div>
+      </form>
+    </dialog>
   );
 }

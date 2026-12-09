@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { X, Calendar, Clock, UserX, Package, Wrench, Loader2 } from 'lucide-react';
+import { X, Calendar, Clock, UserX, Package, Wrench } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { useNotifications } from '@/components/providers/NotificationProvider';
@@ -51,7 +51,66 @@ function routeFor(referenceType: string, referenceId: string): string {
 
 interface ToastItem {
   notification: Notification;
-  id: number; // Unique ID for React key
+  id: number;
+}
+
+function Toast({ toast, onRemove, onClick }: { toast: ToastItem; onRemove: (id: number) => void; onClick: () => void }) {
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<any>(undefined);
+
+  useEffect(() => {
+    const el = popoverRef.current;
+    if (el && 'showPopover' in el) {
+      (el as HTMLElement & { showPopover: () => void }).showPopover();
+    }
+    timerRef.current = setTimeout(() => onRemove(toast.id), 5000);
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, []);
+
+  const handleClose = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    onRemove(toast.id);
+  };
+
+  const handleMouseEnter = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+  };
+
+  const handleMouseLeave = () => {
+    timerRef.current = setTimeout(() => onRemove(toast.id), 3000);
+  };
+
+  const Icon = getTypeIcon(toast.notification.type);
+
+  return (
+    <div
+      ref={popoverRef}
+      popover="auto"
+      onClick={onClick}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className={`flex items-start gap-3 w-96 ${getTypeColor(toast.notification.type)} rounded-xl border shadow-xl p-3 animate-in slide-in-from-right-4`}
+      role="alert"
+      aria-live="polite"
+    >
+      <Icon className="h-5 w-5 shrink-0 mt-0.5" />
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-semibold text-slate-900">{toast.notification.title}</p>
+        <p className="mt-0.5 text-sm text-slate-600 line-clamp-2">{toast.notification.body}</p>
+        <p className="mt-1.5 text-xs text-slate-400">
+          {formatDistanceToNow(new Date(toast.notification.createdAt), { addSuffix: true, locale: vi })}
+        </p>
+      </div>
+      <button
+        onClick={handleClose}
+        className="shrink-0 p-1 rounded-lg hover:bg-white/50 transition-colors"
+        aria-label="Đóng"
+      >
+        <X className="h-4 w-4 text-slate-500" />
+      </button>
+    </div>
+  );
 }
 
 export function NotificationToasts() {
@@ -59,10 +118,8 @@ export function NotificationToasts() {
   const router = useRouter();
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastIdCounter = useRef(0);
-  const timersRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
   const processedNotificationsRef = useRef<Set<string>>(new Set());
 
-  // Check if current page is the detail page for a notification
   const isOnDetailPage = (notification: Notification) => {
     if (typeof window === 'undefined') return false;
     const path = window.location.pathname;
@@ -70,16 +127,13 @@ export function NotificationToasts() {
     return path === detailPath || path.startsWith(detailPath + '/');
   };
 
-  // Process new notifications from WebSocket
   useEffect(() => {
     if (!isConnected) return;
 
     for (const notification of notifications) {
-      // Skip if already processed or if on detail page
       if (processedNotificationsRef.current.has(notification.notificationId)) continue;
       if (isOnDetailPage(notification)) continue;
 
-      // Add to toasts (max 3)
       if (toasts.length < 3) {
         const newToast: ToastItem = {
           notification,
@@ -87,37 +141,12 @@ export function NotificationToasts() {
         };
         setToasts(prev => [...prev, newToast]);
         processedNotificationsRef.current.add(notification.notificationId);
-
-        // Auto-dismiss after 5 seconds
-        const timer = setTimeout(() => {
-          removeToast(newToast.id);
-        }, 5000);
-        timersRef.current.set(notification.notificationId, timer);
       }
     }
   }, [notifications, isConnected, toasts.length]);
 
-  // Cleanup timers on unmount
-  useEffect(() => {
-    return () => {
-      for (const timer of timersRef.current.values()) {
-        clearTimeout(timer);
-      }
-    };
-  }, []);
-
   const removeToast = (id: number) => {
-    setToasts(prev => {
-      const toast = prev.find(t => t.id === id);
-      if (toast) {
-        const timer = timersRef.current.get(toast.notification.notificationId);
-        if (timer) {
-          clearTimeout(timer);
-          timersRef.current.delete(toast.notification.notificationId);
-        }
-      }
-      return prev.filter(t => t.id !== id);
-    });
+    setToasts(prev => prev.filter(t => t.id !== id));
   };
 
   const handleToastClick = async (toast: ToastItem) => {
@@ -128,47 +157,17 @@ export function NotificationToasts() {
     removeToast(toast.id);
   };
 
-  const handleCloseClick = (e: React.MouseEvent, id: number) => {
-    e.stopPropagation();
-    removeToast(id);
-  };
-
   if (toasts.length === 0) return null;
 
   return (
     <div className="fixed bottom-4 right-4 z-[100] flex flex-col-reverse gap-2 pointer-events-none">
       {toasts.map((toast) => (
-        <div
+        <Toast
           key={toast.id}
+          toast={toast}
+          onRemove={removeToast}
           onClick={() => handleToastClick(toast)}
-          onMouseEnter={() => {
-            const timer = timersRef.current.get(toast.notification.notificationId);
-            if (timer) clearTimeout(timer);
-          }}
-          onMouseLeave={() => {
-            const timer = setTimeout(() => removeToast(toast.id), 3000);
-            timersRef.current.set(toast.notification.notificationId, timer);
-          }}
-          className={`pointer-events-auto flex items-start gap-3 w-96 ${getTypeColor(toast.notification.type)} rounded-xl border shadow-xl p-3 animate-in slide-in-from-right-4`}
-          role="alert"
-          aria-live="polite"
-        >
-          {(() => { const Icon = getTypeIcon(toast.notification.type); return <Icon className="h-5 w-5 shrink-0 mt-0.5" />; })()}
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-900">{toast.notification.title}</p>
-            <p className="mt-0.5 text-sm text-slate-600 line-clamp-2">{toast.notification.body}</p>
-            <p className="mt-1.5 text-xs text-slate-400">
-              {formatDistanceToNow(new Date(toast.notification.createdAt), { addSuffix: true, locale: vi })}
-            </p>
-          </div>
-          <button
-            onClick={(e) => handleCloseClick(e, toast.id)}
-            className="shrink-0 p-1 rounded-lg hover:bg-white/50 transition-colors"
-            aria-label="Đóng"
-          >
-            <X className="h-4 w-4 text-slate-500" />
-          </button>
-        </div>
+        />
       ))}
     </div>
   );

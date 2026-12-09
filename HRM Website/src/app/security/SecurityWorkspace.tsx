@@ -176,6 +176,7 @@ export default function SecurityWorkspace({ section }: { section: 'password' | '
                   id="old-pw"
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 p-2.5 focus:border-blue-600 focus:outline-hidden"
