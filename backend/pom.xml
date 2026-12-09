@@ -160,6 +160,13 @@
 		</dependency>
 
 
+		<!-- AWS SDK S3 (for Cloudflare R2 presigned URLs) -->
+		<dependency>
+			<groupId>software.amazon.awssdk</groupId>
+			<artifactId>s3</artifactId>
+			<version>2.25.33</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
