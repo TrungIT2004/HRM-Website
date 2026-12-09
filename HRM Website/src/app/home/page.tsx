@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { getAccessToken } from '@/services/apiClient';
 import {
   IdCard,
   Fingerprint,
@@ -20,14 +21,13 @@ import {
   Search,
   CheckCircle2,
   Lock,
-  LogOut,
-  Settings as SettingsIcon,
-  Sparkles,
-  ChevronDown,
   CalendarCheck,
   Wrench,
-  LifeBuoy
+  LifeBuoy,
+  SettingsIcon,
+  Sparkles
 } from 'lucide-react';
+import { UserMenu } from '@/components/layout/UserMenu';
 
 interface AppItem {
   id: string;
@@ -47,12 +47,11 @@ export default function HomePage() {
   const router = useRouter();
   const { currentUser, roleLevel, isAdmin, isSysAdmin, isHR, isManager, isExecutive, can, logout, isLoading } = useAuth();
   const [searchKeyword, setSearchKeyword] = useState<string>('');
-  const [showUserMenu, setShowUserMenu] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string>('');
 
   useEffect(() => {
     if (!isLoading && !currentUser) {
-      const token = typeof window !== 'undefined' ? localStorage.getItem('act_hrm_access_token') : null;
+      const token = typeof window !== 'undefined' ? getAccessToken() : null;
       if (!token) {
         router.replace('/login');
       }
@@ -347,63 +346,34 @@ export default function HomePage() {
           </div>
 
           {/* User Profile Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setShowUserMenu(!showUserMenu)}
-              className="flex items-center gap-2 p-1 rounded-xl hover:bg-white/15 transition cursor-pointer"
+          {currentUser && (
+            <UserMenu
+              currentUser={currentUser}
+              onLogout={logout}
+              theme="dark"
+              avatarSize="sm"
             >
-              <div className="h-8 w-8 rounded-xl bg-blue-500 text-white font-bold text-xs flex items-center justify-center ring-2 ring-white/30 shadow-md">
-                {currentUser.lastName?.[0] || currentUser.fullName?.[0] || 'U'}
-              </div>
-              <div className="hidden lg:block text-left text-xs leading-tight">
-                <p className="font-bold text-white truncate max-w-[120px]">{currentUser.fullName}</p>
-                <p className="text-[10px] text-slate-300 truncate max-w-[120px]">{currentUser.job || 'Nhân viên'}</p>
-              </div>
-              <ChevronDown className="w-3.5 h-3.5 text-white/60 hidden sm:block" />
-            </button>
-
-            {showUserMenu && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-slate-900/95 border border-white/15 text-white p-2 shadow-2xl backdrop-blur-xl z-50 animate-in fade-in duration-150">
-                <div className="p-3 border-b border-white/10">
-                  <p className="text-xs font-bold text-white truncate">{currentUser.fullName}</p>
-                  <p className="text-[11px] text-slate-400 truncate">{currentUser.email}</p>
-                  <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/30 text-blue-300 border border-blue-400/30">
-                    {currentUser.department || 'Nhân viên'}
-                  </span>
-                </div>
-                <div className="py-1 space-y-0.5 text-xs">
-                  <Link
-                    href="/my-profile"
-                    onClick={() => setShowUserMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition"
-                  >
-                    <IdCard className="w-4 h-4 text-blue-400" />
-                    <span>Hồ sơ cá nhân</span>
-                  </Link>
-                  <Link
-                    href="/admin"
-                    onClick={() => setShowUserMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition"
-                  >
-                    <SettingsIcon className="w-4 h-4 text-slate-400" />
-                    <span>Cài đặt hệ thống</span>
-                  </Link>
-                </div>
-                <div className="pt-1 border-t border-white/10">
-                  <button
-                    onClick={() => {
-                      setShowUserMenu(false);
-                      logout();
-                    }}
-                    className="flex w-full items-center gap-2.5 px-3 py-2 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 transition text-xs font-medium cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Đăng xuất</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+              <Link
+                href="/my-profile"
+                onClick={() => {}}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition"
+              >
+                <IdCard className="w-4 h-4 text-blue-400" />
+                <span>Hồ sơ cá nhân</span>
+              </Link>
+              <Link
+                href="/admin"
+                onClick={() => {}}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition"
+              >
+                <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Cài đặt hệ thống</span>
+              </Link>
+            </UserMenu>
+          )}
         </div>
       </header>
 

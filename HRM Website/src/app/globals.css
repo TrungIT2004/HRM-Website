@@ -50,18 +50,106 @@ body {
   outline-offset: 2px;
 }
 
-/* Smooth minimal scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 #F1F5F9;
 }
-::-webkit-scrollbar-track {
-  background: #F1F5F9;
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
+
+/* Xem trước Word (mammoth HTML) — layout trang A4 như khóa luận, tiêu đề chính căn giữa */
+.document-preview {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 2cm;
+  background: white;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  line-height: 1.4;
+  color: black;
+  position: relative;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+
+/* Trang A4 khi in */
+@media print {
+  .document-preview {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 2cm;
+    box-sizing: border-box;
+  }
+  body { background: white; }
+}
+
+/* Tiêu đề: ép căn giữa cho h1-h6 và các thẻ có inline center (Word center alignment) */
+.document-preview h1,
+.document-preview h2,
+.document-preview h3,
+.document-preview h4,
+.document-preview h5,
+.document-preview h6,
+.document-preview p[style*="text-align: center"],
+.document-preview p[style*="text-align:center"],
+.document-preview [style*="text-align: center"],
+.document-preview .text-center {
+  text-align: center !important;
+}
+
+/* Bảng: dòng cao hơn, giống bảng trong Word */
+.document-preview table tr {
+  min-height: 44px;
+}
+.document-preview table td {
+  padding: 10px 12px;
+}
+
+.document-preview u,
+.document-preview [style*="underline"],
+.document-preview .underline {
+  text-decoration: underline !important;
+}
+.document-preview p {
+  margin: 6px 0;
+}
+.document-preview b,
+.document-preview strong {
+  font-weight: bold;
+}
+.document-preview table {
+  border-collapse: collapse !important;
+  width: 100%;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  margin: 8px 0;
+}
+.document-preview table th,
+.document-preview table td {
+  border: 1px solid black !important;
+  text-align: left;
+}
+.document-preview table thead {
+  background-color: #cfe2f3;
+}
+.document-preview table th {
+  font-weight: bold;
+  text-align: center;
+  border: 1px solid black !important;
 }
