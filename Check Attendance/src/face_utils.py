@@ -1,6 +1,7 @@
 """Shared face preprocessing, detection, and embedding utilities for Check Attendance."""
 import os
 import json
+import time
 import cv2
 import numpy as np
 from pathlib import Path
@@ -70,11 +71,9 @@ BACKEND_BASE_URL = os.getenv("BACKEND_BASE_URL", "http://localhost:8080")
 ATTENDANCE_API_URL = f"{BACKEND_BASE_URL}/api/attendances"
 OVERTIME_API_URL = f"{BACKEND_BASE_URL}/api/overtime"
 
-# === CLOUDFLARE R2 CONFIG ===
-R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID", "")
-R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID", "")
-R2_SECRET_ACCESS_KEY = os.getenv("R2_SECRET_ACCESS_KEY", "")
-R2_BUCKET_NAME = os.getenv("R2_BUCKET_NAME", "")
+# === PHOTO UPLOAD CONFIG ===
+# Camera uploads photos via multipart POST to backend (not direct R2 presigned)
+# Action param: "in" for clock-in, "out" for clock-out
 
 # === CACHE ===
 _yunet_detector = None
@@ -86,6 +85,27 @@ _anti_spoof_input_name = None
 def get_db_connection():
     import psycopg2
     return psycopg2.connect(**DB_CONFIG)
+
+
+def open_camera(index: int = 0):
+    """Mở webcam 640x480, thử lần lượt các backend (MSMF trên Windows hay lỗi -1072875772)."""
+    backends = [cv2.CAP_DSHOW, cv2.CAP_ANY] if os.name == "nt" else [cv2.CAP_ANY]
+    for backend in backends:
+        cap = cv2.VideoCapture(index, backend)
+        if not cap.isOpened():
+            cap.release()
+            continue
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        # Backend có thể mở được nhưng không trả frame đầu -> thử đọc vài lần.
+        for _ in range(10):
+            ret, frame = cap.read()
+            if ret and frame is not None:
+                print(f"[OK] Webcam opened via backend {cap.getBackendName()}")
+                return cap
+            time.sleep(0.05)
+        cap.release()
+    return None
 
 
 def get_yunet_detector():

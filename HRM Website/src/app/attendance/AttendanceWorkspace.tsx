@@ -7,6 +7,7 @@ import { AttendanceRecord, AttendanceStatus } from '@/types';
 import { attendanceService } from '@/services/attendanceService';
 import MyOverviewTab from '@/components/attendance/MyOverviewTab';
 import WorkShiftTab from '@/components/attendance/WorkShiftTab';
+import { PhotoDetailDialog } from '@/components/attendance/PhotoDetailDialog';
 import {
   Clock,
   Camera,
@@ -26,7 +27,8 @@ import {
   Pencil,
   UserCheck,
   LayoutGrid,
-  CalendarDays
+  CalendarDays,
+  Eye
 } from 'lucide-react';
 import { formatDateVN } from '@/utils/format';
 import { DATE_PRESETS, DatePreset, dateRangeFor, fillDateInputs } from '@/utils/dateRange';
@@ -121,6 +123,10 @@ export default function AttendanceWorkspace({ tab }: { tab: AttendanceTab }) {
     status: 'SUFFICIENT' as AttendanceStatus,
     reason: ''
   });
+
+  // Photo detail dialog state
+  const [photoDialogOpen, setPhotoDialogOpen] = useState(false);
+  const [selectedPhotoRecord, setSelectedPhotoRecord] = useState<AttendanceRecord | null>(null);
 
   const [toastMsg, setToastMsg] = useState('');
   const [toastType, setToastType] = useState<'success' | 'error'>('success');
@@ -435,6 +441,21 @@ export default function AttendanceWorkspace({ tab }: { tab: AttendanceTab }) {
                             <span className="text-slate-400">—</span>
                           )}
                         </td>
+                        <td className="py-3 px-4 text-right">
+                          {(record.clockInPhotoUrl || record.clockOutPhotoUrl) && (
+                            <button
+                              onClick={() => {
+                                setSelectedPhotoRecord(record);
+                                setPhotoDialogOpen(true);
+                              }}
+                              className="p-1.5 rounded-lg bg-gray-50 text-gray-600 hover:bg-gray-100 transition cursor-pointer"
+                              title="Xem ảnh chấm công"
+                              aria-label="Xem ảnh chấm công"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </td>
                         {(isHR || isExecutive) && (
                           <td className="py-3 px-4 text-right">
                             {record.attendanceId ? (
@@ -558,6 +579,24 @@ export default function AttendanceWorkspace({ tab }: { tab: AttendanceTab }) {
             </div>
           </div>
         )}
+        
+        {/* Photo Detail Dialog */}
+        <PhotoDetailDialog
+          open={photoDialogOpen}
+          onClose={() => {
+            setPhotoDialogOpen(false);
+            setSelectedPhotoRecord(null);
+          }}
+          title="Chi tiết ảnh chấm công"
+          employeeName={selectedPhotoRecord?.userName || selectedPhotoRecord?.fullName || ''}
+          employeeCode={selectedPhotoRecord?.employeeCode || ''}
+          date={selectedPhotoRecord?.workDate || ''}
+          clockInTime={selectedPhotoRecord?.clockInTime}
+          clockOutTime={selectedPhotoRecord?.clockOutTime}
+          status={selectedPhotoRecord?.status}
+          clockInPhotoUrl={selectedPhotoRecord?.clockInPhotoUrl || null}
+          clockOutPhotoUrl={selectedPhotoRecord?.clockOutPhotoUrl || null}
+        />
       </div>
     </AppShell>
   );

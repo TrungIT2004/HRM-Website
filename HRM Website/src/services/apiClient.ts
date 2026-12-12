@@ -44,32 +44,20 @@ export class ApiError extends Error {
 
 let isRefreshing = false;
 let refreshSubscribers: ((token: string) => void)[] = [];
+// ponytail: access token chỉ giữ trong RAM — XSS không đọc được từ storage.
+// Reload trang khôi phục phiên bằng requestAutoLogin (refresh cookie HttpOnly).
 let accessToken: string | null = null;
 
-const TOKEN_KEY = 'act_hrm_access_token';
+const AUTO_LOGIN_LOCK = 'act-hrm-auto-login';
 
-function loadTokenFromStorage(): string | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function saveTokenToStorage(token: string | null) {
-  if (typeof window === 'undefined') return;
-  try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    // ignore
-  }
-}
-
-// Initialize from localStorage on module load
-if (typeof window !== 'undefined') {
-  accessToken = loadTokenFromStorage();
+// ponytail: Web Locks serialize auto-login giữa các tab. Không có lock, 2 tab cùng
+// refresh bằng 1 refresh token → tab sau trượt hash → backend coi là bị chiếm và revoke.
+// ponytail: lib.dom type callback là sync nên `await` một lần để TS hiểu promise được adopt.
+export async function requestAutoLogin(): Promise<Response> {
+  const send = () =>
+    fetch(`${API_BASE_URL}/auth/auto-login`, { method: 'POST', credentials: 'include' });
+  if (typeof navigator === 'undefined' || !navigator.locks) return send();
+  return await navigator.locks.request(AUTO_LOGIN_LOCK, () => send());
 }
 
 export function getAccessToken(): string | null {
@@ -78,7 +66,6 @@ export function getAccessToken(): string | null {
 
 export function setAccessToken(token: string | null) {
   accessToken = token;
-  saveTokenToStorage(token);
   if (typeof window !== 'undefined') {
     if (token) {
       window.dispatchEvent(new CustomEvent('act-hrm:token-changed'));
@@ -130,10 +117,7 @@ export async function request<T = any>(
     if (!isRefreshing) {
       isRefreshing = true;
       try {
-        const refreshRes = await fetch(`${API_BASE_URL}/auth/auto-login`, {
-          method: 'POST',
-          credentials: 'include'
-        });
+        const refreshRes = await requestAutoLogin();
 
         if (refreshRes.ok) {
           const refreshData = await refreshRes.json();

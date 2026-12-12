@@ -29,4 +29,6 @@ public class HrAttendanceResponse {
     private String editedReason;
     private String editorName;
     private String editorEmpCode;
+    private String clockInPhotoUrl;
+    private String clockOutPhotoUrl;
 }

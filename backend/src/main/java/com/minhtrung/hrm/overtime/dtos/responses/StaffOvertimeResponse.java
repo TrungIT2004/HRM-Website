@@ -31,4 +31,7 @@ public class StaffOvertimeResponse {
     private UUID approverId;
     private String approverName;
     private String approverJob;
+
+    private String clockInPhotoUrl;
+    private String clockOutPhotoUrl;
 }

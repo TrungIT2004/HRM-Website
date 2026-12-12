@@ -1,6 +1,7 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useNotificationsWebSocket } from './useNotificationsWebSocket';
+import { setAccessToken } from '@/services/apiClient';
 
 // Mock dependencies
 vi.mock('@/context/AuthContext', () => ({
@@ -38,15 +39,6 @@ vi.mock('sockjs-client', () => ({
   default: vi.fn().mockImplementation(() => ({})),
 }));
 
-// Mock localStorage
-const localStorageMock = {
-  getItem: vi.fn(),
-  setItem: vi.fn(),
-  removeItem: vi.fn(),
-  clear: vi.fn(),
-};
-Object.defineProperty(window, 'localStorage', { value: localStorageMock });
-
 // Mock window events
 const originalAddEventListener = window.addEventListener;
 const originalRemoveEventListener = window.removeEventListener;
@@ -54,7 +46,7 @@ const originalRemoveEventListener = window.removeEventListener;
 describe('useNotificationsWebSocket', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorageMock.getItem.mockReturnValue('mock-access-token');
+    setAccessToken('mock-access-token');
 
     // Mock Date.now for consistent timing
     vi.useFakeTimers();
@@ -78,14 +70,17 @@ describe('useNotificationsWebSocket', () => {
     const { notificationService } = await import('@/services/notificationService');
     vi.mocked(notificationService.getUnreadCount).mockResolvedValue({ count: 3 });
 
-    const { result } = renderHook(() => useNotificationsWebSocket());
+    renderHook(() => useNotificationsWebSocket());
 
-    // Trigger connect by advancing timers
+    // Mock STOMP không tự gọi onConnect → lấy config của client vừa tạo và bắn onConnect
+    const { Client } = await import('@stomp/stompjs');
+    const calls = vi.mocked(Client).mock.calls;
+    const clientConfig = calls[calls.length - 1]?.[0] as any;
+
     await act(async () => {
-      vi.advanceTimersByTime(100);
+      clientConfig.onConnect();
     });
 
-    // The hook should have attempted to connect
     expect(notificationService.getUnreadCount).toHaveBeenCalled();
   });
 

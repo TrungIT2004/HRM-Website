@@ -81,6 +81,12 @@ public class Attendance {
     @Column()
     private boolean isDeleted = false;
 
+    @Column(name = "clock_in_photo_key")
+    private String clockInPhotoKey;
+
+    @Column(name = "clock_out_photo_key")
+    private String clockOutPhotoKey;
+
     public UUID getUserId() {
         return this.user != null ? user.getUserId() : null;
     }

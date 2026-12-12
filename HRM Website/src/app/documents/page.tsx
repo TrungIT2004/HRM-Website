@@ -51,6 +51,13 @@ const formatFileSize = (bytes: number) => {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 };
 
+// ponytail: mammoth chỉ convert DOCX→HTML, không sanitize. HTML này đi thẳng vào
+// dangerouslySetInnerHTML nên phải lọc script/handler trước khi render.
+async function sanitizeDocxHtml(html: string): Promise<string> {
+  const DOMPurify = (await import('dompurify')).default;
+  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
+}
+
 function FileDropzone({
   inputRef,
   file,
@@ -379,7 +386,7 @@ export default function DocumentsPage() {
         const arrayBuffer = await blob.arrayBuffer();
         const mammoth = await import('mammoth');
         const { value: html } = await mammoth.convertToHtml({ arrayBuffer });
-        setDocxHtml(html);
+        setDocxHtml(await sanitizeDocxHtml(html));
         previewUrl = '';
       } catch (err: any) {
         showToast(err.message || 'Không thể xem trước file Word', 'error');
@@ -436,7 +443,7 @@ export default function DocumentsPage() {
         const arrayBuffer = await blob.arrayBuffer();
         const mammoth = await import('mammoth');
         const { value: html } = await mammoth.convertToHtml({ arrayBuffer });
-        setDocxHtml(html);
+        setDocxHtml(await sanitizeDocxHtml(html));
         previewUrl = '';
       } catch (err: any) {
         showToast(err.message || 'Không thể xem trước file Word', 'error');

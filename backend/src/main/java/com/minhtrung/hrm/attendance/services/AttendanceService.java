@@ -80,6 +80,9 @@ import com.minhtrung.hrm.overtime.repositories.HolidayRepository;
 import com.minhtrung.hrm.overtime.repositories.OvertimeRecordRepository;
 import com.minhtrung.hrm.permissions.enums.PermissionKey;
 import com.minhtrung.hrm.permissions.services.PermissionService;
+import com.minhtrung.hrm.services.PhotoStorageService;
+
+import org.springframework.web.multipart.MultipartFile;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -95,6 +98,7 @@ public class AttendanceService {
     private final WorkShiftRepository workShiftRepository;
     private final MonthlyTimesheetRepository monthlyTimesheetRepository;
     private final PermissionService permissionService;
+    private final PhotoStorageService photoStorageService;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public AttendanceService(
@@ -106,7 +110,8 @@ public class AttendanceService {
             HolidayRepository holidayRepository,
             WorkShiftRepository workShiftRepository,
             MonthlyTimesheetRepository monthlyTimesheetRepository,
-            PermissionService permissionService) {
+            PermissionService permissionService,
+            PhotoStorageService photoStorageService) {
         this.userRepository = userRepository;
         this.attendanceRepository = attendanceRepository;
         this.workShiftScheduleRepository = workShiftScheduleRepository;
@@ -116,6 +121,7 @@ public class AttendanceService {
         this.workShiftRepository = workShiftRepository;
         this.monthlyTimesheetRepository = monthlyTimesheetRepository;
         this.permissionService = permissionService;
+        this.photoStorageService = photoStorageService;
     }
 
     @SuppressWarnings("null")
@@ -233,6 +239,39 @@ public class AttendanceService {
 
         return "UNKNOWN";
     }
+
+    @Transactional
+    public String uploadAttendancePhoto(UUID userId, String action, MultipartFile file) {
+        LocalDate today = LocalDate.now();
+        User user = userRepository.findById(userId).orElseThrow(() -> {
+            throw new AttendanceException(AttendanceErrorCode.USER_NOT_FOUND, "Không tìm thấy nhân viên");
+        });
+
+        Attendance todayAttendance = attendanceRepository.findUsersTodayAttendance(userId, today)
+                .orElseThrow(() -> {
+                    throw new AttendanceException(AttendanceErrorCode.ATTENDANCE_NOT_FOUND,
+                            "Không tìm thấy bản ghi chấm công hôm nay của nhân viên");
+                });
+
+        String employeeCode = user.getEmployeeCode() != null ? user.getEmployeeCode() : "EMP" + userId.toString().substring(0, 8);
+        String baseName;
+        if ("in".equals(action)) {
+            baseName = String.format("%s_%02d%02d_in", employeeCode,
+                    todayAttendance.getClockInTime() != null ? todayAttendance.getClockInTime().getHour() : LocalTime.now().getHour(),
+                    todayAttendance.getClockInTime() != null ? todayAttendance.getClockInTime().getMinute() : LocalTime.now().getMinute());
+            String reference = photoStorageService.store(file, "attendance", baseName);
+            todayAttendance.setClockInPhotoKey(reference);
+        } else {
+            baseName = String.format("%s_%02d%02d_out", employeeCode,
+                    todayAttendance.getClockOutTime() != null ? todayAttendance.getClockOutTime().getHour() : LocalTime.now().getHour(),
+                    todayAttendance.getClockOutTime() != null ? todayAttendance.getClockOutTime().getMinute() : LocalTime.now().getMinute());
+            String reference = photoStorageService.store(file, "attendance", baseName);
+            todayAttendance.setClockOutPhotoKey(reference);
+        }
+
+        attendanceRepository.save(todayAttendance);
+        return photoStorageService.resolve(todayAttendance.getClockInPhotoKey());
+    }
     
     // 1. Lấy dữ liệu chấm công cá nhân
     @Transactional(readOnly = true)
@@ -275,6 +314,8 @@ public class AttendanceService {
         if (att.isEdited() && att.getEditor() != null) {
             dto.setEditedReason(att.getEditedReason());
         }
+        dto.setClockInPhotoUrl(resolvePhotoUrl(att.getClockInPhotoKey()));
+        dto.setClockOutPhotoUrl(resolvePhotoUrl(att.getClockOutPhotoKey()));
         return dto;
     }
 
@@ -298,6 +339,8 @@ public class AttendanceService {
         if (att.isEdited()) {
             dto.setEditedReason(att.getEditedReason());
         }
+        dto.setClockInPhotoUrl(resolvePhotoUrl(att.getClockInPhotoKey()));
+        dto.setClockOutPhotoUrl(resolvePhotoUrl(att.getClockOutPhotoKey()));
         return dto;
     }
 
@@ -328,7 +371,21 @@ public class AttendanceService {
             dto.setEditorName(att.getEditor().getFirstName() + " " + att.getEditor().getLastName());
             dto.setEditorEmpCode(att.getEditor().getEmployeeCode());
         }
+        dto.setClockInPhotoUrl(resolvePhotoUrl(att.getClockInPhotoKey()));
+        dto.setClockOutPhotoUrl(resolvePhotoUrl(att.getClockOutPhotoKey()));
         return dto;
+    }
+
+    private String resolvePhotoUrl(String reference) {
+        if (reference == null || reference.isBlank()) {
+            return null;
+        }
+        try {
+            return photoStorageService.resolve(reference);
+        } catch (Exception e) {
+            log.warn("Could not resolve photo URL for reference {}: {}", reference, e.getMessage());
+            return null;
+        }
     }
     
     @Transactional

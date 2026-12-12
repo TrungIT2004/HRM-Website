@@ -11,6 +11,7 @@ public enum OvertimeErrorCode {
 
     // ─── Lỗi về nhân viên ────────────────────────────────
     USER_NO_SHIFT,                // Không có ca làm việc
+    USER_NOT_FOUND,               // Không tìm thấy nhân viên
 
     // ─── Lỗi thời gian ────────────────────────────────────
     INVALID_TIME,                 // Thời gian không hợp lệ (start >= end, v.v.)

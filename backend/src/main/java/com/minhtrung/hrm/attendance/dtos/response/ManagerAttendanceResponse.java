@@ -25,4 +25,6 @@ public class ManagerAttendanceResponse {
     private AttendanceStatus status;
     private boolean isEdited;
     private String editedReason;
+    private String clockInPhotoUrl;
+    private String clockOutPhotoUrl;
 }

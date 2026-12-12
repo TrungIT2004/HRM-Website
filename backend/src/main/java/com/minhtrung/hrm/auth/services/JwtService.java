@@ -64,9 +64,8 @@ public class JwtService {
 
     // 🔹 Refresh Token (long-lived)
     public String generateRefreshToken(TokenPayload tokenPayload) {
-        // ponytail: giữ nguyên key "fullnName" (typo cũ) để không đổi behavior token đang lưu
         Map<String, Object> extraClaims = new LinkedHashMap<>();
-        extraClaims.put("fullnName", tokenPayload.getFullName());
+        extraClaims.put("fullName", tokenPayload.getFullName());
         return buildToken(tokenPayload, extraClaims, refreshSecret, 1000L * 60 * 60 * 24 * 7); // 7 days
     }
 
@@ -82,6 +81,7 @@ public class JwtService {
         UUID deviceIdFromToken = UUID.fromString((String) claims.get("deviceId"));
         String email = (String) claims.get("email");
         String fullName = (String) claims.get("fullName");
+        if (fullName == null) fullName = (String) claims.get("fullnName"); // token refresh cũ (≤7 ngày) còn key typo
         String profilePicUrl = (String) claims.get("profilePicUrl");
         String department = (String) claims.get("department");
         String job = (String) claims.get("job");

@@ -24,8 +24,8 @@ from face_utils import (
     ANTI_SPOOFING_ENABLED, ANTI_SPOOF_THRESHOLD, SPOOF_CONSECUTIVE_FRAMES,
     NUM_FRAMES_AGGREGATE, MIN_VALID_FRAMES,
     BACKEND_BASE_URL, ATTENDANCE_API_URL, OVERTIME_API_URL,
-    R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME,
     get_db_connection,
+    open_camera,
     get_yunet_detector,
     detect_faces_yunet,
     expand_and_crop_face,
@@ -236,11 +236,11 @@ def _strip_accents(text: str) -> str:
 
 def save_scan_photo(user_id, fullname, status, now, frame):
     """
-    Luu anh cham cong len R2.
-    Object key: {nam}/{thang:02d}/{ngay:02d}/{ma_nhan_vien}_{ten}_{HH}_{mm}_{ss}_{loai_cham_cong}.jpg
-    Vi du: 2026/12/02/EMP001_HoangLeMinhTrung_23_02_05_clock_in.jpg
+    Upload anh cham cong qua multipart POST den backend.
+    Backend luu vao S3 (R2/RustFS) hoac local fallback.
+    Object key tu backend: {prefix}/{yyyy}/{MM}/{dd}/{employeeCode}_{HHmmss}_{in|out}_{uuid8}.jpg
     Khong lam cham luong cham cong: moi loi duoc bat va chi in canh bao.
-    Tra ve object_key da luu, hoac None neu that bai.
+    Tra ve object_key (reference) da luu, hoac None neu that bai.
     """
     cfg = STATUS_CONFIG.get(status)
     if not cfg or not cfg["folder"]:
@@ -249,12 +249,10 @@ def save_scan_photo(user_id, fullname, status, now, frame):
     try:
         employee_code = get_employee_code(user_id)
         safe_name = _strip_accents(fullname).replace(" ", "_") or "unknown"
-        type_name = cfg["file"]
+        type_name = cfg["file"]  # "clock_in" / "clock_out" / "ot_in" / "ot_out"
 
-        object_key = (
-            f"{now.year}/{now.month:02d}/{now.day:02d}/"
-            f"{employee_code}_{safe_name}_{now.strftime('%H_%M_%S')}_{type_name}.jpg"
-        )
+        # Determine action for API: "in" or "out"
+        action = "in" if type_name.endswith("_in") else "out"
 
         temp_dir = PHOTO_DIR / "temp"
         temp_dir.mkdir(parents=True, exist_ok=True)
@@ -265,7 +263,8 @@ def save_scan_photo(user_id, fullname, status, now, frame):
             print(f"[WARN] Khong ghi duoc anh tam tai {temp_path}")
             return None
 
-        success = upload_photo_to_r2(user_id, object_key, str(temp_path))
+        # Upload via multipart POST to backend
+        success, reference = upload_photo_to_backend(user_id, action, str(temp_path))
 
         # Keep local copy in attendance_photos/{folder}/
         local_dir = PHOTO_DIR / cfg["folder"]
@@ -284,42 +283,43 @@ def save_scan_photo(user_id, fullname, status, now, frame):
             pass
 
         if success:
-            print(f"[OK] Da luu anh cham cong len R2: {object_key}")
-            return object_key
-        print(f"[WARN] Upload anh len R2 that bai: {object_key}")
+            print(f"[OK] Da upload anh cham cong len backend: {reference}")
+            return reference
+        print(f"[WARN] Upload anh len backend that bai")
         return None
     except Exception as e:
         print(f"[WARN] Loi luu anh cham cong: {e}")
         return None
 
-def upload_photo_to_r2(user_id: str, object_key: str, file_path: str) -> bool:
+def upload_photo_to_backend(user_id: str, action: str, file_path: str) -> tuple[bool, str | None]:
     """
-    Upload anh cham cong len Cloudflare R2 qua presigned URL tu backend.
-    Luu luong: (1) Goi backend lay presigned URL, (2) PUT anh len URL do.
+    Upload anh cham cong qua multipart POST den backend.
+    API: POST {ATTENDANCE_API_URL}/{user_id}/photo?action=in|out
     Khong lam block luong cham cong: loi duoc bat va chi in canh bao.
-    Khong can embed AWS Secret Key tren thiet bi canh.
+    Tra ve (success, reference_key)
     """
-    if not all([R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME]):
-        return False
     try:
-        presigned_url = f"{ATTENDANCE_API_URL}/{user_id}/photo/presigned?object_key={object_key}"
-        resp = requests.put(presigned_url, timeout=10)
-        if resp.status_code != 200:
-            print(f"[WARN] Backend tra ve {resp.status_code} khi lay presigned URL: {resp.text[:200]}")
-            return False
-        upload_url = resp.json().get("url")
-        if not upload_url:
-            print(f"[WARN] Presigned URL khong co trong phan hoi: {resp.text[:200]}")
-            return False
-
         with open(file_path, "rb") as f:
-            put_resp = requests.put(upload_url, data=f, timeout=15)
-        put_resp.raise_for_status()
-        print(f"[OK] Da upload anh len R2: {object_key}")
-        return True
+            files = {"file": (os.path.basename(file_path), f, "image/jpeg")}
+            resp = requests.post(
+                f"{ATTENDANCE_API_URL}/{user_id}/photo",
+                files=files,
+                params={"action": action},
+                timeout=15
+            )
+        if resp.status_code != 200:
+            print(f"[WARN] Backend tra ve {resp.status_code} khi upload anh: {resp.text[:200]}")
+            return False, None
+        data = resp.json()
+        reference = data.get("url")
+        if not reference:
+            print(f"[WARN] Phan hoi khong co url: {resp.text[:200]}")
+            return False, None
+        print(f"[OK] Da upload anh len backend: {reference}")
+        return True, reference
     except Exception as e:
-        print(f"[WARN] Upload anh len R2 that bai: {e}")
-        return False
+        print(f"[WARN] Upload anh len backend that bai: {e}")
+        return False, None
 
 # === MAIN LOOP ===
 def run_attendance(mode="AUTO"):
@@ -348,9 +348,10 @@ def run_attendance(mode="AUTO"):
     print(f"[INFO] Frames để tổng hợp: {NUM_FRAMES_AGGREGATE} (tối thiểu {MIN_VALID_FRAMES})")
     print(f"[INFO] Ngưỡng nhận diện (cosine distance): {RECOGNITION_THRESHOLD}")
 
-    cap = cv2.VideoCapture(0)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    cap = open_camera()
+    if cap is None:
+        print("[ERROR] Không mở được webcam. Kiểm tra camera có đang bị app khác chiếm (Teams/Zoom/Camera) rồi chạy lại.")
+        return
 
     print("[OK] Hệ thống chấm công đang chạy...")
     print("[INFO] Nhấn 'q' hoặc nhấn nút X để thoát.")
@@ -377,10 +378,18 @@ def run_attendance(mode="AUTO"):
         status_color = color
         status_until = runtime_clock() + COOLDOWN_CONFIG["status_hold"]
 
+    read_failures = 0
     while True:
         ret, frame = cap.read()
-        if not ret:
-            break
+        if not ret or frame is None:
+            # 1 frame rớt (MSMF/USB) không được làm chết kiosk; bỏ sau ~1s liên tiếp.
+            read_failures += 1
+            if read_failures > 30:
+                print("[ERROR] Webcam ngừng trả frame, thoát.")
+                break
+            time.sleep(0.03)
+            continue
+        read_failures = 0
 
         now_ts = runtime_clock()
         due = now_ts >= next_process_time
