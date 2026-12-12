@@ -1,4 +1,4 @@
-import { apiClient, API_BASE_URL, ApiError, getAccessToken, setAccessToken } from './apiClient';
+import { apiClient, API_BASE_URL, ApiError, getAccessToken, requestAutoLogin, setAccessToken } from './apiClient';
 
 export interface Citation {
   document_name: string;
@@ -91,7 +91,9 @@ export const aiService = {
       // Access token hết hạn (15 phút): stream gọi fetch thẳng nên không qua
       // interceptor của apiClient -> phải tự refresh rồi thử lại 1 lần.
       if (response.status === 401) {
-        const refreshed = await apiClient.post<any>('/auth/auto-login').catch(() => null);
+        // ponytail: dùng chung lock liên-tab với apiClient
+        const refreshRes = await requestAutoLogin().catch(() => null);
+        const refreshed = refreshRes?.ok ? await refreshRes.json().catch(() => null) : null;
         const newToken = refreshed?.accessToken || refreshed?.token;
         if (newToken) {
           setAccessToken(newToken);

@@ -1,4 +1,4 @@
-import { apiClient, buildQuery, PageResponse } from './apiClient';
+import { apiClient, API_BASE_URL, buildQuery, PageResponse } from './apiClient';
 import { AttendanceRecord, MonthlyTimesheetSummary } from '@/types';
 
 export interface AttendanceFilterParams {
@@ -20,12 +20,20 @@ export interface TimesheetFilterParams {
   size?: number;
 }
 
+// ponytail: anh luu relative /uploads/** -- ghep base luc hien thi
+function resolveImage(url?: string | null): string {
+  if (!url) return '';
+  return url.startsWith('http') ? url : `${API_BASE_URL}${url}`;
+}
+
 function mapAttendanceItem(item: any): AttendanceRecord {
   return {
     ...item,
     userName: item.fullName || item.userName || '',
     faceRecognitionVerified: item.faceRecognitionVerified ?? true,
-    faceConfidence: item.faceConfidence ?? 98.5
+    faceConfidence: item.faceConfidence ?? 98.5,
+    clockInPhotoUrl: resolveImage(item.clockInPhotoUrl),
+    clockOutPhotoUrl: resolveImage(item.clockOutPhotoUrl)
   };
 }
 

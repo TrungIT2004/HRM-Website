@@ -70,6 +70,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                    path.matches("^/api/attendances/[0-9a-fA-F-]+/photo/presigned$") ||
                    path.matches("^/api/overtime/[0-9a-fA-F-]+$");
         }
+        if ("POST".equalsIgnoreCase(method)) {
+            return path.matches("^/api/attendances/[0-9a-fA-F-]+/photo$") ||
+                   path.matches("^/api/overtime/[0-9a-fA-F-]+/photo$");
+        }
         return false;
     }
 
@@ -114,36 +118,26 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                         log.warn("[{}] {} | Từ chối truy cập: Phiên làm việc đã bị thu hồi | SessionId: {} | Trace: {}",
                                 method, path, payload.getSessionId(), traceId);
                         response.setStatus(401);
-                        response.getWriter().write("Session has been revoked");
+                        response.getWriter().write("Session revoked");
                         return;
                     }
 
                     builder.tokenPayload(payload);
                 } else {
-                    log.warn("[{}] {} | Từ chối truy cập: Token không hợp lệ hoặc đã hết hạn | Trace: {}", method, path, traceId);
+                    log.warn("[{}] {} | Từ chối truy cập: Token không hợp lệ hoặc hết hạn | Trace: {}", method, path, traceId);
                     response.setStatus(401);
-                    response.getWriter().write("Invalid Token");
+                    response.getWriter().write("Invalid or Expired Token");
                     return;
                 }
-            } catch (Exception ex) {
-                log.error("[{}] {} | Lỗi máy chủ khi xác thực token | Trace: {} | Error: {}", method, path, traceId, ex.getMessage());
-                response.setStatus(500);
-                response.getWriter().write("Server Error");
+            } catch (Exception e) {
+                log.error("[{}] {} | Lỗi xác thực: {} | Trace: {}", method, path, e.getMessage(), traceId);
+                response.setStatus(401);
+                response.getWriter().write("Authentication Error");
                 return;
             }
         }
 
-        RequestContext ctx = builder.build();
-        RequestContextHolder.set(ctx);
-
-        // Log thông tin chi tiết của từng request API
-        log.info("[{}] {} | User: {} | IP: {} | Trace: {}",
-                method,
-                path,
-                payload != null ? payload.getUserId() : "Ẩn danh",
-                clientMetaData != null ? clientMetaData.getIpAddr() : "N/A",
-                traceId);
-
+        RequestContextHolder.set(builder.build());
         try {
             filterChain.doFilter(request, response);
         } finally {

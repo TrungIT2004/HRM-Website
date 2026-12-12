@@ -7,6 +7,7 @@ import { LeaveRequest, OvertimeRecord } from '@/types';
 import { leaveService } from '@/services/leaveService';
 import { overtimeService } from '@/services/overtimeService';
 import { formatDateVN } from '@/utils/format';
+import { PhotoDetailDialog } from '@/components/attendance/PhotoDetailDialog';
 import { DATE_PRESETS, DatePreset, dateRangeFor, fillDateInputs } from '@/utils/dateRange';
 import {
   CalendarDays,
@@ -21,7 +22,8 @@ import {
   AlertCircle,
   FileCheck,
   ChevronRight,
-  Download
+  Download,
+  Eye
 } from 'lucide-react';
 
 export default function LeaveOvertimeHubTab({ scope }: { scope?: 'dept' | 'company' }) {
@@ -49,6 +51,10 @@ export default function LeaveOvertimeHubTab({ scope }: { scope?: 'dept' | 'compa
   const [toastMsg, setToastMsg] = useState('');
   const [toastType, setToastType] = useState<'success' | 'error'>('success');
   const [exporting, setExporting] = useState(false);
+
+  // Photo detail dialog state
+  const [photoDialogOpen, setPhotoDialogOpen] = useState(false);
+  const [selectedPhotoRecord, setSelectedPhotoRecord] = useState<OvertimeRecord | null>(null);
 
   // ponytail: 1 thanh lọc duy nhất mỗi subtab (ngày + trạng thái + tìm kiếm) — submit mới lọc
   const leaveFormRef = useRef<HTMLFormElement>(null);
@@ -590,26 +596,41 @@ export default function LeaveOvertimeHubTab({ scope }: { scope?: 'dept' | 'compa
                         </td>
                         {canApproveOt && (
                           <td className="py-3 px-4 text-right">
-                            {ot.status === 'pending' ? (
-                              <div className="flex items-center justify-end gap-1.5">
+                            <div className="flex items-center justify-end gap-1.5">
+                              {(ot.clockInPhotoUrl || ot.clockOutPhotoUrl) && (
                                 <button
-                                  onClick={() => handleApproveOt(ot.overtimeRecordId)}
-                                  className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer"
+                                  onClick={() => {
+                                    setSelectedPhotoRecord(ot);
+                                    setPhotoDialogOpen(true);
+                                  }}
+                                  className="p-1.5 rounded-lg bg-gray-50 text-gray-600 hover:bg-gray-100 transition cursor-pointer"
+                                  title="Xem ảnh chấm công OT"
+                                  aria-label="Xem ảnh chấm công OT"
                                 >
-                                  Duyệt
+                                  <Eye className="h-3.5 w-3.5" />
                                 </button>
-                                <button
-                                  onClick={() => handleRejectOt(ot.overtimeRecordId)}
-                                  className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer"
-                                >
-                                  Từ chối
-                                </button>
-                              </div>
-                            ) : (
-                              <span className="text-[11px] text-slate-400">
-                                {ot.approverName ? `Bởi ${ot.approverName}` : 'Hoàn tất'}
-                              </span>
-                            )}
+                              )}
+                              {ot.status === 'pending' ? (
+                                <div className="flex items-center justify-end gap-1.5">
+                                  <button
+                                    onClick={() => handleApproveOt(ot.overtimeRecordId)}
+                                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition cursor-pointer"
+                                  >
+                                    Duyệt
+                                  </button>
+                                  <button
+                                    onClick={() => handleRejectOt(ot.overtimeRecordId)}
+                                    className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] border border-rose-200 transition cursor-pointer"
+                                  >
+                                    Từ chối
+                                  </button>
+                                </div>
+                              ) : (
+                                <span className="text-[11px] text-slate-400">
+                                  {ot.approverName ? `Bởi ${ot.approverName}` : 'Hoàn tất'}
+                                </span>
+                              )}
+                            </div>
                           </td>
                         )}
                       </tr>
@@ -621,6 +642,24 @@ export default function LeaveOvertimeHubTab({ scope }: { scope?: 'dept' | 'compa
           </div>
         </div>
       )}
+
+      {/* Photo Detail Dialog */}
+      <PhotoDetailDialog
+        open={photoDialogOpen}
+        onClose={() => {
+          setPhotoDialogOpen(false);
+          setSelectedPhotoRecord(null);
+        }}
+        title="Chi tiết ảnh chấm công tăng ca"
+        employeeName={selectedPhotoRecord?.requestorName || ''}
+        employeeCode={selectedPhotoRecord?.requestorCode || ''}
+        date={selectedPhotoRecord?.approvedDate || ''}
+        clockInTime={selectedPhotoRecord?.clockInTime}
+        clockOutTime={selectedPhotoRecord?.clockOutTime}
+        status={selectedPhotoRecord?.status}
+        clockInPhotoUrl={selectedPhotoRecord?.clockInPhotoUrl || null}
+        clockOutPhotoUrl={selectedPhotoRecord?.clockOutPhotoUrl || null}
+      />
     </div>
   );
 }

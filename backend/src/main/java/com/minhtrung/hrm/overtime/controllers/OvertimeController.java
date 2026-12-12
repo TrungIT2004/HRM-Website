@@ -31,6 +31,9 @@ import com.minhtrung.hrm.overtime.services.OvertimeService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/overtime")
@@ -153,4 +156,21 @@ public class OvertimeController {
         UserRole userRole = getCurrentUserRole();
         return ResponseEntity.ok(overtimeService.handleOvertimeRequest(overtimeRecordId, request, userRole));
     }
-}
+
+    /**
+     * 7. Upload ảnh chấm công OT (camera bypass JWT)
+     * POST /api/overtime/{userId}/photo?action=in|out
+     */
+    @PostMapping("/{userId}/photo")
+    public ResponseEntity<Map<String, String>> uploadOvertimePhoto(
+            @PathVariable UUID userId,
+            @RequestPart("file") MultipartFile file,
+            @RequestParam String action) { // "in" or "out"
+        if (!"in".equals(action) && !"out".equals(action)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Action must be 'in' or 'out'"));
+        }
+
+        String url = overtimeService.uploadOvertimePhoto(userId, action, file);
+        return ResponseEntity.ok(Map.of("url", url));
+    }
+}

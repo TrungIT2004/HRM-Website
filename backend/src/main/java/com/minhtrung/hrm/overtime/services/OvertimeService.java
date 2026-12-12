@@ -8,6 +8,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.UUID;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
@@ -43,6 +45,7 @@ import com.minhtrung.hrm.attendance.services.AttendanceService;
 import com.minhtrung.hrm.overtime.dtos.responses.OvertimePreviewResponse;
 import com.minhtrung.hrm.overtime.repositories.OvertimeRecordRepository;
 import com.minhtrung.hrm.overtime.specification.OvertimeSpecification;
+import com.minhtrung.hrm.services.PhotoStorageService;
 import com.minhtrung.hrm.notifications.entities.NotificationPriority;
 import com.minhtrung.hrm.notifications.entities.NotificationType;
 import com.minhtrung.hrm.notifications.events.NotificationEvent;
@@ -65,6 +68,7 @@ public class OvertimeService {
     private final WorkShiftScheduleRepository workShiftScheduleRepository;
     private final PermissionService permissionService;
     private final ApplicationEventPublisher eventPublisher;
+    private final PhotoStorageService photoStorageService;
 
     /**
      * Xem trước thời gian + hệ số OT. Tái dùng đúng luật đang áp dụng khi lưu đơn:
@@ -414,6 +418,39 @@ public class OvertimeService {
 
     }
 
+    @Transactional
+    public String uploadOvertimePhoto(UUID userId, String action, org.springframework.web.multipart.MultipartFile file) {
+        LocalDate today = LocalDate.now();
+        User user = userRepository.findById(userId).orElseThrow(() -> {
+            throw new OvertimeException(OvertimeErrorCode.USER_NOT_FOUND, "Không tìm thấy nhân viên");
+        });
+
+        OvertimeRecord todayOvertime = overtimeRecordRepository.findByRequestorIdAndApprovedDateAndStatus(userId, today,
+                OvertimeRecordStatus.accepted).orElseThrow(() -> {
+                    throw new OvertimeException(OvertimeErrorCode.RECORD_NOT_FOUND,
+                            "Không tìm thấy lịch tăng ca được duyệt hôm nay");
+                });
+
+        String employeeCode = user.getEmployeeCode() != null ? user.getEmployeeCode() : "EMP" + userId.toString().substring(0, 8);
+        String baseName;
+        if ("in".equals(action)) {
+            baseName = String.format("%s_%02d%02d_in", employeeCode,
+                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getHour() : LocalTime.now().getHour(),
+                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getMinute() : LocalTime.now().getMinute());
+            String reference = photoStorageService.store(file, "overtime", baseName);
+            todayOvertime.setClockInPhotoKey(reference);
+        } else {
+            baseName = String.format("%s_%02d%02d_out", employeeCode,
+                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getHour() : LocalTime.now().getHour(),
+                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getMinute() : LocalTime.now().getMinute());
+            String reference = photoStorageService.store(file, "overtime", baseName);
+            todayOvertime.setClockOutPhotoKey(reference);
+        }
+
+        overtimeRecordRepository.save(todayOvertime);
+        return photoStorageService.resolve(todayOvertime.getClockInPhotoKey());
+    }
+
     // ─── XỬ LÝ DUYỆT / TỪ CHỐI ĐƠN TĂNG CA ───────────────────────────
     @Transactional
     public OvertimeRecord handleOvertimeRequest(UUID overtimeRecordId, HandleOvertimeReqApiRequest request, UserRole userRole) {
@@ -572,6 +609,8 @@ public class OvertimeService {
                 .approverId(approver != null ? approver.getUserId() : null)
                 .approverName(approver != null ? (approver.getFirstName() + " " + approver.getLastName()) : null)
                 .approverJob(approver != null && approver.getJob() != null ? approver.getJob().getTitle() : null)
+                .clockInPhotoUrl(resolvePhotoUrl(entity.getClockInPhotoKey()))
+                .clockOutPhotoUrl(resolvePhotoUrl(entity.getClockOutPhotoKey()))
                 .build();
     }
 
@@ -598,6 +637,8 @@ public class OvertimeService {
                 .requestorDepartment(requestor != null && requestor.getDepartment() != null ? requestor.getDepartment().getName() : null)
                 .requestorJob(requestor != null && requestor.getJob() != null ? requestor.getJob().getTitle() : null)
                 .requestorProfilePicUrl(requestor != null ? requestor.getProfilePicUrl() : null)
+                .clockInPhotoUrl(resolvePhotoUrl(entity.getClockInPhotoKey()))
+                .clockOutPhotoUrl(resolvePhotoUrl(entity.getClockOutPhotoKey()))
                 .build();
     }
 
@@ -643,6 +684,8 @@ public class OvertimeService {
                 .requestorPhoneNumber(phoneNumber)
                 .totalApprovedHours(approvedHours)
                 .totalActualHours(actualHours)
+                .clockInPhotoUrl(resolvePhotoUrl(entity.getClockInPhotoKey()))
+                .clockOutPhotoUrl(resolvePhotoUrl(entity.getClockOutPhotoKey()))
                 .build();
     }
 
@@ -774,5 +817,17 @@ public byte[] exportOvertimeToExcel(UserRole userRole, OvertimeFilterRequest fil
             case "rejected" -> "Từ chối";
             default -> "Chờ duyệt";
         };
+    }
+
+    private String resolvePhotoUrl(String reference) {
+        if (reference == null || reference.isBlank()) {
+            return null;
+        }
+        try {
+            return photoStorageService.resolve(reference);
+        } catch (Exception e) {
+            log.warn("Could not resolve OT photo URL for reference {}: {}", reference, e.getMessage());
+            return null;
+        }
     }
 }

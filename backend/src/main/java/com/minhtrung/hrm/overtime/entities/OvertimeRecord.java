@@ -80,6 +80,12 @@ public class OvertimeRecord {
     @Column(name = "rejection_reason")
     private String rejectionReason;
 
+    @Column(name = "clock_in_photo_key")
+    private String clockInPhotoKey;
+
+    @Column(name = "clock_out_photo_key")
+    private String clockOutPhotoKey;
+
     @PrePersist
     public void setFlags() {
         if (approvedStartTime == null)

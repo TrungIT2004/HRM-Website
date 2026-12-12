@@ -17,6 +17,7 @@ from face_utils import (
     DEEPFACE_MODEL, DETECTOR_BACKEND,
     DB_CONFIG,
     get_db_connection,
+    open_camera,
     get_yunet_detector,
     detect_faces_yunet,
     expand_and_crop_face,
@@ -51,13 +52,10 @@ def main():
     print("📸 Đăng ký khuôn mặt - Nhấn 's' để chụp, 'q' để thoát")
     print(f"[INFO] Model nhận diện: {DEEPFACE_MODEL} (512-dim) | Detector: YuNet")
 
-    cap = cv2.VideoCapture(0)
-    if not cap.isOpened():
-        print("❌ Không thể mở webcam!")
+    cap = open_camera()
+    if cap is None:
+        print("❌ Không thể mở webcam! Kiểm tra camera có đang bị app khác chiếm (Teams/Zoom/Camera).")
         return
-
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
     cv2.namedWindow("Dang ky", cv2.WINDOW_NORMAL)
 

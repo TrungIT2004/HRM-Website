@@ -9,6 +9,7 @@ import { formatDateVN } from '@/utils/format';
 import { DATE_PRESETS, DatePreset, dateRangeFor, fillDateInputs } from '@/utils/dateRange';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { DEPARTMENTS } from '@/constants/departments';
+import { PhotoDetailDialog } from '@/components/attendance/PhotoDetailDialog';
 import {
   Briefcase,
   Plus,
@@ -28,7 +29,8 @@ import {
   RefreshCw,
   ChevronLeft,
   ChevronRight,
-  Download
+  Download,
+  Eye
 } from 'lucide-react';
 
 const OT_PRESETS = [
@@ -227,6 +229,10 @@ export default function OvertimePage() {
   // Popup xác nhận hủy đơn (thay confirm() native)
   const [cancelTarget, setCancelTarget] = useState<string | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
+
+  // Photo detail dialog state
+  const [photoDialogOpen, setPhotoDialogOpen] = useState(false);
+  const [selectedPhotoRecord, setSelectedPhotoRecord] = useState<OvertimeRecord | null>(null);
 
   const handleCancelConfirm = async () => {
     if (!cancelTarget) return;
@@ -521,7 +527,22 @@ export default function OvertimePage() {
                           Ngày {formatDateVN(ot.approvedDate)}: {ot.approvedStartTime} → {ot.approvedEndTime}
                         </div>
                       </div>
-                      <div>{statusBadge(ot.status)}</div>
+                      <div className="flex items-center gap-1.5">
+                        {(ot.clockInPhotoUrl || ot.clockOutPhotoUrl) && (
+                          <button
+                            onClick={() => {
+                              setSelectedPhotoRecord(ot);
+                              setPhotoDialogOpen(true);
+                            }}
+                            className="p-1.5 rounded-lg bg-gray-50 text-gray-600 hover:bg-gray-100 transition cursor-pointer"
+                            title="Xem ảnh chấm công OT"
+                            aria-label="Xem ảnh chấm công OT"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        <div>{statusBadge(ot.status)}</div>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2 flex-wrap text-xs">
@@ -652,6 +673,19 @@ export default function OvertimePage() {
                           {statusBadge(ot.status)}
                         </td>
                         <td className="py-3 px-4 text-right whitespace-nowrap">
+                          {(ot.clockInPhotoUrl || ot.clockOutPhotoUrl) && (
+                            <button
+                              onClick={() => {
+                                setSelectedPhotoRecord(ot);
+                                setPhotoDialogOpen(true);
+                              }}
+                              className="p-1.5 rounded-lg bg-gray-50 text-gray-600 hover:bg-gray-100 transition cursor-pointer mr-2"
+                              title="Xem ảnh chấm công OT"
+                              aria-label="Xem ảnh chấm công OT"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                            </button>
+                          )}
                           {ot.status === 'pending' && (
                             <button
                               onClick={() => setCancelTarget(ot.overtimeRecordId)}
@@ -865,6 +899,24 @@ export default function OvertimePage() {
           busy={isCancelling}
           onConfirm={handleCancelConfirm}
           onClose={() => !isCancelling && setCancelTarget(null)}
+        />
+
+        {/* Photo Detail Dialog */}
+        <PhotoDetailDialog
+          open={photoDialogOpen}
+          onClose={() => {
+            setPhotoDialogOpen(false);
+            setSelectedPhotoRecord(null);
+          }}
+          title="Chi tiết ảnh chấm công tăng ca"
+          employeeName={selectedPhotoRecord?.requestorName || ''}
+          employeeCode={selectedPhotoRecord?.requestorCode || ''}
+          date={selectedPhotoRecord?.approvedDate || ''}
+          clockInTime={selectedPhotoRecord?.clockInTime}
+          clockOutTime={selectedPhotoRecord?.clockOutTime}
+          status={selectedPhotoRecord?.status}
+          clockInPhotoUrl={selectedPhotoRecord?.clockInPhotoUrl || null}
+          clockOutPhotoUrl={selectedPhotoRecord?.clockOutPhotoUrl || null}
         />
       </div>
     </AppShell>

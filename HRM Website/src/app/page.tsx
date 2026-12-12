@@ -1,13 +1,16 @@
 'use client';
 
 import React from 'react';
-import { getAccessToken } from '@/services/apiClient';
+import { useAuth } from '@/context/AuthContext';
 
 export default function LandingPage() {
+  // ponytail: token không còn trong localStorage nên phải đợi AuthContext auto-login xong
+  const { currentUser, isLoading } = useAuth();
+
   React.useEffect(() => {
-    const token = typeof window !== 'undefined' ? getAccessToken() : null;
-    window.location.replace(token ? '/home' : '/login');
-  }, []);
+    if (isLoading) return;
+    window.location.replace(currentUser ? '/home' : '/login');
+  }, [currentUser, isLoading]);
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-sans">

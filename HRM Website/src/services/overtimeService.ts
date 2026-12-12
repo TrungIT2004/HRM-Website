@@ -53,7 +53,9 @@ function mapOtItem(item: any): OvertimeRecord {
       : item.isWeekend ? (item.isNightTime ? 2.7 : 2.0)
       : (item.isNightTime ? 2.0 : 1.5)
     ),
-    status: (item.status ? item.status.toLowerCase() : 'pending') as any
+    status: (item.status ? item.status.toLowerCase() : 'pending') as any,
+    clockInPhotoUrl: item.clockInPhotoUrl ?? null,
+    clockOutPhotoUrl: item.clockOutPhotoUrl ?? null
   };
 }
 

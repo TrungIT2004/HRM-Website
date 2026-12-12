@@ -112,6 +112,8 @@ export interface AttendanceRecord {
   faceRecognitionVerified?: boolean;
   faceConfidence?: number; // e.g. 98.6%
   deviceLocation?: string; // "Cổng chính - AI Camera 01"
+  clockInPhotoUrl?: string | null;
+  clockOutPhotoUrl?: string | null;
 }
 
 // Leave Request Status matching Spring Boot LeaveRequestStatus
@@ -189,6 +191,8 @@ export interface OvertimeRecord {
   multiplier: number; // 1.5, 2.0, 3.0
   rejectionReason?: string;
   createdAt: string;
+  clockInPhotoUrl?: string | null;
+  clockOutPhotoUrl?: string | null;
 }
 
 // Employee Detailed Profile Data (Spring Boot EmployeeDetailResponse)

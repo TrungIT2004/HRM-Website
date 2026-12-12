@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { getAccessToken } from '@/services/apiClient';
 import { 
   Lock, 
   Mail, 
@@ -89,14 +88,14 @@ const QUICK_ACCOUNTS = [
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, currentUser, isLoading: authLoading } = useAuth();
 
+  // ponytail: token không còn trong localStorage — chờ auto-login xong rồi mới biết đã có phiên
   useEffect(() => {
-    const token = typeof window !== 'undefined' ? getAccessToken() : null;
-    if (token) {
+    if (!authLoading && currentUser) {
       router.replace('/home');
     }
-  }, [router]);
+  }, [authLoading, currentUser, router]);
 
   const [email, setEmail] = useState('sysadmin@company.com');
   const [password, setPassword] = useState('test@123');

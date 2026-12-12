@@ -1,4 +1,4 @@
-import { apiClient, setAccessToken } from './apiClient';
+import { ApiError, apiClient, requestAutoLogin, setAccessToken } from './apiClient';
 import { User } from '@/types';
 
 export interface LoginResponse {
@@ -31,7 +31,11 @@ export const authService = {
   },
 
   autoLogin: async (): Promise<LoginResponse> => {
-    const response = await apiClient.post<LoginResponse>('/auth/auto-login');
+    // ponytail: dùng chung lock liên-tab với apiClient, tránh 2 tab tự revoke session
+    const res = await requestAutoLogin();
+    if (!res.ok) throw new ApiError(res.status, 'Không thể khôi phục phiên đăng nhập');
+    const response = (await res.json()) as LoginResponse;
+    if (response?.accessToken) setAccessToken(response.accessToken);
     dispatchTokenChanged();
     return response;
   },
