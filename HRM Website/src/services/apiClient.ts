@@ -86,7 +86,8 @@ function onRefreshed(token: string) {
 
 export async function request<T = any>(
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  retried = false
 ): Promise<T> {
   const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
   const token = getAccessToken();
@@ -113,7 +114,9 @@ export async function request<T = any>(
     throw new ApiError(0, `Không thể kết nối đến máy chủ Backend (${API_BASE_URL || 'nội bộ'}). Vui lòng kiểm tra lại!`);
   }
 
-  if (response.status === 401 && token && !endpoint.includes('/auth/login') && !endpoint.includes('/auth/auto-login')) {
+  // ponytail: 401 khi CHƯA có access token vẫn phải auto-login — hard reload trang con chạy
+  // effect trước AuthContext, token trong RAM còn null nên request đầu tiên chắc chắn 401.
+  if (response.status === 401 && !retried && !endpoint.includes('/auth/login') && !endpoint.includes('/auth/auto-login')) {
     if (!isRefreshing) {
       isRefreshing = true;
       try {
@@ -127,7 +130,7 @@ export async function request<T = any>(
             isRefreshing = false;
             onRefreshed(newToken);
             headers.set('Authorization', `Bearer ${newToken}`);
-            return request<T>(endpoint, { ...options, headers });
+            return request<T>(endpoint, { ...options, headers }, true);
           }
         }
       } catch {
@@ -146,7 +149,7 @@ export async function request<T = any>(
       return new Promise<T>((resolve) => {
         subscribeTokenRefresh((newToken) => {
           headers.set('Authorization', `Bearer ${newToken}`);
-          resolve(request<T>(endpoint, { ...options, headers }));
+          resolve(request<T>(endpoint, { ...options, headers }, true));
         });
       });
     }
