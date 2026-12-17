@@ -225,7 +225,7 @@ _JARGON = {
     r"APPROVED": "đã duyệt",
     r"REJECTED": "bị từ chối",
     r"CANCELLED": "đã hủy",
-    r"\d+\s*(?:dòng|bản ghi|records?)": "chưa có dữ liệu",
+    r"\b0\s*(?:dòng|bản ghi|records?)": "chưa có dữ liệu",
     r"truy vấn": "tra cứu",
     r"cơ sở dữ liệu|CSDL": "hệ thống",
 }
@@ -323,10 +323,15 @@ def directory_lines(rows: List[Dict[str, Any]]) -> List[str]:
 
 
 def summarize_result(result: Dict[str, Any], tables: List[str]) -> str:
-    """Gói kết quả DB thành text cho Composer (cắt gọn, không dump thô)."""
+    """Gói kết quả DB thành text cho Composer. Đưa ĐỦ mọi dòng (tối đa MAX_ROWS);
+    chạm trần thì ghi rõ để model không liệt kê như thể đã đầy đủ."""
     import json
+    rows = result["rows"]
     lines = [f"[DỮ LIỆU CÁ NHÂN] bảng: {', '.join(tables)}; "
              f"số dòng: {result['row_count']}"]
-    for r in result["rows"][:10]:
+    for r in rows:
         lines.append(json.dumps(r, ensure_ascii=False, default=str))
+    if len(rows) >= MAX_ROWS:
+        lines.append(f"(LƯU Ý: kết quả đã chạm giới hạn {MAX_ROWS} dòng — có thể còn "
+                     "dữ liệu chưa hiển thị; hãy nói rõ điều này với người dùng.)")
     return "\n".join(lines)
