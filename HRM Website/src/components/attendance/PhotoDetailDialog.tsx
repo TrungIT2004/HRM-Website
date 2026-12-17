@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Maximize2, Eye, ImageIcon } from 'lucide-react';
 import { assetService } from '@/services/assetService';
 
@@ -35,19 +35,22 @@ export function PhotoDetailDialog({
 }: PhotoDetailDialogProps) {
   const [inImgError, setInImgError] = useState(false);
   const [outImgError, setOutImgError] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Handle Escape key
+  // Use native modal dialog (top layer, focus trap, Esc via onCancel)
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && open) {
-        onClose();
-      }
-    }
-    if (open) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onClose]);
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setInImgError(false);
+    setOutImgError(false);
+  }, [open, clockInPhotoUrl, clockOutPhotoUrl]);
 
   if (!open) return null;
 
@@ -64,12 +67,17 @@ export function PhotoDetailDialog({
 
   return (
     <dialog
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+      ref={dialogRef}
+      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-xl p-0 shadow-xl backdrop:bg-black/50"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="bg-white rounded-xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200 sticky top-0 bg-white z-10">
           <div>
