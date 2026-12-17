@@ -201,6 +201,10 @@ Check Attendance/test/
 # Runtime captured attendance photos (biometric data, generated locally)
 **/attendance_photos/
 
+# ArcFace recognition model: 166MB, over GitHub's 100MB file limit.
+# Fetch it with: python "Check Attendance/download_models.py"
+Check Attendance/src/cascades/arcface_w600k_r50.onnx
+
 # ==========================================
 # 7. LOCAL TOOLING & GENERATED TEST ARTIFACTS
 # ==========================================
@@ -257,11 +261,23 @@ ai-service/ocr_test_results*.txt
 # Root scratch / test artifacts (not source)
 passing.txt
 fix_test_file.py
+/list_files.py
+/migrate_*.py
+/reupload_s3.py
+/update_forms_s3.py
+/upload_missing_ai.py
+/public-policy*.json
+/test-file.txt
+/test_google_doc_viewer.md
+ai-service/req2.json
+
+# RustFS runtime data (buckets, metadata, biometric info) — local only
+RustFS/data/
 
 # Local-only artifacts (not for committing)
 .scratch/
 .vscode/
-AGENTS.md
+/AGENTS.md
 opencode.json
 Nginx/
 init-db/Postman Collections/
@@ -270,3 +286,6 @@ init-db/Testing Docs/
 .mcp.json
 
 .hf_token
+.opencode/
+.codex/
+.antigravity/

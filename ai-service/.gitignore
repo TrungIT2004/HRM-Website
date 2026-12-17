@@ -33,7 +33,7 @@ documents/
 # Local model & cache downloads
 .cache/
 checkpoints/
-models/
+/models/
 
 # Test fixtures exception (do not ignore test files)
 !tests/*.docx
