@@ -44,5 +44,5 @@ safetensors==0.4.3
 # tokenizers: let pip resolve compatible version
 
 # Testing & Utilities
-pytest==8.0.0
+pytest==9.0.3
 protobuf==5.29.3
