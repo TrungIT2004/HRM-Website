@@ -36,6 +36,7 @@ import com.minhtrung.hrm.employees.dtos.requests.UpdateContractRequest;
 import com.minhtrung.hrm.employees.dtos.requests.UpdateLegalProfileRequest;
 import com.minhtrung.hrm.employees.dtos.requests.UpdatePayrollRequest;
 import com.minhtrung.hrm.employees.dtos.requests.UpdateProfileRequest;
+import com.minhtrung.hrm.employees.dtos.responses.AvatarUploadResponse;
 import com.minhtrung.hrm.employees.dtos.responses.ContractResponse;
 import com.minhtrung.hrm.employees.dtos.responses.EmployeeDetailResponse;
 import com.minhtrung.hrm.employees.dtos.responses.EmployeeDetailResponse.ContractDto;
@@ -48,6 +49,7 @@ import com.minhtrung.hrm.employees.entities.Department;
 import com.minhtrung.hrm.employees.entities.Job;
 import com.minhtrung.hrm.employees.entities.Salary;
 import com.minhtrung.hrm.employees.entities.User;
+import com.minhtrung.hrm.employees.services.AvatarStorageService;
 import com.minhtrung.hrm.employees.entities.UserBankAccount;
 import com.minhtrung.hrm.employees.entities.UserContract;
 import com.minhtrung.hrm.employees.entities.UserProfile;
@@ -93,6 +95,7 @@ public class EmployeeService {
     private final UserSessionRepository userSessionRepository;
     private final StringRedisTemplate redisTemplate;
     private final FileStorageService fileStorageService;
+    private final AvatarStorageService avatarStorageService;
     private final PendingUserRepository pendingUserRepository;
     private final PermissionService permissionService;
 
@@ -114,7 +117,8 @@ public class EmployeeService {
             StringRedisTemplate redisTemplate,
             FileStorageService fileStorageService,
             PendingUserRepository pendingUserRepository,
-            PermissionService permissionService
+            PermissionService permissionService,
+            AvatarStorageService avatarStorageService
     ) {
         this.userRepository = userRepository;
         this.userProfileRepository = userProfileRepository;
@@ -133,6 +137,7 @@ public class EmployeeService {
         this.fileStorageService = fileStorageService;
         this.pendingUserRepository = pendingUserRepository;
         this.permissionService = permissionService;
+        this.avatarStorageService = avatarStorageService;
     }
 
     /**
@@ -919,6 +924,7 @@ public class EmployeeService {
     /**
      * Cập nhật ảnh đại diện Avatar cho nhân viên.
      * Người dùng có thể tự đổi avatar của chính mình, HR hoặc Executive có thể đổi cho nhân viên khác.
+     * Lưu vào S3 bucket "avatar" với cấu trúc phẳng: EMP001_Hoang-Le-Minh-Trung.jpg
      */
     @Transactional
     public AvatarUploadResponse updateAvatar(UUID targetUserId, MultipartFile file, TokenPayload currentUser) {
@@ -936,8 +942,30 @@ public class EmployeeService {
         User targetUser = userRepository.findById(targetUserId)
                 .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy nhân viên với ID: " + targetUserId));
 
-        String avatarUrl = fileStorageService.storeAvatar(file, targetUserId);
+        // Get employee code and full name for S3 key
+        String employeeCode = targetUser.getEmployeeCode();
+        String fullName = targetUser.getFirstName() + " " + targetUser.getLastName();
+
+        // Store in S3 (avatars bucket)
+        String s3Key = avatarStorageService.storeAvatar(file, employeeCode, fullName);
+        
+        String avatarUrl;
+        String s3Bucket = null;
+        
+        if (s3Key != null && !s3Key.startsWith("/uploads/")) {
+            // Stored in S3 - will be resolved to presigned URL when needed
+            avatarUrl = s3Key;
+            s3Bucket = "avatar";
+            log.info("Avatar uploaded to S3: {}/{}", s3Bucket, s3Key);
+        } else {
+            // Fallback to local
+            avatarUrl = s3Key != null ? s3Key : "/uploads/avatars/" + file.getOriginalFilename();
+            log.info("Avatar stored locally: {}", avatarUrl);
+        }
+        
         targetUser.setProfilePicUrl(avatarUrl);
+        targetUser.setAvatarS3Key(s3Key != null && !s3Key.startsWith("/uploads/") ? s3Key : null);
+        targetUser.setAvatarS3Bucket(s3Bucket);
         userRepository.save(targetUser);
 
         log.info("Người dùng {} đã cập nhật ảnh đại diện cho nhân viên {}: {}",
@@ -946,6 +974,8 @@ public class EmployeeService {
         return AvatarUploadResponse.builder()
                 .profilePicUrl(avatarUrl)
                 .message("Cập nhật ảnh đại diện thành công!")
+                .s3ObjectKey(s3Key != null && !s3Key.startsWith("/uploads/") ? s3Key : null)
+                .s3Bucket(s3Bucket)
                 .build();
     }
 }

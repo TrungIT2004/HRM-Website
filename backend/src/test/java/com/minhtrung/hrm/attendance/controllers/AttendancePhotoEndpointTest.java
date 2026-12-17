@@ -129,7 +129,8 @@ class AttendancePhotoEndpointTest {
                         .param("action", "invalid")
                         .contentType(MediaType.MULTIPART_FORM_DATA))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("Action must be 'in' or 'out'"));
+                .andExpect(jsonPath("$.errorCode").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.msg").exists());
 
         verify(attendanceService, never()).uploadAttendancePhoto(any(), any(), any());
     }

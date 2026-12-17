@@ -9,6 +9,7 @@ import com.minhtrung.hrm.attendance.dtos.requests.EditAttendanceRequest;
 import com.minhtrung.hrm.attendance.dtos.requests.ManagerTimesheetFilterRequest;
 import com.minhtrung.hrm.attendance.dtos.requests.MonthlyTimesheetEditRequest;
 import com.minhtrung.hrm.attendance.dtos.requests.StaffTimesheetFilterRequest;
+import com.minhtrung.hrm.attendance.dtos.response.AttendancePhotoUploadResponse;
 import com.minhtrung.hrm.attendance.dtos.response.CompanyMonthlyTimesheetResponse;
 import com.minhtrung.hrm.attendance.dtos.response.AttendanceOverviewResponse;
 import com.minhtrung.hrm.attendance.services.AttendanceOverviewService;
@@ -20,9 +21,11 @@ import com.minhtrung.hrm.attendance.entities.Attendance;
 import com.minhtrung.hrm.attendance.services.AttendanceService;
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
 import com.minhtrung.hrm.common.context.RequestContextHolder;
+import com.minhtrung.hrm.attendance.enums.PhotoAction;
 import com.minhtrung.hrm.employees.dtos.internals.UserRole;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -54,14 +57,10 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/attendances")
 @Slf4j
+@RequiredArgsConstructor
 public class AttendanceController {
     private final AttendanceService attendanceService;
     private final AttendanceOverviewService overviewService;
-
-    public AttendanceController(AttendanceService attendanceService, AttendanceOverviewService overviewService) {
-        this.attendanceService = attendanceService;
-        this.overviewService = overviewService;
-    }
 
     private UserRole getCurrentUserRole() {
         TokenPayload payload = RequestContextHolder.get().getTokenPayload();
@@ -116,16 +115,12 @@ public class AttendanceController {
     }
 
     @PostMapping("/{userId}/photo")
-    public ResponseEntity<Map<String, String>> uploadAttendancePhoto(
+    public ResponseEntity<AttendancePhotoUploadResponse> uploadAttendancePhoto(
             @PathVariable UUID userId,
             @RequestPart("file") MultipartFile file,
-            @RequestParam String action) { // "in" or "out"
-        if (!"in".equals(action) && !"out".equals(action)) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Action must be 'in' or 'out'"));
-        }
-
-        String url = attendanceService.uploadAttendancePhoto(userId, action, file);
-        return ResponseEntity.ok(Map.of("url", url));
+            @RequestParam @Valid PhotoAction action) {
+        String url = attendanceService.uploadAttendancePhoto(userId, action.name(), file);
+        return ResponseEntity.ok(new AttendancePhotoUploadResponse(url));
     }
     
     @PutMapping("/edit/{attendanceId}")

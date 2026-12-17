@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.*;
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
 import com.minhtrung.hrm.common.context.RequestContextHolder;
 import com.minhtrung.hrm.employees.dtos.internals.UserRole;
+import com.minhtrung.hrm.attendance.dtos.response.AttendancePhotoUploadResponse;
+import com.minhtrung.hrm.attendance.enums.PhotoAction;
 import com.minhtrung.hrm.overtime.dtos.requests.HandleOvertimeReqApiRequest;
 import com.minhtrung.hrm.overtime.dtos.requests.OvertimeFilterRequest;
 import com.minhtrung.hrm.overtime.dtos.requests.OvertimeWorkTimeRequest;
@@ -31,7 +33,6 @@ import com.minhtrung.hrm.overtime.services.OvertimeService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -162,15 +163,11 @@ public class OvertimeController {
      * POST /api/overtime/{userId}/photo?action=in|out
      */
     @PostMapping("/{userId}/photo")
-    public ResponseEntity<Map<String, String>> uploadOvertimePhoto(
+    public ResponseEntity<AttendancePhotoUploadResponse> uploadOvertimePhoto(
             @PathVariable UUID userId,
             @RequestPart("file") MultipartFile file,
-            @RequestParam String action) { // "in" or "out"
-        if (!"in".equals(action) && !"out".equals(action)) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Action must be 'in' or 'out'"));
-        }
-
-        String url = overtimeService.uploadOvertimePhoto(userId, action, file);
-        return ResponseEntity.ok(Map.of("url", url));
+            @RequestParam @Valid PhotoAction action) {
+        String url = overtimeService.uploadOvertimePhoto(userId, action.name(), file);
+        return ResponseEntity.ok(new AttendancePhotoUploadResponse(url));
     }
 }

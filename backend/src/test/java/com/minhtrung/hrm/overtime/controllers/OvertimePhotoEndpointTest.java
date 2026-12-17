@@ -101,7 +101,8 @@ class OvertimePhotoEndpointTest {
                 .file(file)
                 .param("action", "invalid"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("Action must be 'in' or 'out'"));
+                .andExpect(jsonPath("$.errorCode").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.msg").exists());
     }
 
     @Test
