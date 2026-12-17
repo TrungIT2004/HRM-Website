@@ -2,6 +2,11 @@
 
 *Generated on: 2026-11-22*
 
+> **Outdated for recognition**: this report predates the 2026-12-12 switch from
+> DeepFace/dlib to **ArcFace w600k_r50 (512-d, onnxruntime)** with YuNet 5-point
+> alignment. The "dlib 128-dim" and recommendation #3 below are done. Anti-spoof,
+> cooldown and audio sections still apply.
+
 ## 1. Face Recognition (face_recognition/dlib)
 
 - **Model**: face_recognition (dlib) - 128-dim encodings
