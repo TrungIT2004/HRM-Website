@@ -8,15 +8,10 @@ import {
   Lock, 
   Mail, 
   ArrowRight, 
-  ShieldCheck, 
   Sparkles, 
   AlertCircle, 
   Eye, 
-  EyeOff, 
-  Building2, 
-  ScanFace, 
-  Bot, 
-  CheckCircle2 
+  EyeOff 
 } from 'lucide-react';
 
 const QUICK_ACCOUNTS = [
@@ -29,8 +24,8 @@ const QUICK_ACCOUNTS = [
     badgeColor: 'bg-purple-50 text-purple-700 border-purple-200'
   },
   {
-    name: 'Nguyễn Minh Đức',
-    email: 'nguyenminhduc@company.com',
+    name: 'Hoàng Lê Minh Trung',
+    email: 'hoangleminhtrung@company.com',
     role: 'Chủ tịch (Ban Giám Đốc)',
     dept: 'Executive Leadership',
     badge: '🔴 EXECUTIVE',
@@ -45,8 +40,8 @@ const QUICK_ACCOUNTS = [
     badgeColor: 'bg-amber-50 text-amber-700 border-amber-200'
   },
   {
-    name: 'Đỗ Văn Hùng',
-    email: 'dovanhung@company.com',
+    name: 'Danh Vũ Minh Quang',
+    email: 'danhvuminhquang@company.com',
     role: 'Trưởng phòng IT',
     dept: 'Information Technology',
     badge: '🔵 MANAGER',
@@ -129,74 +124,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-stretch bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
-      {/* Left Column: Brand & Value Proposition (Desktop) */}
-      <div className="hidden lg:flex lg:w-5/12 bg-linear-to-br from-slate-900 via-blue-950 to-slate-900 p-12 flex-col justify-between relative overflow-hidden text-white border-r border-slate-800">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-500/10 via-transparent to-transparent pointer-events-none" />
-        
+    <div className="min-h-screen flex flex-col justify-center items-center bg-slate-50 px-4 sm:px-8 py-12 font-sans selection:bg-blue-100 selection:text-blue-900">
+      {/* Authentication Form */}
+      <div className="w-full max-w-2xl">
         {/* Brand Header */}
-        <div className="relative z-10">
-          <Link href="/" className="inline-flex items-center gap-3 group">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 font-extrabold text-lg text-white shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform duration-200">
-              ACT
-            </div>
-            <div>
-              <span className="text-xl font-extrabold tracking-tight text-white block">ACT HRM</span>
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Enterprise Platform</span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Hero Copy */}
-        <div className="relative z-10 space-y-6 my-auto py-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300 text-xs font-semibold">
-            <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-            <span>Thế hệ quản trị nhân sự số 4.0</span>
-          </div>
-
-          <h1 className="text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Quản trị nhân lực, chấm công sinh trắc học và trợ lý AI thông minh
-          </h1>
-
-          <p className="text-sm text-slate-300 leading-relaxed font-normal">
-            Hệ thống tích hợp toàn diện từ chấm công nhận diện khuôn mặt Edge AI, quản lý hợp đồng, tự động hóa tính lương đến tra cứu quy chế nội bộ qua trợ lý ảo RAG.
-          </p>
-
-          <div className="pt-4 space-y-3">
-            <div className="flex items-center gap-3 text-xs text-slate-200 font-medium">
-              <div className="h-6 w-6 rounded-lg bg-blue-600/30 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <ScanFace className="h-3.5 w-3.5" />
-              </div>
-              <span>Chấm công khuôn mặt AI với OpenCV & YuNet</span>
-            </div>
-
-            <div className="flex items-center gap-3 text-xs text-slate-200 font-medium">
-              <div className="h-6 w-6 rounded-lg bg-blue-600/30 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <Bot className="h-3.5 w-3.5" />
-              </div>
-              <span>Trợ lý RAG AI giải đáp chính sách theo phòng ban & chức danh</span>
-            </div>
-
-            <div className="flex items-center gap-3 text-xs text-slate-200 font-medium">
-              <div className="h-6 w-6 rounded-lg bg-blue-600/30 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <ShieldCheck className="h-3.5 w-3.5" />
-              </div>
-              <span>Bảo mật phân quyền đa cấp RBAC theo tiêu chuẩn Doanh nghiệp</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer info */}
-        <div className="relative z-10 text-xs text-slate-500 flex items-center justify-between border-t border-slate-800/80 pt-6">
-          <span>© 2026 ACT Corporation</span>
-          <span className="font-mono text-[11px] text-slate-400">v2.4-enterprise</span>
-        </div>
-      </div>
-
-      {/* Right Column: Authentication Form */}
-      <div className="flex-1 flex flex-col justify-center px-4 sm:px-8 md:px-12 lg:px-16 py-12 max-w-2xl mx-auto w-full">
-        {/* Mobile Header */}
-        <div className="lg:hidden text-center mb-8">
+        <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 font-extrabold text-white text-lg shadow-md shadow-blue-500/25">
               ACT
