@@ -8,6 +8,7 @@ venv/
 .venv/
 uploads/
 .env
+.hf_token
 .git
 .gitignore
 tests/

@@ -17,10 +17,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# Install PyTorch CPU-only (force reinstall to override any CUDA version pulled by deps)
-RUN pip install --no-cache-dir --no-deps --force-reinstall torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu && \
-    pip uninstall -y -q nvidia-cublas nvidia-cuda-cccl nvidia-cuda-cupti nvidia-cuda-nvrtc nvidia-cuda-runtime nvidia-cuda-cccl nvidia-cudnn-cu13 nvidia-cufft nvidia-cufile nvidia-cusolver nvidia-cusparse nvidia-cusparselt-cu13 nvidia-nccl-cu13 nvidia-nvjitlink nvidia-nvshmem-cu13 nvidia-nvtx cuda-toolkit cuda-bindings cuda-pathfinder 2>/dev/null || true
-
 # Smoke check: bắt lệch ABI (vd "operator torchvision::nms does not exist") ngay lúc build
 # thay vì để container chết ở lúc khởi động.
 RUN python -c "import torch, sentence_transformers; print('deps OK', torch.__version__)"
@@ -31,6 +27,10 @@ COPY download_model.py .
 RUN --mount=type=secret,id=hf_token,required=false \
     HF_TOKEN="$(cat /run/secrets/hf_token 2>/dev/null || true)" \
     python download_model.py
+
+# Production không có internet egress: thiếu model thì fail ngay (reranker tự tắt) thay vì retry HF 5 lượt.
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
 
 # Copy source code
 COPY . .

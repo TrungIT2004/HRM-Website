@@ -1,3 +1,6 @@
+# Torch CPU-only wheel index (keep in sync with torch pin below)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 # Web Framework & API Server
 fastapi==0.111.0
 uvicorn[standard]==0.30.0
@@ -28,6 +31,9 @@ Pillow==10.0.0           # Image rendering for OCR
 # NEW Google GenAI SDK (supports from google import genai)
 google-genai==0.3.0
 openai==1.30.0
+
+# CPU-only torch: pin here so no CUDA wheels ever land in the image (~3 GB saved)
+torch==2.5.1+cpu
 
 # Local Vector Embeddings - PINNED for google/embeddinggemma-300m (Gemma 3 architecture)
 # transformers 4.51.0 is the minimum version that supports gemma3_text architecture

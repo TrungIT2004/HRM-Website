@@ -50,17 +50,20 @@
   rustfs:
     image: rustfs/rustfs:latest
     container_name: hrm-rustfs
-    command: ["start", "/data"]
     ports:
       - "9000:9000"
       - "9001:9001"
     environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
       RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-minioadmin}
       RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-minioadmin}
     volumes:
       - rustfs_data:/data
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -68,23 +71,23 @@
     networks:
       - hrm-network
 
-  # 3b. RustFS Init: Create bucket idempotently
+  # 3b. RustFS Init: Create buckets idempotently
   rustfs-init:
-    image: minio/mc:latest
+    image: amazon/aws-cli:latest
     container_name: hrm-rustfs-init
     depends_on:
       rustfs:
         condition: service_healthy
-    entrypoint: >
-      /bin/sh -c "
-      until mc alias set rustfs http://rustfs:9000 ${RUSTFS_ACCESS_KEY:-minioadmin} ${RUSTFS_SECRET_KEY:-minioadmin}; do
-        echo 'Waiting for RustFS...';
-        sleep 2;
-      done;
-      mc mb --ignore-existing rustfs/hrm-attendance-photos;
-      mc anonymous set download rustfs/hrm-attendance-photos;
-      echo 'Bucket hrm-attendance-photos ready';
-      "
+    environment:
+      AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-minioadmin}
+      AWS_DEFAULT_REGION: us-east-1
+      # Buckets to create
+      BUCKET_ATTENDANCE: ${R2_BUCKET_NAME:-diem-danh-khuon-mat}
+      BUCKET_DOCS: ${R2_BUCKET_DOCS:-tai-lieu-doanh-nghiep}
+      BUCKET_FORMS: ${R2_BUCKET_FORMS:-don-cong-ty}
+      BUCKET_AVATARS: ${R2_BUCKET_AVATARS:-avatar}
+    entrypoint: ["sh", "-c", "aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket $$BUCKET_ATTENDANCE || true; aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket $$BUCKET_ATTENDANCE; aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket $$BUCKET_DOCS || true; aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket $$BUCKET_DOCS; aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket $$BUCKET_FORMS || true; aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket $$BUCKET_FORMS; aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket $$BUCKET_AVATARS || true; aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket $$BUCKET_AVATARS"]
     restart: "no"
     networks:
       - hrm-network
@@ -110,11 +113,19 @@
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-https://ollama.com/v1}
       OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gpt-oss:120b}
+      # S3/RustFS Configuration for Document Storage (tai-lieu-doanh-nghiep bucket)
+      R2_ENDPOINT: http://rustfs:9000
+      R2_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-minioadmin}
+      R2_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-minioadmin}
+      R2_REGION: auto
+      R2_BUCKET_DOCS: ${R2_BUCKET_DOCS:-tai-lieu-doanh-nghiep}
     volumes:
       - ./ai-service/uploads:/app/uploads
       - ./ai-service/models:/app/models
     depends_on:
       hrm-database:
+        condition: service_healthy
+      rustfs:
         condition: service_healthy
     restart: unless-stopped
     networks:
@@ -136,10 +147,15 @@
       AI_SERVICE_INTERNAL_SECRET: ${AI_SERVICE_SECRET}
       # R2 / RustFS config for attendance photos
       R2_ENDPOINT: http://rustfs:9000
-      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-hrm-attendance-photos}
+      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-diem-danh-khuon-mat}
       R2_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:-minioadmin}
       R2_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:-minioadmin}
       R2_REGION: auto
+      # New buckets for documents, forms, avatars
+      R2_BUCKET_NAME_ATTENDANCE: ${R2_BUCKET_NAME:-diem-danh-khuon-mat}
+      R2_BUCKET_NAME_DOCUMENTS: ${R2_BUCKET_DOCS:-tai-lieu-doanh-nghiep}
+      R2_BUCKET_NAME_FORMS: ${R2_BUCKET_FORMS:-don-cong-ty}
+      R2_BUCKET_NAME_AVATARS: ${R2_BUCKET_AVATARS:-avatar}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     volumes:
