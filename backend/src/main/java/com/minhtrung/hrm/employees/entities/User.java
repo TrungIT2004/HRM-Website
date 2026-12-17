@@ -61,6 +61,13 @@ public class User {
     @Column(nullable = false)
     private String profilePicUrl;
 
+    // S3/RustFS avatar storage fields
+    @Column(name = "avatar_s3_key", length = 500)
+    private String avatarS3Key;
+
+    @Column(name = "avatar_s3_bucket", length = 100)
+    private String avatarS3Bucket;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDate joinedDate;

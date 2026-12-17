@@ -12,6 +12,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.minhtrung.hrm.auth.enums.AuthErrorCode;
@@ -101,6 +102,21 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
                 "errorCode", "MALFORMED_REQUEST",
                 "msg", "Dữ liệu gửi lên sai định dạng (ví dụ giờ làm việc phải là HH:mm)."
+        ));
+    }
+
+    // ─── ENUM TYPE MISMATCH (400) ───────────────────────────────
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, Object>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        String paramName = ex.getName();
+        String value = ex.getValue() != null ? ex.getValue().toString() : "null";
+        String message = paramName != null
+                ? "Invalid value for parameter '" + paramName + "': " + value
+                : "Invalid parameter value: " + value;
+        log.warn("Parameter type mismatch: {}", message);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "errorCode", "BAD_REQUEST",
+                "msg", message
         ));
     }
 
@@ -240,6 +256,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
         log.warn("Invalid argument: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "errorCode", "BAD_REQUEST",
+                "msg", ex.getMessage()
+        ));
+    }
+
+    @ExceptionHandler(com.minhtrung.hrm.services.PhotoStorageException.class)
+    public ResponseEntity<Map<String, Object>> handlePhotoStorageException(com.minhtrung.hrm.services.PhotoStorageException ex) {
+        log.warn("File storage rejected upload: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
                 "errorCode", "BAD_REQUEST",
                 "msg", ex.getMessage()

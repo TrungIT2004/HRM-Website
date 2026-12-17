@@ -431,6 +431,7 @@ public class OvertimeService {
     @Transactional
     public String uploadOvertimePhoto(UUID userId, String action, org.springframework.web.multipart.MultipartFile file) {
         LocalDate today = LocalDate.now();
+        LocalTime now = LocalTime.now();
         User user = userRepository.findById(userId).orElseThrow(() -> {
             throw new OvertimeException(OvertimeErrorCode.USER_NOT_FOUND, "Không tìm thấy nhân viên");
         });
@@ -442,23 +443,25 @@ public class OvertimeService {
                 });
 
         String employeeCode = user.getEmployeeCode() != null ? user.getEmployeeCode() : "EMP" + userId.toString().substring(0, 8);
+        String fullName = user.getFirstName() + " " + user.getLastName();
         String baseName;
+        String reference;
         if ("in".equals(action)) {
             baseName = String.format("%s_%02d%02d_in", employeeCode,
-                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getHour() : LocalTime.now().getHour(),
-                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getMinute() : LocalTime.now().getMinute());
-            String reference = photoStorageService.store(file, "overtime", baseName);
+                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getHour() : now.getHour(),
+                    todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getMinute() : now.getMinute());
+            reference = photoStorageService.store(file, "attendance", "overtime", baseName, today, now, employeeCode, fullName);
             todayOvertime.setClockInPhotoKey(reference);
         } else {
             baseName = String.format("%s_%02d%02d_out", employeeCode,
-                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getHour() : LocalTime.now().getHour(),
-                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getMinute() : LocalTime.now().getMinute());
-            String reference = photoStorageService.store(file, "overtime", baseName);
+                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getHour() : now.getHour(),
+                    todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getMinute() : now.getMinute());
+            reference = photoStorageService.store(file, "attendance", "overtime", baseName, today, now, employeeCode, fullName);
             todayOvertime.setClockOutPhotoKey(reference);
         }
 
         overtimeRecordRepository.save(todayOvertime);
-        return photoStorageService.resolve(todayOvertime.getClockInPhotoKey());
+        return photoStorageService.resolve("attendance", reference);
     }
 
     // ─── XỬ LÝ DUYỆT / TỪ CHỐI ĐƠN TĂNG CA ───────────────────────────
@@ -834,7 +837,7 @@ public byte[] exportOvertimeToExcel(UserRole userRole, OvertimeFilterRequest fil
             return null;
         }
         try {
-            return photoStorageService.resolve(reference);
+            return photoStorageService.resolve("attendance", reference);
         } catch (Exception e) {
             log.warn("Could not resolve OT photo URL for reference {}: {}", reference, e.getMessage());
             return null;

@@ -14,4 +14,8 @@ import lombok.Setter;
 public class AvatarUploadResponse {
     private String profilePicUrl;
     private String message;
+    
+    // S3 storage fields
+    private String s3ObjectKey;
+    private String s3Bucket;
 }

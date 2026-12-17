@@ -1,5 +1,6 @@
 package com.minhtrung.hrm.employees.controllers;
 
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -36,6 +37,9 @@ import com.minhtrung.hrm.employees.dtos.responses.ContractResponse;
 import com.minhtrung.hrm.employees.dtos.responses.EmployeeDetailResponse;
 import com.minhtrung.hrm.employees.dtos.responses.EmployeeDirectoryItemResponse;
 import com.minhtrung.hrm.employees.dtos.responses.EmployeePublicProfile;
+import com.minhtrung.hrm.employees.entities.User;
+import com.minhtrung.hrm.employees.repositories.UserRepository;
+import com.minhtrung.hrm.employees.services.AvatarStorageService;
 import com.minhtrung.hrm.employees.services.EmployeeService;
 
 import jakarta.validation.Valid;
@@ -49,6 +53,8 @@ import lombok.extern.slf4j.Slf4j;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final UserRepository userRepository;
+    private final AvatarStorageService avatarStorageService;
 
     /**
      * API 0: Lấy danh sách danh bạ nhân viên (Tìm kiếm đa năng, lọc theo phòng ban & phân trang).
@@ -341,5 +347,44 @@ public class EmployeeController {
 
         AvatarUploadResponse response = employeeService.updateAvatar(userId, file, currentUser);
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Get presigned URL for avatar (for Google Doc Viewer, embedding, etc.)
+     * GET /api/employees/{userId}/avatar/presigned-url
+     */
+    @GetMapping("/{userId}/avatar/presigned-url")
+    public ResponseEntity<Map<String, Object>> getAvatarPresignedUrl(
+            @PathVariable UUID userId,
+            @RequestParam(value = "expiration", defaultValue = "3600") int expiration) {
+        TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
+        if (currentUser == null || currentUser.getUserId() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
+        }
+        
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy nhân viên với ID: " + userId));
+        
+        if (user.getAvatarS3Key() == null || user.getAvatarS3Bucket() == null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                "error", "Presigned URL only available for S3-stored avatars",
+                "userId", userId
+            ));
+        }
+        
+        // Cap expiration at 7 days (604800 seconds)
+        if (expiration > 604800) {
+            expiration = 604800;
+        }
+        
+        String presignedUrl = avatarStorageService.resolveAvatarWithTTL(user.getAvatarS3Key(), 
+            java.time.Duration.ofSeconds(expiration));
+        
+        return ResponseEntity.ok(Map.of(
+            "presigned_url", presignedUrl,
+            "userId", userId,
+            "fileName", user.getEmployeeCode() + "_" + user.getFirstName() + "_" + user.getLastName() + ".jpg",
+            "expiresIn", expiration
+        ));
     }
 }
