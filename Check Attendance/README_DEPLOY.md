@@ -26,5 +26,5 @@ OVERTIME_API_URL = f"{SERVER_URL}/api/overtime"
 ```bash
 python src/attendance.py
 ```
-* Bấm phím `m` để đổi chế độ (VÀO / RA / TĂNG CA).
+* Mặc định là chấm công thường. Bấm phím `m` để chuyển sang chế độ TĂNG CA (OT) — tự về chế độ thường sau 1 lần quét thành công hoặc sau 60 giây.
 * Bấm phím `q` để thoát chương trình.

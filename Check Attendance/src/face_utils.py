@@ -5,7 +5,6 @@ import time
 import cv2
 import numpy as np
 from pathlib import Path
-from deepface import DeepFace
 
 # Load environment variables from .env file
 try:
@@ -34,28 +33,38 @@ FACE_DIR = BASE_DIR / "faces"
 # === MODEL PATHS ===
 YUNET_MODEL_PATH = CASCADES_DIR / "face_detection_yunet_2023mar.onnx"
 ANTI_SPOOF_MODEL_PATH = CASCADES_DIR / "anti_spoof.onnx"  # FP32 model
+ARCFACE_MODEL_PATH = CASCADES_DIR / "arcface_w600k_r50.onnx"  # insightface w600k_r50, 512-d
 
-# === DEEPFACE CONFIG ===
-DEEPFACE_MODEL = "ArcFace"
+# ArcFace 112x112 reference 5 points (right eye, left eye, nose, right mouth, left mouth)
+ARCFACE_REF_POINTS = np.array([
+    [38.2946, 51.6963],
+    [73.5318, 51.5014],
+    [56.0252, 71.7366],
+    [41.5493, 92.3655],
+    [70.7299, 92.2041],
+], dtype=np.float32)
+
+# === RECOGNITION CONFIG ===
+# kept for backward-compat imports / log text
+DEEPFACE_MODEL = "ArcFace (w600k_r50)"
 DEEPFACE_DETECTOR = "yunet"
-DETECTOR_BACKEND = "skip"  # face already detected by YuNet
+DETECTOR_BACKEND = "yunet"
 
-# Single source of truth for bbox expansion (matches prepare_data.py training pipeline)
+# Single source of truth for bbox expansion (used by anti-spoof crop)
 BBOX_EXPANSION_FACTOR = 1.5
 
-# Recognition threshold (cosine distance) used by recognize_face_aggregated
-RECOGNITION_THRESHOLD = 0.27
+# Recognition threshold (cosine distance) used by recognize_face_aggregated.
+# Measured on real registration photos: same person ~0.26, different people ~0.72-0.83.
+RECOGNITION_THRESHOLD = 0.45
 
 # === DB CONFIG ===
 DB_CONFIG = {
     "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", "5432")),
     "database": os.getenv("DB_NAME", "hrm"),
     "user": os.getenv("DB_USER", "postgres"),
     "password": os.getenv("DB_PASSWORD", ""),
 }
-
-# === RECOGNITION CONFIG ===
-RECOGNITION_THRESHOLD = 0.27
 
 # === ANTI-SPOOFING CONFIG ===
 ANTI_SPOOFING_ENABLED = os.getenv("ANTI_SPOOF_ENABLED", "true").lower() == "true"
@@ -67,7 +76,7 @@ NUM_FRAMES_AGGREGATE = int(os.getenv("NUM_FRAMES_AGGREGATE", "5"))
 MIN_VALID_FRAMES = int(os.getenv("MIN_VALID_FRAMES", "3"))
 
 # === BACKEND API CONFIG ===
-BACKEND_BASE_URL = os.getenv("BACKEND_BASE_URL", "http://localhost:8080")
+BACKEND_BASE_URL = os.getenv("BACKEND_BASE_URL", "http://localhost:8081")
 ATTENDANCE_API_URL = f"{BACKEND_BASE_URL}/api/attendances"
 OVERTIME_API_URL = f"{BACKEND_BASE_URL}/api/overtime"
 
@@ -77,7 +86,8 @@ OVERTIME_API_URL = f"{BACKEND_BASE_URL}/api/overtime"
 
 # === CACHE ===
 _yunet_detector = None
-_deepface_models = {}
+_arcface_session = None
+_arcface_input_name = None
 _anti_spoof_session = None
 _anti_spoof_input_name = None
 
@@ -129,7 +139,12 @@ def get_yunet_detector():
 
 
 def detect_faces_yunet(frame: np.ndarray):
-    """Detect faces using YuNet. Returns list of (top, right, bottom, left)."""
+    """Detect faces using YuNet.
+
+    Returns a list of raw YuNet rows: [x, y, w, h, 5x landmark (x,y), score].
+    Use face_bbox(row) for the clipped (top, right, bottom, left) box and
+    row[4:14] for the 5 alignment landmarks.
+    """
     yunet = get_yunet_detector()
     yunet.setInputSize((frame.shape[1], frame.shape[0]))
     _, faces = yunet.detect(frame)
@@ -137,21 +152,13 @@ def detect_faces_yunet(frame: np.ndarray):
     if faces is None or len(faces) == 0:
         return []
 
-    face_locations = []
-    for face in faces:
-        x, y, w, h = face[:4].astype(int)
-        left, top = x, y
-        right, bottom = x + w, y + h
+    return [face for face in faces if face[2] > 0 and face[3] > 0]
 
-        left = max(0, left)
-        top = max(0, top)
-        right = min(frame.shape[1], right)
-        bottom = min(frame.shape[0], bottom)
 
-        if right > left and bottom > top:
-            face_locations.append((top, right, bottom, left))
-
-    return face_locations
+def face_bbox(face_row: np.ndarray):
+    """Return (top, right, bottom, left) clipped to nothing (raw) from a YuNet row."""
+    x, y, w, h = face_row[:4].astype(int)
+    return (y, x + w, y + h, x)
 
 
 def expand_and_crop_face(frame: np.ndarray, x: int, y: int, w: int, h: int) -> np.ndarray:
@@ -190,42 +197,51 @@ def expand_and_crop_face(frame: np.ndarray, x: int, y: int, w: int, h: int) -> n
     return face_crop
 
 
-def get_deepface_models():
-    global _deepface_models
-    if "recognition" not in _deepface_models:
-        print(f"[INFO] Loading DeepFace recognition model: {DEEPFACE_MODEL}")
-        _deepface_models["recognition"] = DeepFace.build_model(DEEPFACE_MODEL)
-        print(f"[OK] Loaded {DEEPFACE_MODEL}")
-    return _deepface_models
+def get_recognition_model():
+    """Load the ArcFace w600k_r50 ONNX session (512-d) via onnxruntime."""
+    global _arcface_session, _arcface_input_name
+    if _arcface_session is None:
+        import onnxruntime as ort
+        if not ARCFACE_MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"ArcFace model not found at {ARCFACE_MODEL_PATH}. "
+                "Download w600k_r50 recognition ONNX into src/cascades/."
+            )
+        print("[INFO] Loading ArcFace recognition model: w600k_r50 (512-d)")
+        sess_options = ort.SessionOptions()
+        sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        _arcface_session = ort.InferenceSession(
+            str(ARCFACE_MODEL_PATH),
+            sess_options=sess_options,
+            providers=["CPUExecutionProvider"],
+        )
+        _arcface_input_name = _arcface_session.get_inputs()[0].name
+        print("[OK] Loaded ArcFace w600k_r50")
+    return _arcface_session
 
 
-def extract_face_embedding(face_crop_bgr: np.ndarray) -> np.ndarray:
+def extract_face_embedding(frame: np.ndarray, face_row: np.ndarray) -> np.ndarray:
     """
-    Extract ArcFace 512-dim embedding from face crop using DeepFace.
-    Returns L2-normalized embedding or None on failure.
+    Align the face (YuNet 5 landmarks) to the ArcFace 112x112 template and
+    return an L2-normalized 512-d embedding. Returns None on failure.
     """
     try:
-        face_rgb = cv2.cvtColor(face_crop_bgr, cv2.COLOR_BGR2RGB)
-        get_deepface_models()
-
-        embedding_objs = DeepFace.represent(
-            img_path=face_rgb,
-            model_name=DEEPFACE_MODEL,
-            detector_backend=DETECTOR_BACKEND,
-            enforce_detection=False,
-            align=True,
-        )
-
-        if not embedding_objs:
+        sess = get_recognition_model()
+        points = np.asarray(face_row[4:14], dtype=np.float32).reshape(5, 2)
+        M, _ = cv2.estimateAffinePartial2D(points, ARCFACE_REF_POINTS, method=cv2.LMEDS)
+        if M is None:
+            M, _ = cv2.estimateAffinePartial2D(points, ARCFACE_REF_POINTS)
+        if M is None:
             return None
 
-        embedding = np.array(embedding_objs[0]["embedding"], dtype=np.float64)
+        aligned = cv2.warpAffine(frame, M, (112, 112), borderValue=0.0)
+        rgb = cv2.cvtColor(aligned, cv2.COLOR_BGR2RGB).astype(np.float32)
+        rgb = (rgb - 127.5) / 127.5
+        blob = np.transpose(rgb, (2, 0, 1))[None, ...].astype(np.float32)
 
-        norm = np.linalg.norm(embedding)
-        if norm > 0:
-            embedding = embedding / norm
-
-        return embedding
+        out = sess.run(None, {_arcface_input_name: blob})[0].reshape(-1).astype(np.float64)
+        norm = np.linalg.norm(out)
+        return out / norm if norm > 0 else out
 
     except Exception as e:
         print(f"[WARN] Lỗi trích xuất embedding: {e}")
@@ -280,7 +296,7 @@ def load_employees(cur):
     return employee_ids, employee_names, employee_embeddings
 
 
-def recognize_face_aggregated(face_embeddings_buffer, employee_embeddings, employee_ids, employee_names, threshold=0.27):
+def recognize_face_aggregated(face_embeddings_buffer, employee_embeddings, employee_ids, employee_names, threshold=RECOGNITION_THRESHOLD):
     """Recognize face using aggregated embedding. Returns (user_id, fullname, error)."""
     if not face_embeddings_buffer:
         return None, None, "face_not_found"

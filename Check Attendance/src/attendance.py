@@ -28,6 +28,7 @@ from face_utils import (
     open_camera,
     get_yunet_detector,
     detect_faces_yunet,
+    face_bbox,
     expand_and_crop_face,
     extract_face_embedding,
     aggregate_embeddings,
@@ -56,6 +57,7 @@ AUDIO_FILES = {
     "ot_clock_out":         AUDIO_DIR / "ot_clock_out.mp3",
     "no_ot_record":         AUDIO_DIR / "no_ot_record.mp3",
     "insufficient_ot_time": AUDIO_DIR / "insufficient_ot_time.mp3",
+    "invalid_time_in":      AUDIO_DIR / "invalid_time_in.mp3",
     "spoof_detected":       AUDIO_DIR / "spoof_detected.mp3",
 }
 
@@ -67,6 +69,7 @@ STATUS_CONFIG = {
     "ot_out":               {"sound": "ot_clock_out",         "label": "OT TAN CA",           "color": (0, 255, 255), "folder": "ot_out",    "file": "ot_out"},
     "no_ot_record":         {"sound": "no_ot_record",         "label": "KHONG CO LICH OT DUOC DUYET", "color": (0, 0, 255), "folder": None,        "file": None},
     "insufficient_ot_time": {"sound": "insufficient_ot_time", "label": "CHUA DU GIO OT (Toi thieu 1h)", "color": (0, 0, 255), "folder": None,        "file": None},
+    "invalid_ot_time":      {"sound": "invalid_time_in",      "label": "NGOAI KHUNG GIO TANG CA", "color": (0, 0, 255), "folder": None,        "file": None},
     "too_soon":             {"sound": "too_soon",             "label": "CHUA DU GIO (Can doi >1 tieng)", "color": (0, 0, 255), "folder": None,        "file": None},
     "not_working_day":      {"sound": "not_working_day",      "label": "KHONG CO LICH LAM VIEC / OT", "color": (0, 0, 255), "folder": None,        "file": None},
     "system_error":         {"sound": "system_error",         "label": "LOI DU LIEU HE THONG", "color": (0, 0, 255), "folder": None,        "file": None},
@@ -82,6 +85,8 @@ COOLDOWN_CONFIG = {
     "status_hold": 5.0,
     "process_interval": 1.0,
 }
+
+MODE_OT_TIMEOUT = 60.0
 
 _last = {
     "global": 0.0,
@@ -196,6 +201,9 @@ def mark_overtime_attendance(user_id, fullname, now):
                 elif error_code == "INSUFFICIENT_OT_TIME":
                     print(f"[ERROR] {fullname}: Chưa đủ thời gian OT (tối thiểu 1 tiếng).")
                     return "insufficient_ot_time"
+                elif error_code == "INVALID_TIME":
+                    print(f"[ERROR] {fullname}: {error_data.get('msg', 'Ngoài khung giờ chấm công tăng ca.')}")
+                    return "invalid_ot_time"
                 else:
                     print(f"[ERROR] {fullname}: Lỗi OT ({error_code}).")
                     return "system_error"
@@ -205,20 +213,13 @@ def mark_overtime_attendance(user_id, fullname, now):
         print(f"[WARN] Lỗi kết nối API OT: {e}")
         return "network_error"
 
-def mark_attendance(user_id, fullname, now, mode="AUTO"):
+def mark_attendance(user_id, fullname, now, mode="REGULAR"):
     if mode == "OVERTIME":
         return mark_overtime_attendance(user_id, fullname, now)
 
     status, error_code = mark_regular_attendance(user_id, fullname, now)
     if status is not None:
         return status
-
-    if mode == "AUTO" and error_code in ["NOT_WORK_DAY", "ATTENDANCE_NOT_FOUND"]:
-        print(f"[INFO] {fullname}: Không thuộc ca thường ({error_code}). Kiểm tra lịch OT...")
-        ot_status = mark_overtime_attendance(user_id, fullname, now)
-        if ot_status == "no_ot_record":
-            return "not_working_day"
-        return ot_status
 
     if error_code == "NOT_WORK_DAY":
         return "not_working_day"
@@ -253,6 +254,8 @@ def save_scan_photo(user_id, fullname, status, now, frame):
 
         # Determine action for API: "in" or "out"
         action = "in" if type_name.endswith("_in") else "out"
+        # OT photos go to the overtime endpoint; regular to attendance
+        base_url = OVERTIME_API_URL if type_name.startswith("ot_") else ATTENDANCE_API_URL
 
         temp_dir = PHOTO_DIR / "temp"
         temp_dir.mkdir(parents=True, exist_ok=True)
@@ -264,7 +267,7 @@ def save_scan_photo(user_id, fullname, status, now, frame):
             return None
 
         # Upload via multipart POST to backend
-        success, reference = upload_photo_to_backend(user_id, action, str(temp_path))
+        success, reference = upload_photo_to_backend(user_id, action, str(temp_path), base_url)
 
         # Keep local copy in attendance_photos/{folder}/
         local_dir = PHOTO_DIR / cfg["folder"]
@@ -291,10 +294,12 @@ def save_scan_photo(user_id, fullname, status, now, frame):
         print(f"[WARN] Loi luu anh cham cong: {e}")
         return None
 
-def upload_photo_to_backend(user_id: str, action: str, file_path: str) -> tuple[bool, str | None]:
+def upload_photo_to_backend(user_id: str, action: str, file_path: str,
+                            base_url: str = ATTENDANCE_API_URL) -> tuple[bool, str | None]:
     """
     Upload anh cham cong qua multipart POST den backend.
-    API: POST {ATTENDANCE_API_URL}/{user_id}/photo?action=in|out
+    API: POST {base_url}/{user_id}/photo?action=in|out
+    base_url = OVERTIME_API_URL cho OT, ATTENDANCE_API_URL cho ca thuong.
     Khong lam block luong cham cong: loi duoc bat va chi in canh bao.
     Tra ve (success, reference_key)
     """
@@ -302,7 +307,7 @@ def upload_photo_to_backend(user_id: str, action: str, file_path: str) -> tuple[
         with open(file_path, "rb") as f:
             files = {"file": (os.path.basename(file_path), f, "image/jpeg")}
             resp = requests.post(
-                f"{ATTENDANCE_API_URL}/{user_id}/photo",
+                f"{base_url}/{user_id}/photo",
                 files=files,
                 params={"action": action},
                 timeout=15
@@ -322,11 +327,12 @@ def upload_photo_to_backend(user_id: str, action: str, file_path: str) -> tuple[
         return False, None
 
 # === MAIN LOOP ===
-def run_attendance(mode="AUTO"):
-    print("[INFO] Khởi tạo DeepFace models...")
-    from face_utils import get_deepface_models
-    get_deepface_models()
-    print("[OK] DeepFace models sẵn sàng")
+def run_attendance(mode="REGULAR"):
+    mode = mode.upper()
+    print("[INFO] Khởi tạo ArcFace recognition model...")
+    from face_utils import get_recognition_model
+    get_recognition_model()
+    print("[OK] ArcFace w600k_r50 sẵn sàng")
 
     get_yunet_detector()
 
@@ -354,7 +360,7 @@ def run_attendance(mode="AUTO"):
         return
 
     print("[OK] Hệ thống chấm công đang chạy...")
-    print("[INFO] Nhấn 'q' hoặc nhấn nút X để thoát.")
+    print("[INFO] Nhấn 'm' để chuyển chế độ THƯỜNG/OT, 'q' hoặc nút X để thoát.")
 
     cv2.namedWindow("Cham cong", cv2.WINDOW_NORMAL)
 
@@ -371,6 +377,7 @@ def run_attendance(mode="AUTO"):
     face_embeddings_buffer = []
     current_face_bbox = None
     frames_since_detection = 0
+    ot_mode_until = runtime_clock() + MODE_OT_TIMEOUT if mode == "OVERTIME" else None
 
     def show_status(text, color):
         nonlocal status_text, status_color, status_until
@@ -392,6 +399,11 @@ def run_attendance(mode="AUTO"):
         read_failures = 0
 
         now_ts = runtime_clock()
+        if mode == "OVERTIME" and ot_mode_until is not None and now_ts >= ot_mode_until:
+            mode = "REGULAR"
+            ot_mode_until = None
+            print("[INFO] Hết 60 giây chờ OT, tự chuyển về chế độ THƯỜNG.")
+            show_status("HET 60s - VE CHE DO THUONG", (0, 255, 0))
         due = now_ts >= next_process_time
 
         if due:
@@ -404,11 +416,13 @@ def run_attendance(mode="AUTO"):
         else:
             face_locations = []
 
-        for (top, right, bottom, left) in face_locations:
+        for face_row in face_locations:
+            top, right, bottom, left = face_bbox(face_row)
             cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)
 
         if due and not _any_cooldown(now_ts) and len(face_locations) > 0:
-            top, right, bottom, left = face_locations[0]
+            face_row = face_locations[0]
+            top, right, bottom, left = face_bbox(face_row)
             current_face_bbox = (top, right, bottom, left)
             frames_since_detection = 0
 
@@ -443,7 +457,7 @@ def run_attendance(mode="AUTO"):
                     else:
                         spoof_consecutive = 0
 
-            embedding = extract_face_embedding(face_crop)
+            embedding = extract_face_embedding(frame, face_row)
 
             if embedding is not None:
                 face_embeddings_buffer.append(embedding)
@@ -462,6 +476,9 @@ def run_attendance(mode="AUTO"):
                     if now_ts - last_response >= COOLDOWN_CONFIG["per_user"]:
                         now = datetime.datetime.now()
                         status = mark_attendance(user_id, fullname, now, mode=mode)
+                        if mode == "OVERTIME" and status in ("ot_in", "ot_out"):
+                            mode = "REGULAR"
+                            ot_mode_until = None
 
                         cfg = STATUS_CONFIG.get(status, {})
                         sound_key = cfg.get("sound")
@@ -512,10 +529,34 @@ def run_attendance(mode="AUTO"):
         cv2.putText(frame, model_str, (10, 440),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1)
 
+        if mode == "OVERTIME":
+            if ot_mode_until is not None:
+                remaining = max(0, int(ot_mode_until - runtime_clock() + 0.999))
+                mode_text = f"MODE: TANG CA (OT) - {remaining}s"
+            else:
+                mode_text = "MODE: TANG CA (OT)"
+            mode_color = (0, 165, 255)
+        else:
+            mode_text = "MODE: CHAM CONG THUONG (Nhan 'm' de doi)"
+            mode_color = (0, 255, 0)
+        cv2.putText(frame, mode_text, (10, 468),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, mode_color, 2)
+
         cv2.imshow("Cham cong", frame)
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
             break
+        if key == ord('m'):
+            if mode == "REGULAR":
+                mode = "OVERTIME"
+                ot_mode_until = runtime_clock() + MODE_OT_TIMEOUT
+                print(f"[INFO] Đã chuyển sang chế độ TĂNG CA (OT) trong {int(MODE_OT_TIMEOUT)}s.")
+                show_status("DA CHUYEN SANG CHE DO TANG CA (OT)", (0, 165, 255))
+            else:
+                mode = "REGULAR"
+                ot_mode_until = None
+                print("[INFO] Đã chuyển về chế độ CHẤM CÔNG THƯỜNG.")
+                show_status("DA CHUYEN VE CHE DO THUONG", (0, 255, 0))
 
         if cv2.getWindowProperty("Cham cong", cv2.WND_PROP_VISIBLE) < 1:
             break
@@ -529,7 +570,7 @@ def run_attendance(mode="AUTO"):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test-time", help="Set time for testing (YYYY-MM-DD HH:MM:SS)")
-    parser.add_argument("--mode", choices=["AUTO", "OVERTIME"], default="AUTO", help="Attendance mode (default: AUTO)")
+    parser.add_argument("--mode", choices=["REGULAR", "OVERTIME"], default="REGULAR", help="Attendance mode (default: REGULAR)")
     args = parser.parse_args()
 
     if args.test_time:

@@ -5,7 +5,6 @@ import os
 import sys
 import psycopg2
 from pathlib import Path
-from deepface import DeepFace
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding='utf-8')
@@ -20,7 +19,6 @@ from face_utils import (
     open_camera,
     get_yunet_detector,
     detect_faces_yunet,
-    expand_and_crop_face,
     extract_face_embedding,
 )
 
@@ -107,14 +105,8 @@ def main():
                 print("❌ Không tìm thấy khuôn mặt trong khung hình!")
                 continue
 
-            top, right, bottom, left = face_locations[0]
-            x, y, w, h = left, top, right - left, bottom - top
-            face_crop = expand_and_crop_face(frame, x, y, w, h)
-            if face_crop.size == 0:
-                print("❌ Không cắt được vùng khuôn mặt!")
-                continue
-
-            embedding = extract_face_embedding(face_crop)
+            face_row = face_locations[0]
+            embedding = extract_face_embedding(frame, face_row)
             if embedding is None:
                 print("❌ Không trích xuất được embedding từ khuôn mặt!")
                 continue
