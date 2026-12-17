@@ -98,7 +98,8 @@ public class DocumentController {
 
         if (doc.getS3ObjectKey() == null || doc.getS3Bucket() == null) {
             return ResponseEntity.badRequest().body(Map.of(
-                "error", "Presigned URL only available for S3-stored documents",
+                "errorCode", "BAD_REQUEST",
+                "msg", "Tài liệu không được lưu trên S3 nên không thể tạo presigned URL",
                 "documentId", documentId
             ));
         }
@@ -111,7 +112,8 @@ public class DocumentController {
         String presignedUrl = documentService.getPresignedUrl(documentId, expiration);
         if (presignedUrl == null) {
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of(
-                "error", "S3 presigner is not configured",
+                "errorCode", "SERVICE_UNAVAILABLE",
+                "msg", "Chưa cấu hình S3 presigner",
                 "documentId", documentId
             ));
         }

@@ -41,7 +41,6 @@ public class PhotoStorageService {
 
     private static final String LOCAL_PREFIX = "/uploads/";
     private static final Duration URL_TTL = Duration.ofMinutes(15);
-    private static final DateTimeFormatter DATE_PATH = DateTimeFormatter.ofPattern("yyyy/MM/dd");
 
     // Bucket-specific configurations
     private static final String BUCKET_ATTENDANCE = "diem-danh-khuon-mat";
@@ -133,31 +132,31 @@ public class PhotoStorageService {
         validate(file, config);
         
         String bucketName = getBucketName(bucketType);
-        String s3Key = buildObjectKey(bucketType, prefix, baseName, date, time, employeeCode, fullName);
+        String objectKey = buildObjectKey(bucketType, prefix, baseName, date, time, employeeCode, fullName,
+                extensionFromContentType(file.getContentType()));
         
         if (bucketEnabled(bucketName)) {
             try {
                 s3.putObject(PutObjectRequest.builder()
                                 .bucket(bucketName)
-                                .key(s3Key)
+                                .key(objectKey)
                                 .contentType(file.getContentType())
                                 .build(),
                         RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
-                return s3Key;
+                return objectKey;
             } catch (Exception e) {
                 log.warn("File upload to bucket '{}' failed, falling back to local disk: {}", bucketName, e.getMessage());
             }
         }
         
-        // Local fallback
-        String localKey = buildObjectKey(bucketType, prefix, baseName, date, time, employeeCode, fullName);
+        // Local fallback uses the exact same object key as S3 would
         try {
-            Path target = localRoot.resolve(config.localBucketName).resolve(localKey).normalize();
+            Path target = localRoot.resolve(config.localBucketName).resolve(objectKey).normalize();
             Files.createDirectories(target.getParent());
             try (InputStream in = file.getInputStream()) {
                 Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
             }
-            return LOCAL_PREFIX + config.localBucketName + "/" + localKey;
+            return LOCAL_PREFIX + config.localBucketName + "/" + objectKey;
         } catch (Exception e) {
             log.warn("File could not be stored on local disk either: {}", e.getMessage());
             return null;
@@ -184,8 +183,9 @@ public class PhotoStorageService {
 
     /**
      * Resolve a stored reference to a presigned URL (for S3) or local path.
-     * When app.public-domain is set, returns a public URL through Nginx (/s3/<bucket>/<key>)
-     * so browser clients can reach it; otherwise returns the S3 presigned URL.
+     * Attendance photos are always returned as short-lived presigned GET URLs (biometric data,
+     * bucket must not be public-read). When app.public-domain is set, other buckets return a
+     * public URL through Nginx (/s3/<bucket>/<key>).
      */
     public String resolve(String bucketType, String reference) {
         if (isBlank(reference)) {
@@ -195,7 +195,7 @@ public class PhotoStorageService {
             return reference;
         }
         String bucketName = getBucketName(bucketType);
-        if (!isBlank(publicDomain)) {
+        if (!isBlank(publicDomain) && !"attendance".equals(bucketType)) {
             return "%s/s3/%s/%s".formatted(publicDomain, bucketName, reference);
         }
         if (presigner == null) {
@@ -300,21 +300,25 @@ public class PhotoStorageService {
      * Documents/Forms: category/filename (no date folders)
      * Avatars: EMP001_Hoang-Le-Minh-Trung.jpg (flat structure)
      */
-    private String buildObjectKey(String bucketType, String prefix, String baseName, 
-                                  LocalDate date, LocalTime time, String employeeCode, String fullName) {
+    private String buildObjectKey(String bucketType, String prefix, String baseName,
+                                  LocalDate date, LocalTime time, String employeeCode, String fullName,
+                                  String contentTypeExt) {
         String uuid8 = UUID.randomUUID().toString().substring(0, 8);
         String ext = getExtension(baseName);
+        if (ext.isEmpty()) {
+            ext = contentTypeExt;
+        }
         String fileName = (baseName.contains(".") ? baseName.substring(0, baseName.lastIndexOf('.')) : baseName) + "_" + uuid8 + (ext.isEmpty() ? "" : "." + ext);
         
         return switch (bucketType) {
-            case "attendance" -> buildAttendanceKey(prefix, fileName, date, time, employeeCode, fullName);
+            case "attendance" -> buildAttendanceKey(prefix, baseName, uuid8, ext, date, time, employeeCode, fullName);
             case "documents", "forms" -> buildDocumentKey(prefix, fileName, date);
             case "avatars" -> buildAvatarKey(employeeCode, fullName, fileName);
             default -> throw new IllegalArgumentException("Unknown bucket type: " + bucketType);
         };
     }
 
-    private String buildAttendanceKey(String prefix, String fileName, LocalDate date, LocalTime time, 
+    private String buildAttendanceKey(String prefix, String baseName, String uuid8, String ext, LocalDate date, LocalTime time,
                                       String employeeCode, String fullName) {
         String yearFolder = "nam_" + date.getYear();
         String monthFolder = MONTH_NAMES_VI[date.getMonthValue()];
@@ -323,10 +327,23 @@ public class PhotoStorageService {
         
         String mainFolder = "attendance".equals(prefix) ? FOLDER_REGULAR : FOLDER_OVERTIME;
         String timeStr = time.format(DateTimeFormatter.ofPattern("HH_mm_ss"));
-        String actionFolder = fileName.contains("_in") ? "vao" : "ra";
-        String finalFileName = actionFolder + "_" + timeStr + ".jpg";
+        String actionFolder = baseName.contains("_in") ? "vao" : "ra";
+        String safeExt = ext.isEmpty() ? "jpg" : ext;
+        String finalFileName = actionFolder + "_" + timeStr + "_" + uuid8 + "." + safeExt;
         
         return "%s/%s/%s/%s/%s/%s".formatted(mainFolder, yearFolder, monthFolder, dayOfWeekFolder, empFolder, finalFileName);
+    }
+
+    private static String extensionFromContentType(String contentType) {
+        if (contentType == null) {
+            return "";
+        }
+        return switch (contentType.toLowerCase(Locale.ROOT)) {
+            case "image/jpeg" -> "jpg";
+            case "image/png" -> "png";
+            case "image/webp" -> "webp";
+            default -> "";
+        };
     }
 
     private String buildDocumentKey(String prefix, String fileName, LocalDate date) {

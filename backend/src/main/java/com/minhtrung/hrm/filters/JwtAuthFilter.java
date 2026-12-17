@@ -57,9 +57,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         "/api/notifications"
     );
 
-    private static final List<String> PUBLIC_PATHS = List.of(
-        "/api/ai/public/documents"   // Google Doc Viewer - no JWT
-    );
+    // Google Doc Viewer fetches without JWT: only the public download route is anonymous
+    private static final String PUBLIC_DOWNLOAD_PATTERN = "^/api/ai/public/documents/[0-9a-fA-F-]+/download$";
 
     JwtAuthFilter(JwtService jwtService, ClientInfoService clientInfoService,
             StringRedisTemplate redisTemplate) {
@@ -85,7 +84,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return false;
         }
         // Check public paths first
-        if (PUBLIC_PATHS.stream().anyMatch(path::startsWith)) {
+        if ("GET".equalsIgnoreCase(method) && path.matches(PUBLIC_DOWNLOAD_PATTERN)) {
             return false;
         }
         return PROTECTED_PATHS.stream().anyMatch(path::startsWith);

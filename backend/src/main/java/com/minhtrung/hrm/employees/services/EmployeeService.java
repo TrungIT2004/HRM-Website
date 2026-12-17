@@ -158,7 +158,7 @@ public class EmployeeService {
                 .employeeCode(user.getEmployeeCode())
                 .fullName(user.getFirstName() + " " + user.getLastName())
                 .email(user.getEmail())
-                .profilePicUrl(user.getProfilePicUrl())
+                .profilePicUrl(resolveAvatarUrl(user))
                 .departmentName(user.getDepartment() != null ? user.getDepartment().getName() : null)
                 .jobTitle(user.getJob() != null ? user.getJob().getTitle() : null)
                 .isActive(user.isActive())
@@ -239,7 +239,7 @@ public class EmployeeService {
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .fullName(user.getFirstName() + " " + user.getLastName())
-                .profilePicUrl(user.getProfilePicUrl())
+                .profilePicUrl(resolveAvatarUrl(user))
                 .gender(user.getGender())
                 .birthDate(user.getBirthDate())
                 .joinedDate(user.getJoinedDate())
@@ -953,8 +953,11 @@ public class EmployeeService {
         String s3Bucket = null;
         
         if (s3Key != null && !s3Key.startsWith("/uploads/")) {
-            // Stored in S3 - will be resolved to presigned URL when needed
-            avatarUrl = s3Key;
+            // Stored in S3 - resolve to a usable URL (public domain or short-lived presigned)
+            avatarUrl = avatarStorageService.resolveAvatar(s3Key);
+            if (avatarUrl == null) {
+                avatarUrl = s3Key;
+            }
             s3Bucket = "avatar";
             log.info("Avatar uploaded to S3: {}/{}", s3Bucket, s3Key);
         } else {
@@ -977,5 +980,15 @@ public class EmployeeService {
                 .s3ObjectKey(s3Key != null && !s3Key.startsWith("/uploads/") ? s3Key : null)
                 .s3Bucket(s3Bucket)
                 .build();
+    }
+
+    private String resolveAvatarUrl(User user) {
+        if (user.getAvatarS3Key() != null && !user.getAvatarS3Key().isBlank()) {
+            String resolved = avatarStorageService.resolveAvatar(user.getAvatarS3Key());
+            if (resolved != null) {
+                return resolved;
+            }
+        }
+        return user.getProfilePicUrl();
     }
 }

@@ -242,13 +242,17 @@ public class AttendanceService {
                     todayAttendance.getClockInTime() != null ? todayAttendance.getClockInTime().getHour() : now.getHour(),
                     todayAttendance.getClockInTime() != null ? todayAttendance.getClockInTime().getMinute() : now.getMinute());
             reference = photoStorageService.store(file, "attendance", "attendance", baseName, today, now, employeeCode, fullName);
-            todayAttendance.setClockInPhotoKey(reference);
+            if (reference != null) {
+                todayAttendance.setClockInPhotoKey(reference);
+            }
         } else {
             baseName = String.format("%s_%02d%02d_out", employeeCode,
                     todayAttendance.getClockOutTime() != null ? todayAttendance.getClockOutTime().getHour() : now.getHour(),
                     todayAttendance.getClockOutTime() != null ? todayAttendance.getClockOutTime().getMinute() : now.getMinute());
             reference = photoStorageService.store(file, "attendance", "attendance", baseName, today, now, employeeCode, fullName);
-            todayAttendance.setClockOutPhotoKey(reference);
+            if (reference != null) {
+                todayAttendance.setClockOutPhotoKey(reference);
+            }
         }
 
         attendanceRepository.save(todayAttendance);

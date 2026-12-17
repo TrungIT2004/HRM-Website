@@ -52,7 +52,7 @@ class PhotoStorageServiceTest {
 
         // Local filesystem uses same format as S3 (hyphens/underscores, no spaces anywhere)
         assertTrue(reference.startsWith("/uploads/diem-danh-khuon-mat/"), reference);
-        assertTrue(reference.matches("/uploads/diem-danh-khuon-mat/ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}\\.jpg"), reference);
+        assertTrue(reference.matches("/uploads/diem-danh-khuon-mat/ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}_[0-9a-f]{8}\\.jpg"), reference);
         assertTrue(Files.exists(tempDir.resolve(reference.substring("/uploads/".length()))));
     }
 
@@ -69,7 +69,7 @@ class PhotoStorageServiceTest {
         verify(s3).putObject(request.capture(), any(RequestBody.class));
         assertEquals(BUCKET, request.getValue().bucket());
         // S3 key does NOT include bucket name
-        assertTrue(request.getValue().key().matches("ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}\\.jpg"),
+        assertTrue(request.getValue().key().matches("ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}_[0-9a-f]{8}\\.jpg"),
                 request.getValue().key());
         assertFalse(request.getValue().key().startsWith("/"));
         assertEquals(request.getValue().key(), reference);
@@ -89,7 +89,7 @@ class PhotoStorageServiceTest {
 
         // Falls back to local with same format
         assertTrue(reference.startsWith("/uploads/diem-danh-khuon-mat/"), reference);
-        assertTrue(reference.matches("/uploads/diem-danh-khuon-mat/ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}\\.jpg"), reference);
+        assertTrue(reference.matches("/uploads/diem-danh-khuon-mat/ngay-lam-viec/nam_\\d{4}/thang_\\d{2}/thu_\\d+_ngay_\\d+/EMP001_test_user/vao_\\d{2}_\\d{2}_\\d{2}_[0-9a-f]{8}\\.jpg"), reference);
         assertTrue(Files.exists(tempDir.resolve(reference.substring("/uploads/".length()))));
     }
 
@@ -131,6 +131,29 @@ class PhotoStorageServiceTest {
         String url = service.resolve("documents", "contract.pdf");
 
         assertEquals("https://workapp.com.vn/s3/tai-lieu-doanh-nghiep/contract.pdf", url);
+    }
+
+    @Test
+    void resolveAttendanceUsesPresignedUrlEvenWhenPublicDomainConfigured() {
+        PhotoStorageService service = new PhotoStorageService(tempDir, BUCKET, null, null,
+                null, mock(S3Client.class), presigner(), "https://workapp.com.vn");
+
+        String url = service.resolve("attendance", "ngay-lam-viec/nam_2026/a.jpg");
+
+        assertTrue(url.startsWith("http://localhost:9000/" + BUCKET + "/"), url);
+        assertTrue(url.contains("X-Amz-Signature="), url);
+    }
+
+    @Test
+    void attendanceKeyUsesContentTypeExtensionAndUniqueSuffix() {
+        PhotoStorageService service = new PhotoStorageService(tempDir, null, null, null, null, null, null, "");
+        MultipartFile png = new MockMultipartFile("file", "clock_in.png", "image/png", new byte[]{(byte) 0x89, 0x50});
+
+        String first = service.store(png, "attendance", "attendance", BASE_NAME, LocalDate.now(), LocalTime.now(), "EMP001", "Test User");
+        String second = service.store(png, "attendance", "attendance", BASE_NAME, LocalDate.now(), LocalTime.now(), "EMP001", "Test User");
+
+        assertTrue(first.matches(".*/vao_\\d{2}_\\d{2}_\\d{2}_[0-9a-f]{8}\\.png"), first);
+        assertFalse(first.equals(second));
     }
 
     @Test

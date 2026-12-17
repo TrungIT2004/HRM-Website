@@ -282,9 +282,6 @@ public class AiController {
             @PathVariable String documentId,
             @RequestParam(value = "expiration", defaultValue = "3600") int expiration) {
         TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
-        if (currentUser == null || currentUser.getUserId() == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
-        }
         // Cap expiration at 7 days
         if (expiration > 604800) {
             expiration = 604800;
@@ -302,9 +299,6 @@ public class AiController {
     @GetMapping("/documents/{documentId}/preview-token")
     public ResponseEntity<Map<String, Object>> getDocumentPreviewToken(@PathVariable String documentId) {
         TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
-        if (currentUser == null || currentUser.getUserId() == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
-        }
         String enforcementUserDept = effectiveDownloadDept(documentId, currentUser);
         long expiresAt = System.currentTimeMillis() / 1000 + PREVIEW_TOKEN_TTL_SECONDS;
         String token = signPreviewToken(documentId, enforcementUserDept, expiresAt);
