@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, BackgroundTasks, Query, Header, Security
 from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.background import BackgroundTask
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -24,6 +25,7 @@ from src.pipeline import IngestionPipeline
 from src.embeddings.local_embedder import LocalEmbedder
 from src.chat.chat_service import ChatService
 from src.db.session import get_db_connection
+from src.storage.s3_storage import s3_storage
 
 app = FastAPI(
     title="HRM AI RAG Service",
@@ -50,6 +52,21 @@ async def verify_internal_secret(x_internal_secret: Optional[str] = Header(None)
                 status_code=403,
                 detail="Truy cập bị từ chối: Thiếu hoặc sai header 'X-Internal-Secret'. Chỉ Spring Boot backend mới có quyền gọi API này."
             )
+
+
+def check_department_access(user_dept: Optional[str], allowed_departments) -> None:
+    """PBAC: nếu có user_dept thì phải nằm trong allowed_departments (hoặc tài liệu mở cho ALL)."""
+    if not user_dept or not user_dept.strip():
+        return
+    clean_dept = urllib.parse.unquote(user_dept).strip()
+    while "%" in clean_dept:
+        clean_dept = urllib.parse.unquote(clean_dept).strip()
+    if "ALL" in allowed_departments or clean_dept in allowed_departments:
+        return
+    raise HTTPException(
+        status_code=403,
+        detail=f"Nhân viên phòng ban '{clean_dept}' không có quyền truy cập tài liệu này!"
+    )
 
 # Initialize AI components
 pipeline = IngestionPipeline(enrich_with_llm=True)
@@ -391,9 +408,9 @@ async def upload_document(
     uploaded_by: str = Form("ADMIN")
 ):
     """
-    Receives file, stores it locally, registers a DB record and dispatches the
-    background worker. Không chặn trùng SHA-256: cùng nội dung vẫn tạo bản ghi
-    mới (nếu trùng tên trên đĩa thì get_unique_filename tự thêm _v2, _v3...).
+    Receives file, stores it in S3 (tai-lieu-doanh-nghiep bucket), registers a DB record 
+    with S3 object key, and dispatches the background worker.
+    Falls back to local storage if S3 is unavailable.
     """
     contents = await file.read()
     file_size = len(contents)
@@ -406,7 +423,7 @@ async def upload_document(
     try:
         # 0. Kiểm tra trùng nội dung (SHA-256): nếu đã tồn tại -> không lưu file mới, trả về DUPLICATE
         cursor.execute(
-            "SELECT id, file_name, file_path, file_size FROM knowledge_documents WHERE file_hash = %s;",
+            "SELECT id, file_name, file_path, file_size, s3_object_key, s3_bucket FROM knowledge_documents WHERE file_hash = %s;",
             (file_hash,)
         )
         existing = cursor.fetchone()
@@ -422,30 +439,41 @@ async def upload_document(
                 "file_url": f"/api/ai/documents/{existing[0]}/download"
             }
 
-        # 1. Lưu file vào thư mục lưu trữ (giữ nguyên tên gốc, tự thêm _v2 nếu trùng tên mà khác hash)
+        # 1. Danh sách phòng ban được phép đọc tài liệu (PBAC)
+        depts = [d.strip() for d in allowed_departments.split(",") if d.strip()] or ["ALL"]
+
+        # 2. Lưu local trước để lấy tên file duy nhất, rồi dùng chính tên đó làm S3 key
+        #    (tránh 2 tài liệu khác nội dung nhưng trùng tên ghi đè nhau trên bucket).
         saved_filename = get_unique_filename(DOCS_STORAGE_DIR, file.filename, file_hash)
         saved_file_path = DOCS_STORAGE_DIR / saved_filename
         with open(saved_file_path, "wb") as f:
             f.write(contents)
 
+        s3_object_key = s3_storage.build_object_key(saved_filename)
+
+        # 3. Upload S3 (bucket-primary); local giữ lại làm fallback để ingest/parse
+        import io
+        file_obj = io.BytesIO(contents)
+        s3_uploaded = s3_storage.upload_file(file_obj, s3_object_key, file.content_type or "application/octet-stream")
+
         file_type = saved_filename.split(".")[-1].lower() if "." in saved_filename else ""
 
-        depts = [d.strip() for d in allowed_departments.split(",") if d.strip()] or ["ALL"]
-
-        # 2. Insert into knowledge_documents with status PROCESSING (allowed_jobs removed)
+        # 4. Insert into knowledge_documents with status PROCESSING
+        # Store both local path (for processing) and S3 object key (for reference)
         cursor.execute(
             """
             INSERT INTO knowledge_documents (
                 file_name, file_type, file_hash, file_path, file_size, uploaded_by, status,
-                allowed_departments
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s) RETURNING id;
+                allowed_departments, s3_object_key, s3_bucket
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id;
             """,
-            (saved_filename, file_type, file_hash, str(saved_file_path), file_size, uploaded_by, "PROCESSING", depts)
+            (saved_filename, file_type, file_hash, str(saved_file_path), file_size, uploaded_by, "PROCESSING", 
+             depts, s3_object_key if s3_uploaded else None, s3_storage.bucket_name if s3_uploaded else None)
         )
         document_id = str(cursor.fetchone()[0])
         conn.commit()
 
-        # 3. Dispatch background task
+        # 6. Dispatch background task
         background_tasks.add_task(
             process_document_background,
             document_id=document_id,
@@ -462,7 +490,9 @@ async def upload_document(
             "file_name": saved_filename,
             "file_size": file_size,
             "file_hash": file_hash,
-            "file_url": f"/api/ai/documents/{document_id}/download"
+            "file_url": f"/api/ai/documents/{document_id}/download",
+            "s3_object_key": s3_object_key if s3_uploaded else None,
+            "s3_bucket": s3_storage.bucket_name if s3_uploaded else None
         }
 
     finally:
@@ -486,8 +516,8 @@ async def update_document(
     2. Đọc file mới và tính mã SHA-256.
     3. Nếu file giống 100% (SHA-256 không đổi) -> Báo UNCHANGED không cần chạy lại.
     4. Nếu nội dung mới:
-       - Lưu file mới vào ổ cứng.
-       - Cập nhật thông tin file_name, file_hash, file_path, status='PROCESSING'.
+       - Lưu file mới vào S3 và local fallback.
+       - Cập nhật thông tin file_name, file_hash, file_path, status='PROCESSING', s3_object_key.
        - Chạy Background Task: Xóa file cũ, Xóa toàn bộ vector/chunk cũ, 
          chạy Ollama + Gemini nạp vector mới toanh.
     """
@@ -495,14 +525,14 @@ async def update_document(
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "SELECT id, file_name, file_hash, file_path, allowed_departments FROM knowledge_documents WHERE id = %s;",
+            "SELECT id, file_name, file_hash, file_path, allowed_departments, s3_object_key, s3_bucket FROM knowledge_documents WHERE id = %s;",
             (document_id,)
         )
         existing = cursor.fetchone()
         if not existing:
             raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu cần cập nhật!")
 
-        _, old_file_name, old_hash, old_path, old_depts = existing
+        _, old_file_name, old_hash, old_path, old_depts, old_s3_key, old_s3_bucket = existing
 
         contents = await file.read()
         file_size = len(contents)
@@ -521,17 +551,23 @@ async def update_document(
                 "file_name": old_file_name
             }
 
-        # 4. Lưu file mới vào thư mục lưu trữ (giữ nguyên tên gốc, tự thêm _v2 nếu trùng tên mà khác hash)
+        # 4. Lưu local trước để lấy tên file duy nhất, rồi dùng chính tên đó làm S3 key
         saved_filename = get_unique_filename(DOCS_STORAGE_DIR, file.filename, new_hash)
         new_file_path = DOCS_STORAGE_DIR / saved_filename
         with open(new_file_path, "wb") as f:
             f.write(contents)
 
+        depts = [d.strip() for d in allowed_departments.split(",") if d.strip()] if allowed_departments else (old_depts or ["ALL"])
+        s3_object_key = s3_storage.build_object_key(saved_filename)
+
+        # 5. Upload S3 (bucket-primary)
+        import io
+        file_obj = io.BytesIO(contents)
+        s3_uploaded = s3_storage.upload_file(file_obj, s3_object_key, file.content_type or "application/octet-stream")
+
         file_type = saved_filename.split(".")[-1].lower() if "." in saved_filename else ""
 
-        depts = [d.strip() for d in allowed_departments.split(",") if d.strip()] if allowed_departments else (old_depts or ["ALL"])
-
-        # 5. Cập nhật bản ghi knowledge_documents (allowed_jobs removed)
+        # 6. Cập nhật bản ghi knowledge_documents
         cursor.execute(
             """
             UPDATE knowledge_documents
@@ -544,14 +580,24 @@ async def update_document(
                 allowed_departments = %s,
                 status = 'PROCESSING',
                 error_message = NULL,
-                updated_at = NOW()
+                updated_at = NOW(),
+                s3_object_key = %s,
+                s3_bucket = %s
             WHERE id = %s;
             """,
-            (saved_filename, file_type, new_hash, str(new_file_path), file_size, updated_by or "ADMIN", depts, document_id)
+            (saved_filename, file_type, new_hash, str(new_file_path), file_size, updated_by or "ADMIN", depts, 
+             s3_object_key if s3_uploaded else None, s3_storage.bucket_name if s3_uploaded else None, document_id)
         )
         conn.commit()
 
-        # 6. Kích hoạt Worker ngầm để dọn chunk cũ & nạp chunk mới
+        # 8. Delete old S3 object if exists
+        if old_s3_key and old_s3_bucket and s3_storage.is_s3_enabled():
+            try:
+                s3_storage.delete_file(old_s3_key)
+            except Exception as e:
+                logger.warning(f"Could not delete old S3 object {old_s3_key}: {e}")
+
+        # 9. Kích hoạt Worker ngầm để dọn chunk cũ & nạp chunk mới
         background_tasks.add_task(
             process_document_background,
             document_id=document_id,
@@ -731,34 +777,46 @@ async def download_document(
     """
     Internal secure download API called ONLY by Spring Boot Gateway.
     Verifies internal secret and enforces PBAC before returning physical file.
+    Tries S3 first, falls back to local storage.
     """
     await verify_internal_secret(x_internal_secret)
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "SELECT file_path, file_name, file_type, allowed_departments FROM knowledge_documents WHERE id = %s;",
+            "SELECT file_path, file_name, file_type, allowed_departments, s3_object_key, s3_bucket FROM knowledge_documents WHERE id = %s;",
             (document_id,)
         )
         row = cursor.fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu!")
 
-        file_path, file_name, file_type, allowed_departments = row[0], row[1], row[2], row[3] or ["ALL"]
+        file_path, file_name, file_type, allowed_departments, s3_object_key, s3_bucket = row[0], row[1], row[2], row[3] or ["ALL"], row[4], row[5]
 
         # Kiểm tra PBAC nếu có user_dept truyền vào
-        if user_dept and user_dept.strip():
-            clean_dept = urllib.parse.unquote(user_dept).strip()
-            while "%" in clean_dept:
-                clean_dept = urllib.parse.unquote(clean_dept).strip()
+        check_department_access(user_dept, allowed_departments)
 
-            is_allowed = "ALL" in allowed_departments or clean_dept in allowed_departments
-            if not is_allowed:
-                raise HTTPException(
-                    status_code=403,
-                    detail=f"Nhân viên phòng ban '{clean_dept}' không có quyền tải tài liệu này!"
-                )
+        # Try S3 first if available
+        if s3_object_key and s3_bucket and s3_storage.is_s3_enabled():
+            tmp_path = None
+            try:
+                import tempfile
+                with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(file_name)[1]) as tmp:
+                    tmp_path = tmp.name
+                if s3_storage.download_file(s3_object_key, Path(tmp_path)):
+                    return FileResponse(
+                        path=tmp_path,
+                        filename=file_name,
+                        media_type="application/octet-stream",
+                        background=BackgroundTask(os.unlink, tmp_path),
+                    )
+                os.unlink(tmp_path)
+            except Exception as e:
+                if tmp_path and os.path.exists(tmp_path):
+                    os.unlink(tmp_path)
+                logger.warning(f"S3 download failed, falling back to local: {e}")
 
+        # Fallback to local file
         if not file_path or not os.path.exists(file_path):
             raise HTTPException(status_code=404, detail="File vật lý không tồn tại trên hệ thống!")
 
@@ -767,6 +825,57 @@ async def download_document(
             filename=file_name,
             media_type="application/octet-stream"
         )
+    finally:
+        cursor.close()
+        conn.close()
+
+
+@app.get("/api/v1/documents/{document_id}/presigned-url")
+async def get_document_presigned_url(
+    document_id: str,
+    expiration: int = Query(3600, description="URL expiration in seconds (default 1 hour, max 7 days)"),
+    user_dept: Optional[str] = Query(None, description="Employee department for PBAC authorization"),
+    x_internal_secret: Optional[str] = Header(None)
+):
+    """
+    Generate presigned URL for document (for Google Doc Viewer, embedding, etc.)
+    Returns a temporary URL that can be used to access the file directly from S3.
+    """
+    await verify_internal_secret(x_internal_secret)
+    
+    # Cap expiration at 7 days
+    if expiration > 604800:
+        expiration = 604800
+    
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT file_name, file_type, allowed_departments, s3_object_key, s3_bucket FROM knowledge_documents WHERE id = %s;",
+            (document_id,)
+        )
+        row = cursor.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu!")
+
+        file_name, file_type, allowed_departments, s3_object_key, s3_bucket = row[0], row[1], row[2] or ["ALL"], row[3], row[4]
+
+        check_department_access(user_dept, allowed_departments)
+
+        if not s3_object_key or not s3_bucket or not s3_storage.is_s3_enabled():
+            raise HTTPException(status_code=400, detail="Presigned URL only available for S3-stored documents")
+
+        presigned_url = s3_storage.generate_presigned_url(s3_object_key, expiration)
+        if not presigned_url:
+            raise HTTPException(status_code=500, detail="Failed to generate presigned URL")
+
+        return {
+            "presigned_url": presigned_url,
+            "file_name": file_name,
+            "file_type": file_type,
+            "expires_in": expiration,
+            "google_doc_viewer_url": f"https://docs.google.com/viewer?url={urllib.parse.quote(presigned_url)}&embedded=true"
+        }
     finally:
         cursor.close()
         conn.close()
@@ -822,17 +931,17 @@ async def delete_document(document_id: str):
     """
     Deletes document record.
     PostgreSQL CASCADE automatically deletes all associated document_chunks and vectors!
-    Also removes the physical file stored on disk.
+    Also removes the physical file stored on disk and S3 object.
     """
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
-        cursor.execute("SELECT file_path, file_name FROM knowledge_documents WHERE id = %s;", (document_id,))
+        cursor.execute("SELECT file_path, file_name, s3_object_key, s3_bucket FROM knowledge_documents WHERE id = %s;", (document_id,))
         doc = cursor.fetchone()
         if not doc:
             raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu để xóa!")
 
-        file_path, file_name = doc[0], doc[1]
+        file_path, file_name, s3_object_key, s3_bucket = doc[0], doc[1], doc[2], doc[3]
 
         # Delete from DB (CASCADE cleans up chunks)
         cursor.execute("DELETE FROM knowledge_documents WHERE id = %s;", (document_id,))
@@ -844,6 +953,14 @@ async def delete_document(document_id: str):
                 os.remove(file_path)
             except Exception as err:
                 print(f"[Warning] Could not remove physical file {file_path}: {err}")
+
+        # Delete S3 object if exists
+        if s3_object_key and s3_bucket and s3_storage.is_s3_enabled():
+            try:
+                s3_storage.delete_file(s3_object_key)
+                print(f"[Info] Deleted S3 object: {s3_bucket}/{s3_object_key}")
+            except Exception as err:
+                print(f"[Warning] Could not remove S3 object {s3_object_key}: {err}")
 
         return {
             "status": "success",

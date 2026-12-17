@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS knowledge_documents (
     file_size BIGINT,                        -- Dung lượng file (bytes)
     uploaded_by VARCHAR(100),                -- Người upload (User ID)
     status VARCHAR(50) DEFAULT 'PROCESSING', -- PROCESSING, COMPLETED, FAILED
+    s3_object_key VARCHAR(1024),             -- Object key trong bucket tai-lieu-doanh-nghiep
+    s3_bucket VARCHAR(255),                  -- Tên bucket (NULL nếu chỉ lưu local)
     allowed_jobs VARCHAR[] DEFAULT ARRAY['ALL'],                            -- Phân quyền chức danh (Job Title)
     allowed_departments VARCHAR[] DEFAULT ARRAY['ALL'],                     -- Phân quyền phòng ban
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,

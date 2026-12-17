@@ -687,8 +687,37 @@ export default function ChatPage() {
                       )}
                     </div>
 
-                    {/* ponytail: đã bỏ block citations + confidence (theo yêu cầu). Backend vẫn
-                        trả và lưu vào DB, chỉ không render ra UI nữa. */}
+                    {/* Citations: chỉ hiển thị link chunk top 1 (đúng nhất).
+                         Citations không có document id (danh bạ / dữ liệu cá nhân)
+                         không có file để mở → render dạng văn bản thuần. */}
+                    {m.sender_role === 'assistant' && m.citations && m.citations.length > 0 && m.content ? (
+                      <div className="flex gap-1 mt-1">
+                        {m.citations.slice(0, 1).map((c, i) => (
+                          <>
+                            {c.id ? (
+                              <a
+                                key={i}
+                                href={`/documents?id=${c.id}&page=${c.page_number || 1}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-[10px] text-blue-600 underline underline-offset-2 hover:text-blue-700 hover:underline hover:decoration-2 hover:decoration-blue-600 px-1.5 py-0.5 rounded-sm border border-blue-100/60 bg-blue-50/50 transition"
+                                title={`Xem ${c.document_name}${c.page_number ? ` - Trang ${c.page_number}` : ''}`}
+                              >
+                                {c.page_number ? `${c.document_name} - Trang ${c.page_number}` : c.document_name}
+                              </a>
+                            ) : (
+                              <span
+                                key={i}
+                                className="text-[10px] text-slate-500 px-1.5 py-0.5 rounded-sm border border-slate-200/60 bg-slate-50/50"
+                                title={c.document_name}
+                              >
+                                {c.page_number ? `${c.document_name} - Trang ${c.page_number}` : c.document_name}
+                              </span>
+                            )}
+                          </>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               ))

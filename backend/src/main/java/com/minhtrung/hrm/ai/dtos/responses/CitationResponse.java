@@ -12,6 +12,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CitationResponse {
 
+    @JsonProperty("id")
+    private String id;
+
     @JsonProperty("document_name")
     private String documentName;
 
