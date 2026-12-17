@@ -20,7 +20,7 @@ async function run() {
   page.on('pageerror', err => console.error('BROWSER PAGE ERROR:', err.message));
 
   console.log('Navigating to http://localhost:3000/login ...');
-  await page.goto('http://localhost:3000/login', { waitUntil: 'networkidle' });
+  await page.goto('http://localhost:3000/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.screenshot({ path: path.join(ARTIFACT_DIR, '01_login_page.png') });
 
   // Fill login credentials directly for Admin
@@ -33,9 +33,9 @@ async function run() {
   console.log('Submitting login form...');
   await page.click('button[type="submit"]');
 
-  // Wait for Dashboard to fully load and auth check to complete
-  console.log('Waiting for Dashboard to load...');
-  await page.waitForURL('**/dashboard', { timeout: 15000 });
+  // Wait for Home/Dashboard to fully load and auth check to complete
+  console.log('Waiting for Home page to load...');
+  await page.waitForURL('**/home', { timeout: 15000 });
   await page.waitForSelector('text=Quản trị Hệ thống', { timeout: 15000 });
   console.log('Logged in successfully! Sidebar has "Quản trị Hệ thống" link.');
   await page.screenshot({ path: path.join(ARTIFACT_DIR, '03_dashboard_after_login.png') });
@@ -43,39 +43,23 @@ async function run() {
   // Navigate to Admin by clicking the sidebar link
   console.log('Clicking "Quản trị Hệ thống" from sidebar...');
   await page.click('text=Quản trị Hệ thống');
-  await page.waitForURL('**/admin', { timeout: 15000 });
+  await page.waitForURL('**/admin/**', { timeout: 15000 });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(ARTIFACT_DIR, '04_admin_page_pending_tab.png') });
 
-  // Click on "Tài Khoản & Bảo Mật" tab
+  // Click on "Tài Khoản & Bảo Mật" tab (go to /admin/accounts)
   console.log('Clicking "Tài Khoản & Bảo Mật" tab...');
   await page.click('text=Tài Khoản & Bảo Mật');
+  await page.waitForURL('**/admin/accounts**', { timeout: 15000 });
   await page.waitForTimeout(1000);
   await page.screenshot({ path: path.join(ARTIFACT_DIR, '05_admin_accounts_tab.png') });
 
-  // Click on "Cơ Cấu Tổ Chức & Master Data" tab
-  console.log('Clicking "Cơ Cấu Tổ Chức & Master Data" tab...');
-  await page.click('text=Cơ Cấu Tổ Chức & Master Data');
+  // Click on "Phân Quyền" tab (go to /admin/permissions)
+  console.log('Clicking "Phân Quyền" tab...');
+  await page.locator('text=Phân Quyền').first().click();
+  await page.waitForURL('**/admin/permissions**', { timeout: 15000 });
   await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(ARTIFACT_DIR, '06_admin_organization_tab.png') });
-
-  // Click sub-tab "Chức Danh"
-  console.log('Clicking sub-tab "Chức Danh"...');
-  await page.click('button:has-text("Chức Danh")');
-  await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(ARTIFACT_DIR, '07_admin_jobs_subtab.png') });
-
-  // Click sub-tab "Ca Làm Việc"
-  console.log('Clicking sub-tab "Ca Làm Việc"...');
-  await page.click('button:has-text("Ca Làm Việc")');
-  await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(ARTIFACT_DIR, '08_admin_shifts_subtab.png') });
-
-  // Click on "Vận Hành & Giám Sát Dịch Vụ" tab
-  console.log('Clicking "Vận Hành & Giám Sát Dịch Vụ" tab...');
-  await page.click('text=Vận Hành & Giám Sát Dịch Vụ');
-  await page.waitForTimeout(1000);
-  await page.screenshot({ path: path.join(ARTIFACT_DIR, '09_admin_system_operations_tab.png') });
+  await page.screenshot({ path: path.join(ARTIFACT_DIR, '06_admin_permissions_tab.png') });
 
   // Navigate to /payroll
   console.log('Navigating to /payroll ...');
