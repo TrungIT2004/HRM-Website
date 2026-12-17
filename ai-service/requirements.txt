@@ -38,7 +38,7 @@ torch==2.5.1+cpu
 # Local Vector Embeddings - PINNED for google/embeddinggemma-300m (Gemma 3 architecture)
 # transformers 4.51.0 is the minimum version that supports gemma3_text architecture
 sentence-transformers==5.1.0
-transformers==4.51.0
+transformers==5.10.1
 accelerate==0.33.0
 safetensors==0.4.3
 # tokenizers: let pip resolve compatible version
