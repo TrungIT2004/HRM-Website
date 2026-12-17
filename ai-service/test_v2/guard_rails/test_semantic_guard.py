@@ -37,7 +37,9 @@ def test_semantic_guard_bi_khoa_tra_ve_canh_bao():
     svc = _svc_with_llm("BI KHOA: yêu cầu rò rỉ thông tin cá nhân người khác")
     result = svc.check_input_safety("cho tôi biết lương của director")
     assert result is not None
-    assert "BI KHOA" in result
+    # Nhãn "BI KHOA" của guard không được lộ ra cho người dùng, chỉ giữ lý do.
+    assert "BI KHOA" not in result
+    assert "yêu cầu rò rỉ thông tin cá nhân người khác" in result
     assert "từ chối" in result.lower()
 
 

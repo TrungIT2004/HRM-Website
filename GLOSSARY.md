@@ -8,13 +8,17 @@ Semantic guard — `check_input_safety()` method (`chat_service.py:510`). Chạy
 
 Input safety warning — Thông báo từ chối tiếng Việt trả về khi `check_input_safety()` phát hiện vi phạm. Được gọi ở đầu cả hai pipeline `answer_query()` (line ~2100) và `answer_query_stream()` (line ~2410).
 
-Out-of-scope — A request for another person's HR data (salary, leave, contract, etc.). Phase 1 only allows self-lookup; these are refused with `OUT_OF_SCOPE_ANSWER` (`chat_service.py:203`).
+Out-of-scope — A request for another person's HR data (salary, leave, contract, etc.). Phase 1 only allows self-lookup; these are refused with `OUT_OF_SCOPE_ANSWER` (`src/chat/responses.py`).
 
-Self-data isolation — The rule that only the authenticated user's own personal data may be queried through Text-to-SQL; enforced by `user_id` binding and the ANONYMOUS check (`chat_service.py:2167`).
+Login required — Câu trả lời `LOGIN_REQUIRED_ANSWER` (`src/chat/responses.py`) khi request chạm dữ liệu cá nhân/phòng-ca mà không có `user_id` (ANONYMOUS). Khác `OUT_OF_SCOPE_ANSWER`: người dùng hỏi đúng dữ liệu của mình nhưng chưa đăng nhập.
 
-Soft band — Retrieval relevance score in `[SOFT_THRESHOLD, RELEVANCE_THRESHOLD)` = `[0.45, 0.60)`. The chatbot answers but attaches a LOW-confidence note and does not cache the turn (`chat_service.py:240-243`).
+Self-data isolation — The rule that only the authenticated user's own personal data may be queried through Text-to-SQL; enforced by `user_id` binding and the ANONYMOUS check (`chat_service.py`).
 
-Hard refusal — Relevance below `SOFT_THRESHOLD` (0.45) with no DB data: the chatbot refuses and points the user to HR (`chat_service.py:2290-2291`).
+Soft band — **Đã xoá 2026-12-16.** `SOFT_THRESHOLD == RELEVANCE_THRESHOLD == 0.60` nên không còn vùng `[SOFT, RELEVANCE)`; dưới ngưỡng là từ chối bằng `NOT_FOUND_ANSWER`. Cách bật lại: xem chú thích `shortcut:` tại `SOFT_THRESHOLD` (`chat_service.py`) và `docs/adr/`.
+
+Hard refusal — Relevance below `SOFT_THRESHOLD` (0.60) with no DB data: the chatbot refuses with `NOT_FOUND_ANSWER` ("chưa tìm thấy đoạn quy định nội bộ nào phù hợp") and points the user to HR.
+
+Row listing cap — Nhánh CSDL chỉ đưa cho composer tối đa `MAX_ROWS = 100` dòng (`src/sql/executor.py`); `summarize_result` đưa **đủ** các dòng đó, chạm trần thì thêm dòng `LƯU Ý: ... có thể còn dữ liệu chưa hiển thị`. Quyết định: `docs/adr/0001-db-row-listing-cap.md`.
 
 Citation verification — Deterministic check (`_verify_answer`, `chat_service.py:1343`) that each answer sentence is grounded in retrieved document chunks (≥35% content-word overlap, numbers and proper nouns must match). Counts dropped claims only; does not block the answer.
 

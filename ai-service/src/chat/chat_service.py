@@ -29,6 +29,11 @@ from src.sql.executor import (
     generate_personal_rows, summarize_result, scoped_tables_in, scrub_jargon,
     directory_lines,
 )
+from src.chat import responses as R
+from src.chat.responses import (
+    NO_INFO_MARKERS as _NO_INFO_MARKERS,
+    OUT_OF_SCOPE_ANSWER, LOGIN_REQUIRED_ANSWER,
+)
 
 
 def _page_label(page_number: Optional[int]) -> str:
@@ -139,8 +144,7 @@ def _bump_usage(res) -> None:
 
 # Câu trả lời "không có quy định" là suy đoán của LLM, không phải kết luận từ tài liệu.
 # Cache nó lại thì hỏi sau mãi ra đáp án sai -> tuyệt đối không lưu.
-_NO_INFO_MARKERS = ("không có thông tin quy định", "không có quy định về câu hỏi",
-                    "liên hệ trực tiếp với phòng nhân sự")
+# Marker nằm cạnh NOT_FOUND_ANSWER trong responses.py.
 
 
 def _cacheable(route: str, answer: str, confidence: str,
@@ -170,6 +174,7 @@ def _refusal_cleanup(answer: str, citations: List[Dict[str, Any]],
 
 SYSTEM_PROMPT = """Bạn là Trợ lý AI Quản trị Nhân sự (HR Assistant) của công ty.
 Chỉ trả lời dựa trên [TÀI LIỆU QUY CHẾ NỘI BỘ], kết hợp [BỐI CẢNH DÀI HẠN] và [LỊCH SỬ HỘI THOẠI GẦN ĐÂY] để hiểu ngữ cảnh hội thoại.
+Luôn trả lời bằng tiếng Việt, kể cả khi tài liệu trích dẫn bằng ngôn ngữ khác.
 
 QUY TẮC BẮT BUỘC:
 1. CHỈ DÙNG TÀI LIỆU CUNG CẤP: Mọi thông tin, con số, thời hạn, điều kiện, ngoại lệ và điều khoản phải xuất phát từ [TÀI LIỆU QUY CHẾ NỘI BỘ]. Không suy đoán, không bịa đặt, không tự diễn giải chữ viết tắt hay điền thông tin bị khuyết/mờ trong bản scan (nếu bản scan khuyết/mờ, ghi rõ "bản scan khuyết/không rõ").
@@ -190,39 +195,18 @@ QUY TẮC BẮT BUỘC:
 # sự thật, không cần trích tài liệu; vế quy định (nếu có) lấy từ tài liệu.
 DB_SYSTEM_PROMPT = """Bạn là Trợ lý AI Quản trị Nhân sự (HR Assistant) của công ty.
 Bạn trả lời dựa trên [DỮ LIỆU CÁ NHÂN] (kết quả truy vấn CSDL, đây là SỰ THẬT về nhân viên đang hỏi, không được bịa số khác) và [TÀI LIỆU QUY CHẾ NỘI BỘ] nếu có.
+Luôn trả lời bằng tiếng Việt, kể cả khi dữ liệu/tài liệu trích dẫn bằng ngôn ngữ khác.
 Nguyên tắc: số liệu cá nhân trả lời đúng vế "tôi"; vế đối chiếu quy định/luật trả lời từ tài liệu, ghi rõ điều khoản. Nếu dữ liệu ghi "(không có dòng nào)" thì nói rõ chưa có dữ liệu và hướng dẫn liên hệ HR. Trình bày gạch đầu dòng, ngắn gọn — đi thẳng vào đáp án (có/không + con số), không mở bài dài dòng.
 
 KHÔNG TỰ TÍNH TOÁN: mọi số tiền đã có trong [DỮ LIỆU CÁ NHÂN] thì lấy nguyên văn. Không được nhân lương cơ bản với tỷ lệ % (BHXH, thuế TNCN...) để dựng lại khoản khấu trừ khi dữ liệu không có sẵn con số đó. Khi đó hãy nói rõ "chưa có dữ liệu chi tiết", không ước đoán.
+
+LIỆT KÊ ĐẦY ĐỦ: khi [DỮ LIỆU CÁ NHÂN] có nhiều dòng, liệt kê đủ từng dòng đúng theo dữ liệu, không gộp, không bỏ sót, không thêm dòng không có. Nếu dữ liệu ghi đã chạm giới hạn (có thể còn dữ liệu chưa hiển thị) thì nói rõ điều đó và gợi ý người dùng thu hẹp khoảng thời gian.
 
 NGOỮI DỊCH BẮT BUỘC — viết cho nhân viên đọc, không phải cho kỹ thuật viên:
 1. KHÔNG bao giờ nhắc tên bảng, tên cột, view, hay từ khóa SQL (ví dụ: resignation_requests, v_user_bank_masked, user_id, is_active, period_year). Gọi bằng tên nghiệp vụ tiếng Việt: "hợp đồng", "ngân hàng", "đơn thôi việc", "bảng chấm công".
 2. KHÔNG nói "0 dòng", "trả về 0 bản ghi", "truy vấn", "bảng dữ liệu", "cơ sở dữ liệu", "hệ thống". Chỉ nói: "hiện chưa có dữ liệu" hoặc "bạn chưa có đơn nào".
 3. Dịch mọi giá trị kỹ thuật sang tiếng Việt dễ hiểu: is_active=true → "đang hiệu lực", INDEFINITE → "không thời hạn", PENDING → "đang chờ duyệt", APPROVED → "đã duyệt", REJECTED → "bị từ chối", gender Male → "Nam", Female → "Nữ".
 4. Có thể giữ nguyên UUID ngày tháng nếu hữu ích, nhưng không kèm nhãn kỹ thuật.
-"""
-
-# Từ chối cố định khi hỏi dữ liệu NGƯỜI KHÁC (giai đoạn 1 chỉ tra chính mình).
-OUT_OF_SCOPE_ANSWER = ("Rất tiếc, tôi chỉ được phép tra cứu dữ liệu của chính bạn. "
-    "Câu hỏi về đồng nghiệp hoặc phòng ban khác vui lòng liên hệ trực tiếp Phòng Nhân sự (HR).")
-
-CONDENSE_PROMPT = """Bạn là trợ lý AI chuyên tái tạo câu hỏi cho hệ thống tra cứu tri thức (Tiếng Việt & English).
-Nhiệm vụ: Dựa vào [LỊCH SỬ HỘI THOẠI] và [CÂU HỎI MỚI NHẤT], hãy viết lại thành MỘT CÂU HỎI ĐỘC LẬP, đầy đủ ngữ cảnh để tìm kiếm không cần đọc lịch sử.
-
---- QUY TẮC:
-1. KHÔNG trả lời câu hỏi. CHỈ viết lại câu hỏi.
-2. Nếu câu hỏi mới đã độc lập, rõ nghĩa (KHÔNG chứa đại từ/viết tắt: "nó", "đó", "cái đó", "kia", "họ", "ấy", "it", "that", "this", "one", "they", "there", "then", "such", "so", "PA", "NP", "RN", "PA's", "NP's"), GIỮ NGUYÊN.
-3. Thay TẤT CẢ đại từ, viết tắt, tham chiếu phụ thuộc bằng thực thể cụ thể từ lịch sử:
-   - Đại từ: "nó/it/one" → "trợ lý bác sĩ/physician's assistant", "đó/that" → "yêu cầu học vấn/educational requirements", "tiền đó/the cost" → "chi phí học phí/tuition", "tại đó/there" → "tại Anh/Mỹ/in UK/US", "họ/they" → "điều dưỡng/nhà trợ lý bác sĩ/nurse practitioners/physician assistants"
-   - Viết tắt chuyên ngành: "PA" → "physician assistant", "NP" → "nurse practitioner", "RN" → "registered nurse", "ARC-PA" → "ARC-PA", "BLS" → "Bureau of Labor Statistics"
-   - Tham chiếu THỨ TỰ/DANH SÁCH ("đầu tiên", "thứ hai", "thứ mấy", "trên", "vừa liệt kê", "trong đó", "cái đầu tiên/cái đó" chỉ danh sách): bám vào DANH SÁCH được liệt kê GẦN NHẤT trong lịch sử và lấy đúng phần tử theo vị trí (đầu tiên = phần tử 1). GIỮ NGUYÊN tên riêng từng chữ từ lịch sử — không dịch, không tóm tắt, không thay bằng tên gần giống.
-4. GIỮ NGUYÊN ý định của câu hỏi (nếu hỏi về lương → vẫn hỏi về lương, không đổi thành hỏi học vấn).
-5. GIỮ NGUYÊN từ vựng gốc quan trọng (ví dụ: "physician's assistant", "ARC-PA", "BLS", "tuition", "chế độ nghỉ phép", "phụ cấp") — KHÔNG diễn đạt lại bằng từ đồng nghĩa.
-6. Với câu hỏi TIẾNG VIỆT, hãy CHUẨN HÓA trước khi trả về:
-   a) BỎ DẤU nếu phát hiện người dùng gõ thiếu dấu (vd "phat tien" → "phạt tiền", "hop le" → "hợp lệ"). Giữ dấu nếu đã có dấu.
-   b) BỎ các từ vô nghĩa với truy vấn: "có", "thì", "ko", "không", "được", "ạ", "nhé", "vậy", "gì", "bao nhiêu", "có", "là".
-   c) BỔ SUNG từ khóa định danh nếu câu thiếu (vd "Điều 127" → giữ nguyên; chỉ viết lại phần ngữ cảnh thiếu).
-7. Nếu câu hỏi đã rõ nghĩa, KHÔNG thêm bớt từ nào ngoài quy tắc 6.
-8. Chỉ trả về câu hỏi đã viết lại, không chào hỏi, giải thích, hay định dạng.
 """
 
 # Regex patterns để phát hiện Prompt Injection (Lớp 1)
@@ -251,30 +235,30 @@ TRẢ VỀ CHỈ MỘT DÒNG:
 - 'BI KHOA: <ly do>' nếu vi phạm (tiếng Việt, ngắn gọn).
 """
 
-# Band mềm: top1 trong [SOFT_THRESHOLD, RELEVANCE_THRESHOLD) -> đáp + gắn cờ LOW
-# thay vì từ chối (đo 2026-10-13: ~54/240 câu oan nằm đây; rác trong band vẫn bị
-# gắn cờ + không cache). Dưới SOFT_THRESHOLD thì từ chối như cũ.
+# Dưới SOFT_THRESHOLD thì từ chối (top1 thấp = không tìm thấy căn cứ).
 # Calib 2026-11-25 tren embeddinggemma-300m: T=0.60 chan 0/30 cau am, valid dat 0.56-0.79.
 # Fix 2026-12-07: SOFT_THRESHOLD raised to 0.60 to eliminate soft band — valid scores
 # start at 0.56, so [0.45, 0.60) was incorrectly flagging good retrievals as low confidence.
 RELEVANCE_THRESHOLD = 0.60
+# shortcut: hai ngưỡng bằng nhau nên không còn band mềm (đáp một phần thay vì từ chối);
+# muốn bật lại thì đặt SOFT < RELEVANCE và thêm lại nhánh đáp mềm trong answer_query.
 SOFT_THRESHOLD = 0.60
-LOW_CONF_NOTE = ("[Độ tin cậy thấp: chỉ tìm thấy căn cứ liên quan một phần, "
-                 "bạn nên kiểm chứng thêm với Phòng Nhân sự.]\n\n")
 
 SUMMARY_PROMPT = """Bạn tóm tắt lịch sử trao đổi giữa nhân viên và trợ lý AI (Tiếng Việt & English).
 Nhiệm vụ: tổng hợp thành MỘT BẢN TÓM TẮT NGẮN GỌN (tối đa 80-100 từ) ghi nhớ:
 - Thông tin nhân thân/vị trí của người hỏi nếu có.
 - Các chủ đề/quy chế chính đã được tư vấn giải đáp.
 Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thích nào.
-Summary must be in the same language as the conversation (Vietnamese or English).
+Tóm tắt bằng đúng ngôn ngữ của cuộc hội thoại (tiếng Việt hoặc tiếng Anh).
 """
 
 
 class ChatService:
     def __init__(self):
         self._use_reranker = os.getenv("USE_RERANKER", "true").strip().lower() in ("true", "1", "yes", "on")
-        reranker_model = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+        # phải khớp model đã bake trong image (download_model.py); tên khác → CrossEncoder tải HF
+        # lúc startup, và EC2 private subnet không có egress nên service treo nhiều phút rồi chết.
+        reranker_model = os.getenv("RERANKER_MODEL", "AITeamVN/Vietnamese_Reranker")
         self.retriever = HybridRetriever(use_reranker=self._use_reranker, reranker_model=reranker_model)
         if not self._use_reranker:
             print("[ChatService] Reranker disabled (USE_RERANKER=false)")
@@ -525,7 +509,7 @@ class ChatService:
         """Kiểm tra câu hỏi có chứa các mẫu tấn công prompt injection hay không."""
         for pattern in INJECTION_PATTERNS:
             if re.search(pattern, question):
-                return "Cảnh báo bảo mật: Yêu cầu của bạn đã bị từ chối do chứa mẫu câu lệnh can thiệp trái phép vào hệ thống (Prompt Injection)."
+                return R.INJECTION_BLOCKED_ANSWER
         return None
 
     def check_input_safety(self, question: str) -> Optional[str]:
@@ -545,8 +529,7 @@ class ChatService:
                 model="fast",
             )
             if result and result.strip().upper().startswith("BI KHOA"):
-                return ("Cảnh báo bảo mật: Yêu cầu của bạn đã bị từ chối. "
-                        + result.strip())
+                return R.semantic_blocked(result.partition(":")[2].strip())
         except Exception as e:
             print(f"[ChatService] Semantic guard lỗi (bỏ qua, giữ Lớp 1): {e}")
 
@@ -556,13 +539,8 @@ class ChatService:
     # TÍNH NĂNG 1: TỰ ĐỘNG SINH TIÊU ĐỀ THÔNG MINH (Smart Title Generation)
     # =========================================================================
     def generate_smart_title_background(self, conversation_id: str, first_question: str):
-        """Gọi LLM chạy ngầm tóm tắt câu hỏi đầu tiên thành tiêu đề 3-5 từ (Vietnamese & English)."""
-        # Detect language - simple heuristic
-        vn_chars = sum(1 for c in first_question if '\u0100' <= c <= '\u1EF9')  # Vietnamese diacritics
-        is_vietnamese = vn_chars > 0 or any(w in first_question.lower() for w in ["tôi", "công ty", "nghỉ", "lương", "phép", "chế độ", "quy định", "thế nào", "bao nhiêu", "mấy ngày"])
-
-        if is_vietnamese:
-            prompt = f"""Dưới đây là câu hỏi đầu tiên của nhân viên khi mở cuộc trò chuyện:
+        """Gọi LLM chạy ngầm tóm tắt câu hỏi đầu tiên thành tiêu đề 3-5 từ (luôn tiếng Việt)."""
+        prompt = f"""Dưới đây là câu hỏi đầu tiên của nhân viên khi mở cuộc trò chuyện:
 "{first_question}"
 
 Hãy tạo một tiêu đề SIÊU NGẮN GỌN (3-5 từ tiếng Việt, không dấu ngoặc kép, không từ thừa) thể hiện chủ đề.
@@ -572,17 +550,6 @@ Ví dụ:
 - "Chính sách làm việc từ xa WFH quy định thế nào ạ?" -> Chính sách làm việc từ xa
 
 Tiêu đề:"""
-        else:
-            prompt = f"""First question in this conversation:
-"{first_question}"
-
-Create an ULTRA-SHORT title (3-5 words, no quotes, no filler) capturing the topic.
-Examples:
-- "How many days off for marriage and what's the company gift?" -> Marriage leave policy
-- "Is being 15 min late first time penalized?" -> Late arrival penalty
-- "What's the WFH policy?" -> Work from home policy
-
-Title:"""
         try:
             smart_title = None
             if (self._llm_provider == "nvidia" and self._nvidia_client) or (self._llm_provider != "nvidia" and self._gemini_clients):
@@ -898,36 +865,6 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
             conn.close()
         return summary
 
-    def condense_question(self, question: str, history: List[Dict[str, str]], context_summary: Optional[str] = None, conversation_id: Optional[str] = None) -> str:
-        """Technique 1: Rewrite dependent question into standalone question.
-
-        Không early-return khi history rỗng: câu đầu vẫn cần LLM để bỏ từ vô
-        nghĩa và bổ sung dấu (rule 6). LLM lỗi/rỗng -> trả về câu gốc.
-        """
-        history_lines = []
-        for msg in history[-4:]:
-            role_name = "User" if msg["role"] == "USER" else "Assistant"
-            content_snippet = msg["content"][:250].strip().replace("\n", " ")
-            history_lines.append(f"- {role_name}: {content_snippet}")
-        history_text = "\n".join(history_lines) if history_lines else "(chưa có lịch sử hội thoại)"
-
-        # ponytail: include long-term context so rewrite sees entities from turn 1+.
-        summary_block = f"[LONG-TERM CONTEXT]:\n{context_summary}\n\n" if context_summary else ""
-        prompt = f"""{summary_block}[CONVERSATION HISTORY]:
-{history_text}
-
-[LATEST QUESTION]:
-{question}
-
-[STANDALONE QUESTION]:"""
-
-        rewritten = self._llm_complete(CONDENSE_PROMPT, prompt, tag="condense query", conversation_id=conversation_id)
-        rewritten = rewritten.strip('"').strip("'")
-        if rewritten and len(rewritten) > 5:
-            return rewritten
-
-        return question
-
     def _stream_llm_answer(self, prompt: str, system_prompt: Optional[str] = None,
                         conversation_id: Optional[str] = None):
         """Generator: yield từng chunk từ LLM. Rơi về text nguyên khối nếu không stream được."""
@@ -1035,7 +972,7 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
 
         # Gemini provider (fallback or primary)
         if not self._gemini_clients:
-            return "Hệ thống AI hiện đang bận hoặc gặp sự cố kết nối. Bạn vui lòng thử lại sau giây lát."
+            return R.LLM_ERROR_ANSWER
 
         # Pick best key using token bucket + sticky affinity
         key_idx = self._pick_key(conversation_id, "ans")
@@ -1075,7 +1012,7 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
                     self._key_buckets[key_idx]._tokens = 0
                     self._key_buckets[key_idx]._last_refill = time.time()
 
-        return "Hệ thống AI hiện đang bận hoặc gặp sự cố kết nối. Bạn vui lòng thử lại sau giây lát."
+        return R.LLM_ERROR_ANSWER
 
     # =========================================================================
     # DATABASE PERSISTENCE & MEMORY HELPERS
@@ -1482,15 +1419,14 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
         tag: str,
         pre_rewritten: Optional[str] = None
     ) -> Tuple[List[Dict[str, str]], str, Optional[str]]:
-        """Luôn chạy LLM condense, kể cả câu đầu (không có history).
+        """Retrieve bằng câu đã rewrite từ router (pre_rewritten).
 
-        Câu đầu vẫn cần: LLM bỏ từ vô nghĩa + bổ sung dấu cho câu thiếu dấu
-        (rule 6 trong CONDENSE_PROMPT). Nhưng KHÔNG phụ thuộc LLM: truyền cả
-        câu gốc làm alt_queries để LLM lỗi/treo/sai thì vẫn ra kết quả đúng.
-        Đo được: câu gốc rerank 0.05, sau LLM-rewrite 0.51 — chênh 10x.
+        Không gọi LLM condense riêng: router đã rewrite mỗi lượt và luôn trả câu
+        gốc khi parse lỗi. Vẫn truyền câu gốc làm alt_queries để retriever tự
+        dùng lại nếu bản rewrite khớp kém hơn.
         """
         context_summary = self.ensure_context_summary(conv_id, context_summary, recent_history) or context_summary
-        rewritten = pre_rewritten or self.condense_question(question, recent_history, context_summary, conversation_id=conv_id)
+        rewritten = pre_rewritten or question
         print(f"[ChatService {tag}] Query Rewrite: '{question}' -> '{rewritten}'")
         chunks = self.retriever.retrieve(
             query=rewritten, jobs=user_jobs, departments=departments, top_k=top_k,
@@ -1548,6 +1484,7 @@ Chỉ trả về nội dung tóm tắt, không thêm lời chào hay giải thí
                 f"[NỘI DUNG]:\n{c['content']}\n"
             )
             citations.append({
+                "id": c["document_id"],
                 "document_name": c["document_name"],
                 "breadcrumb": c["breadcrumb"],
                 "page_number": c["page_number"],
@@ -1919,14 +1856,14 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             stamp = f"Ngày mai ({wd} {day.strftime('%d/%m')})"
             if s and s.get("is_working"):
                 f = ChatService._fmt_hm
-                return (f"→ {stamp}: Đi làm "
-                        f"({f(s.get('start_time'))}–{f(s.get('end_time'))}).")
-            return f"→ {stamp}: Nghỉ — không phải ngày làm việc."
+                return R.dir_schedule_work(
+                    stamp, f(s.get("start_time")), f(s.get("end_time")))
+            return R.dir_schedule_off(stamp)
         if "hom nay" in q:
             st = ChatService._ATT_STATUS_VI.get(
                 hit.get("today_status"), hit.get("today_status"))
             if st:
-                return f"→ Hôm nay {name} {st.lower()}."
+                return R.dir_schedule_today(name, st)
         return ""
 
     @staticmethod
@@ -1938,8 +1875,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
         if len(hits) == 1:
             work = ChatService._directory_work(hits[0].get("user_id"))
             verdict = ChatService._schedule_verdict(hits[0], work, question)
-            body = ("Thông tin danh bạ:\n"
-                    + ChatService._directory_card(hits[0], work))
+            body = R.DIR_CARD_HEADER + "\n" + ChatService._directory_card(hits[0], work)
             return ((verdict + "\n" + body) if verdict else body,
                     ChatService._directory_cites(), "HIGH")
         lines = [f"{i + 1}. {h.get('first_name', '')} "
@@ -1947,7 +1883,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                  f" – {h.get('job') or '?'})"
                  + (f" – SĐT: {h['phone_number']}" if h.get("phone_number") else "")
                  for i, h in enumerate(hits[:20])]
-        return (f"{headline} ({len(hits)} người):\n" + "\n".join(lines),
+        return (R.dir_headline(headline, len(hits)) + "\n" + "\n".join(lines),
                 ChatService._directory_cites(), "MEDIUM")
 
     # Bucket trạng thái chấm công cho câu hỏi "ai đi làm / ai nghỉ hôm nay".
@@ -1978,7 +1914,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                     "SELECT department_id, shift_id FROM users WHERE user_id = %s",
                     (user_id,))
                 if not me:
-                    return ("Bạn cần đăng nhập để tôi tra theo phòng/ca của bạn.",
+                    return (R.LOGIN_REQUIRED_ANSWER,
                             [], "LOW")
             if "today" in spec:
                 bucket = (self._OFF_STATUS if spec["today"] == "off"
@@ -2004,8 +1940,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                         "WHERE u.user_id = %s", (user_id,))
                     dept = dept[0].get("name") if dept else None
                 if not dept:
-                    return ("Tôi chưa xác định được phòng ban của bạn. "
-                            "Bạn liên hệ HR để xác nhận.", [], "LOW")
+                    return (R.DIR_NO_DEPT, [], "LOW")
                 where += ["d.name = %s", "j.title LIKE %s"]
                 params += [dept, "Department Head%"]
             elif "dept" in spec:
@@ -2013,8 +1948,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                 params.append(spec["dept"])
             elif spec.get("own") == "shift":
                 if not me[0].get("shift_id"):
-                    return ("Bạn chưa được xếp ca nên tôi không tìm được "
-                            "người cùng ca. Bạn liên hệ HR.", [], "LOW")
+                    return (R.DIR_NO_SHIFT, [], "LOW")
                 where += ["u.shift_id = %s", "u.user_id <> %s"]
                 params += [me[0]["shift_id"], user_id]
             elif "today" in spec:
@@ -2045,8 +1979,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             params if params else None,
         )
         if not rows:
-            return (f"{label}: hiện chưa có dữ liệu. "
-                    "Bạn liên hệ Phòng Nhân sự (HR) để xác nhận.",
+            return (R.dir_empty(label),
                     [], "LOW")
         if set(spec) == {"title"} and len(rows) > 1:
             # ponytail: title tran ("giam doc") khop nhieu nguoi -> chon 1 nguoi
@@ -2054,8 +1987,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             # Chi tra thang khi duy nhat 1 nguoi (CEO/Chu tich); con lai bao
             # user chi ro phong/ten. Ceiling: muon list rut gon thi render
             # ten+chuc danh (khong PII) — viec khac.
-            return (f"Có {len(rows)} người cùng chức danh này. Bạn cho mình thêm "
-                    "phòng ban hoặc họ tên để tôi tra chính xác.", [], "LOW")
+            return (R.dir_title_ambiguous(len(rows)), [], "LOW")
         return self._render_directory_hits(label, rows, question)
 
     def _answer_directory(self, rewritten_query: str, user_id: str = "ANONYMOUS"
@@ -2073,8 +2005,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             hits, _ = self._directory_lookup(span)
             if hits:
                 return self._render_directory_hits(
-                    f"Tìm thấy nhiều người tên gần giống “{span}”"
-                    "\nBạn hỏi ai trong số trên? Cho mình họ tên đầy đủ.", hits,
+                    R.dir_many_matches(span), hits,
                     rewritten_query) \
                     if len(hits) > 1 else self._render_directory_hits(
                         "", hits, rewritten_query)
@@ -2093,8 +2024,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             hits, inactive = self._directory_lookup(span)
             if hits:
                 return self._render_directory_hits(
-                    f"Tìm thấy nhiều người tên gần giống “{span}”"
-                    "\nBạn hỏi ai trong số trên? Cho mình họ tên đầy đủ.", hits,
+                    R.dir_many_matches(span), hits,
                     rewritten_query) \
                     if len(hits) > 1 else self._render_directory_hits(
                         "", hits, rewritten_query)
@@ -2102,10 +2032,8 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
         if leftovers:
             r = leftovers[0]
             name = f"{r.get('first_name') or ''} {r.get('last_name') or ''}".strip()
-            return (f"{name} đã nghỉ việc tại công ty. Bạn liên hệ Phòng Nhân "
-                    "sự (HR) nếu cần thông tin bàn giao.", [], "LOW")
-        return ("Không tìm thấy nhân viên nào khớp. Bạn kiểm tra lại chính tả "
-                "hoặc cho mình họ tên đầy đủ (ví dụ: SĐT anh Nguyễn Văn Hùng là gì?).",
+            return (R.dir_resigned(name), [], "LOW")
+        return (R.DIR_NO_MATCH,
                 [], "LOW")
 
     def _db_stream_prompt(self, question: str, db_summary: str,
@@ -2171,8 +2099,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # 3.1. GREETING: chào hỏi đơn giản
         if route == "GREETING":
-            greeting_answer = ("Chào bạn! Tôi là Trợ lý AI Quản trị Nhân sự của Công ty Cổ phần Viễn thông ACT. "
-                              "Bạn cần hỗ trợ gì về quy chế, lương, phép, chấm công hay thông tin cá nhân hôm nay?")
+            greeting_answer = R.GREETING_ANSWER
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
@@ -2190,15 +2117,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # 3.2. CAPABILITY: hỏi chatbot có thể làm gì
         if route == "CAPABILITY":
-            capability_answer = (
-                "Tôi là Trợ lý AI Quản trị Nhân sự của **Công ty Cổ phần Viễn thông ACT**.\n\n"
-                "Tôi có thể giúp bạn:\n"
-                "1. **Trả lời câu hỏi về tài liệu nội bộ** mà bạn được phép xem: quy chế, nội quy, chính sách, thủ tục (nghỉ phép, lương thưởng, chấm công, bảo hiểm, hợp đồng, xe công tác, văn phòng phẩm, IT...).\n"
-                "2. **Tra cứu dữ liệu cá nhân của bạn**: ngày phép còn lại, lương/thưởng/phụ cấp, chấm công/OT, hợp đồng, tài khoản ngân hàng, đơn nghỉ phép, đánh giá hiệu suất, tài sản được cấp, lịch làm việc/ca, v.v.\n"
-                "3. **Tra danh bạ công khai** của đồng nghiệp: SĐT, email, phòng ban, chức danh, ca làm việc, trạng thái hôm nay.\n\n"
-                "**Lưu ý**: Tôi chỉ tra được dữ liệu của **chính bạn** (lương, phép, hợp đồng...). Câu hỏi về đồng nghiệp (lương, thưởng, phép không có ngày cụ thể) sẽ bị từ chối theo quy định bảo mật.\n\n"
-                "Bạn hãy hỏi trực tiếp nhé — ví dụ: \"Tôi còn bao nhiêu ngày phép?\", \"Quy định nghỉ cưới được mấy ngày?\", \"SĐT trưởng phòng Kế Toán là gì?\""
-            )
+            capability_answer = R.CAPABILITY_ANSWER
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
@@ -2219,13 +2138,13 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
-            self._record_turn(conv_id, question, OUT_OF_SCOPE_ANSWER, rewritten_query, [], "LOW")
+            self._record_turn(conv_id, question, LOGIN_REQUIRED_ANSWER, rewritten_query, [], "LOW")
             return {
                 "conversation_id": conv_id,
                 "title": title,
                 "question": question,
                 "rewritten_query": rewritten_query,
-                "answer": OUT_OF_SCOPE_ANSWER,
+                "answer": LOGIN_REQUIRED_ANSWER,
                 "citations": [],
                 "retrieved_chunks_count": 0,
                 "confidence": "LOW"
@@ -2307,8 +2226,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             except RuntimeError as e:
                 print(f"[ChatService Query] Text-to-SQL failed: {e}")
                 if route == "DB_ONLY":
-                    err_answer = ("Tôi chưa tra được dữ liệu của bạn lúc này. "
-                                  "Bạn thử lại sau hoặc liên hệ Phòng Nhân sự (HR).")
+                    err_answer = R.DB_UNAVAILABLE_ANSWER
                     self._record_turn(conv_id, question, err_answer, rewritten_query, [], "LOW")
                     return {
                         "conversation_id": conv_id,
@@ -2335,11 +2253,9 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                     top_k, "Query", rewritten_query, chunks)
 
         # Kiểm tra ngưỡng tương đồng (bỏ qua khi đã có dữ liệu DB cá nhân).
-        # Band mềm [SOFT, 0.66): đáp + cờ LOW thay vì từ chối.
         top1 = chunks[0]["relevance_score"] if chunks else 0.0
-        soft_band = db_summary is None and chunks and SOFT_THRESHOLD <= top1 < RELEVANCE_THRESHOLD
         if db_summary is None and (not chunks or top1 < SOFT_THRESHOLD):
-            answer = "Rất tiếc, quy chế nội bộ hiện tại của công ty không có thông tin quy định về câu hỏi này. Bạn vui lòng liên hệ trực tiếp với Phòng Nhân sự (HR) để được hướng dẫn chi tiết."
+            answer = R.NOT_FOUND_ANSWER
             
             # Lấy tiêu đề đã sinh nếu có
             smart_title = self._await_title(title_future, 1.5)
@@ -2374,11 +2290,6 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                 if not answer or "bận" in answer or "sự cố" in answer:
                     answer = self._generate_llm_answer(prompt, conversation_id=conv_id)
                 confidence = "HIGH" if chunks[0]["relevance_score"] > 0.65 else "MEDIUM"
-
-        if soft_band:
-            # ponytail: dap mem thay vi tu choi; LOW -> khong cache (xem _cacheable).
-            confidence = "LOW"
-            answer = LOW_CONF_NOTE + answer
 
         # 5b. Verifier trich dan (CHE DO DO-LUONG, khong cat — 2026-10-10:
         # cat that lam hong dap an dung (false-positive hang loat: cau dung
@@ -2489,8 +2400,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # 3.1. GREETING: chào hỏi đơn giản
         if route == "GREETING":
-            greeting_answer = ("Chào bạn! Tôi là Trợ lý AI Quản trị Nhân sự của Công ty Cổ phần Viễn thông ACT. "
-                              "Bạn cần hỗ trợ gì về quy chế, lương, phép, chấm công hay thông tin cá nhân hôm nay?")
+            greeting_answer = R.GREETING_ANSWER
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
@@ -2503,15 +2413,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # 3.2. CAPABILITY: hỏi chatbot có thể làm gì
         if route == "CAPABILITY":
-            capability_answer = (
-                "Tôi là Trợ lý AI Quản trị Nhân sự của **Công ty Cổ phần Viễn thông ACT**.\n\n"
-                "Tôi có thể giúp bạn:\n"
-                "1. **Trả lời câu hỏi về tài liệu nội bộ** mà bạn được phép xem: quy chế, nội quy, chính sách, thủ tục (nghỉ phép, lương thưởng, chấm công, bảo hiểm, hợp đồng, xe công tác, văn phòng phẩm, IT...).\n"
-                "2. **Tra cứu dữ liệu cá nhân của bạn**: ngày phép còn lại, lương/thưởng/phụ cấp, chấm công/OT, hợp đồng, tài khoản ngân hàng, đơn nghỉ phép, đánh giá hiệu suất, tài sản được cấp, lịch làm việc/ca, v.v.\n"
-                "3. **Tra danh bạ công khai** của đồng nghiệp: SĐT, email, phòng ban, chức danh, ca làm việc, trạng thái hôm nay.\n\n"
-                "**Lưu ý**: Tôi chỉ tra được dữ liệu của **chính bạn** (lương, phép, hợp đồng...). Câu hỏi về đồng nghiệp (lương, thưởng, phép không có ngày cụ thể) sẽ bị từ chối theo quy định bảo mật.\n\n"
-                "Bạn hãy hỏi trực tiếp nhé — ví dụ: \"Tôi còn bao nhiêu ngày phép?\", \"Quy định nghỉ cưới được mấy ngày?\", \"SĐT trưởng phòng Kế Toán là gì?\""
-            )
+            capability_answer = R.CAPABILITY_ANSWER
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
@@ -2524,10 +2426,10 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # Chưa đăng nhập thì không chạm DB cá nhân
         if touches_db and (not user_id or user_id == "ANONYMOUS"):
-            yield f"data: {json.dumps({'type': 'token', 'content': OUT_OF_SCOPE_ANSWER}, ensure_ascii=False)}\n\n"
+            yield f"data: {json.dumps({'type': 'token', 'content': LOGIN_REQUIRED_ANSWER}, ensure_ascii=False)}\n\n"
             yield f"data: {json.dumps({'type': 'citations', 'citations': [], 'confidence': 'LOW', 'rewritten_query': rewritten_query}, ensure_ascii=False)}\n\n"
             yield f"data: {json.dumps({'type': 'done'}, ensure_ascii=False)}\n\n"
-            self._record_turn(conv_id, question, OUT_OF_SCOPE_ANSWER, rewritten_query, [], "LOW")
+            self._record_turn(conv_id, question, LOGIN_REQUIRED_ANSWER, rewritten_query, [], "LOW")
             return
 
         # 3.5. Semantic Cache: CHỈ cho DOC_ONLY
@@ -2597,8 +2499,7 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
             except RuntimeError as e:
                 print(f"[ChatService Stream] Text-to-SQL failed: {e}")
                 if route == "DB_ONLY":
-                    err_answer = ("Tôi chưa tra được dữ liệu của bạn lúc này. "
-                                  "Bạn thử lại sau hoặc liên hệ Phòng Nhân sự (HR).")
+                    err_answer = R.DB_UNAVAILABLE_ANSWER
                     yield f"data: {json.dumps({'type': 'token', 'content': err_answer}, ensure_ascii=False)}\n\n"
                     yield f"data: {json.dumps({'type': 'citations', 'citations': [], 'confidence': 'LOW', 'rewritten_query': rewritten_query}, ensure_ascii=False)}\n\n"
                     yield f"data: {json.dumps({'type': 'done'}, ensure_ascii=False)}\n\n"
@@ -2619,13 +2520,12 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
                     top_k, "Stream", rewritten_query, chunks)
 
         top1_stream = chunks[0]["relevance_score"] if chunks else 0.0
-        soft_stream = db_summary is None and chunks and SOFT_THRESHOLD <= top1_stream < RELEVANCE_THRESHOLD
         if db_summary is None and (not chunks or top1_stream < SOFT_THRESHOLD):
             smart_title = self._await_title(title_future, 1.0)
             if smart_title:
                 title = smart_title
 
-            not_found_msg = "Rất tiếc, quy chế nội bộ hiện tại của công ty không có thông tin quy định về câu hỏi này. Bạn vui lòng liên hệ trực tiếp với Phòng Nhân sự (HR) để được hướng dẫn chi tiết."
+            not_found_msg = R.NOT_FOUND_ANSWER
             token_event = {"type": "token", "content": not_found_msg}
             yield f"data: {json.dumps(token_event, ensure_ascii=False)}\n\n"
             citations_event = {"type": "citations", "citations": [], "confidence": "LOW", "rewritten_query": rewritten_query}
@@ -2671,18 +2571,13 @@ Hãy đọc kỹ các tài liệu trên kết hợp cùng lịch sử trao đổ
 
         # 6. Stream Tokens từ LLM (helper chung với nhánh DB)
         full_answer_parts: List[str] = []
-        if soft_stream:
-            # ponytail: co note canh bao len dau stream (user thay ngay, khong doi citations).
-            full_answer_parts.append(LOW_CONF_NOTE)
-            yield f"data: {json.dumps({'type': 'token', 'content': LOW_CONF_NOTE}, ensure_ascii=False)}\n\n"
-            confidence = "LOW"
         for token in self._stream_llm_answer(prompt, SYSTEM_PROMPT, conversation_id=conv_id):
             full_answer_parts.append(token)
             yield f"data: {json.dumps({'type': 'token', 'content': token}, ensure_ascii=False)}\n\n"
 
         final_answer = "".join(full_answer_parts).strip()
         if not final_answer:
-            final_answer = "Hệ thống AI hiện đang bận hoặc gặp sự cố kết nối. Bạn vui lòng thử lại sau giây lát."
+            final_answer = R.LLM_ERROR_ANSWER
             yield f"data: {json.dumps({'type': 'token', 'content': final_answer}, ensure_ascii=False)}\n\n"
 
         # Cập nhật tiêu đề thông minh nếu task chạy xong
