@@ -172,16 +172,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       }
     } catch (err: any) {
-      setCurrentUser(null);
-      // ponytail: only drop the token on 401 — a 500 (e.g. profile query bug) must not log the user out
-      if (err?.status === 401 && typeof window !== 'undefined') {
-        setAccessToken(null);
-        localStorage.removeItem('act_hrm_user_id');
+      // 4xx = session/profile rejected; drop user state (and token on 401).
+      // 5xx/network errors must propagate so initAuth can retry during cold start.
+      if (err?.status >= 400 && err?.status < 500) {
+        setCurrentUser(null);
+        if (err.status === 401 && typeof window !== 'undefined') {
+          setAccessToken(null);
+          localStorage.removeItem('act_hrm_user_id');
+        }
+        return;
       }
+      throw err;
     }
   };
 
   useEffect(() => {
+    let cancelled = false;
     const initAuth = async () => {
       setIsLoading(true);
       try {
@@ -189,28 +195,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // mạng/502. Retry tới 90s rồi mới kết luận mất phiên, thay vì đá user về /login dù cookie còn hạn.
         const deadline = Date.now() + 90_000;
         for (;;) {
+          if (cancelled) return;
           try {
             await refreshProfile();
             break;
           } catch (err) {
-            if (Date.now() > deadline) throw err;
+            if (cancelled || Date.now() > deadline) throw err;
             await new Promise((resolve) => setTimeout(resolve, 3000));
           }
         }
+        if (cancelled) return;
         const token = typeof window !== 'undefined' ? getAccessToken() : null;
         if (token) {
           const res = await employeeService.getEmployees({ size: 100 });
-          if (res && res.content && res.content.length > 0) {
+          if (!cancelled && res && res.content && res.content.length > 0) {
             setAllUsers(res.content);
           }
         }
       } catch {
         // Backend might still be starting
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
     initAuth();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const login = async (email: string, password = 'test@123'): Promise<{ success: boolean; error?: string }> => {
@@ -221,7 +232,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (typeof window !== 'undefined') {
           setAccessToken(res.accessToken);
         }
-        await refreshProfile();
+        try {
+          await refreshProfile();
+        } catch {
+          // Token is valid; profile refresh will retry on next navigation/init
+        }
         try {
           const empRes = await employeeService.getEmployees({ size: 100 });
           if (empRes && empRes.content && empRes.content.length > 0) {
