@@ -21,4 +21,9 @@ COPY --from=builder /app/target/*.jar app.jar
 RUN mkdir -p /app/uploads /app/logs
 
 EXPOSE 8080
+
+# application.properties trong repo là file dev (server.port có thể là 8081) và bị bake vào jar.
+# Prod luôn phải nghe 8080 vì compose map 8080:8080.
+ENV SERVER_PORT=8080
+
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]

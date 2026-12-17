@@ -9,7 +9,7 @@
 services:
   # Next.js Frontend (Standalone Output)
   hrm-frontend:
-    image: ${DOCKERHUB_USERNAME:-yourdockerhub}/hrm-frontend:latest
+    image: ${DOCKERHUB_USERNAME:-yourdockerhub}/hrm-nextjs:latest
     container_name: hrm-frontend
     environment:
       # Backend API URL - points to Spring Boot on EC2 Instance 3
@@ -28,7 +28,7 @@ services:
     networks:
       - hrm-web-network
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000"]
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
       interval: 30s
       timeout: 10s
       retries: 3

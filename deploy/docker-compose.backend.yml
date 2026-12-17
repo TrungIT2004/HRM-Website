@@ -10,9 +10,14 @@
 services:
   # Spring Boot Backend API
   hrm-backend:
-    image: ${DOCKERHUB_USERNAME:-yourdockerhub}/hrm-backend:latest
+    image: ${DOCKERHUB_USERNAME:-yourdockerhub}/hrm-springboot:latest
     container_name: hrm-backend
     environment:
+      # application.properties nhúng trong jar là file dev (có thể đổi cổng) → ép cổng prod
+      - SERVER_PORT=8080
+      # Múi giờ nghiệp vụ: .env phải set JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Ho_Chi_Minh
+      # (JVM có tzdb riêng nên không phụ thuộc tzdata của image Alpine)
+      - JAVA_TOOL_OPTIONS=${JAVA_TOOL_OPTIONS}
       # Database - PostgreSQL (external or local)
       - SPRING_DATASOURCE_URL=jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-hrm}
       - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-postgres}
@@ -37,6 +42,18 @@ services:
       # Set COOKIE_SECURE=true in production (HTTPS). Default false to match application.properties.
       - COOKIE_SECURE=${COOKIE_SECURE:-false}
       - COOKIE_SAME_SITE=${COOKIE_SAME_SITE:-Lax}
+      # RustFS / S3-compatible storage (private subnet EC2)
+      - R2_ENDPOINT=${R2_ENDPOINT}
+      - R2_ACCESS_KEY_ID=${RUSTFS_ACCESS_KEY}
+      - R2_SECRET_ACCESS_KEY=${RUSTFS_SECRET_KEY}
+      - R2_REGION=${R2_REGION:-auto}
+      - R2_BUCKET_NAME_ATTENDANCE=${R2_BUCKET_NAME:-diem-danh-khuon-mat}
+      - R2_BUCKET_NAME_DOCUMENTS=${R2_BUCKET_DOCS:-tai-lieu-doanh-nghiep}
+      - R2_BUCKET_NAME_FORMS=${R2_BUCKET_FORMS:-don-cong-ty}
+      - R2_BUCKET_NAME_AVATARS=${R2_BUCKET_AVATARS:-avatar}
+      # Public domain để resolve URL công khai qua Nginx (/s3/<bucket>/<key>)
+      # Set APP_PUBLIC_DOMAIN=https://workapp.com.vn trên AWS. Local dev để trống.
+      - APP_PUBLIC_DOMAIN=${APP_PUBLIC_DOMAIN}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     # Bind mounts to host paths on EC2-3 (persists uploads/logs across container restarts)
@@ -51,7 +68,7 @@ services:
     networks:
       - hrm-backend-network
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      test: ["CMD-SHELL", "nc -z localhost 8080 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -68,6 +85,14 @@ services:
       - HRM_DATABASE_URL=postgresql://${HRM_DB_USER:-hrm_ai_reader}:${HRM_DB_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-hrm}
       # Internal API Secret (must match backend)
       - INTERNAL_API_SECRET=${AI_SERVICE_SECRET}
+      # RustFS/S3 — tài liệu AI là bucket-primary: upload ghi object, download đọc object.
+      # Thiếu 5 biến này thì S3 client fallback về localhost:9000, upload "thành công"
+      # mà s3_object_key = NULL và bucket không bao giờ được cập nhật.
+      - R2_ENDPOINT=${R2_ENDPOINT}
+      - R2_ACCESS_KEY_ID=${RUSTFS_ACCESS_KEY}
+      - R2_SECRET_ACCESS_KEY=${RUSTFS_SECRET_KEY}
+      - R2_REGION=${R2_REGION:-auto}
+      - R2_BUCKET_DOCS=${R2_BUCKET_DOCS:-tai-lieu-doanh-nghiep}
       # LLM Provider Configuration
       - LLM_PROVIDER=${LLM_PROVIDER:-gemini}
       # Gemini (7 keys for quota rotation)
@@ -88,6 +113,9 @@ services:
       - GEMINI_OCR_MODEL=${GEMINI_OCR_MODEL:-models/gemini-flash-latest}
       # Local Embedding (Offline)
       - LOCAL_EMBEDDING_MODEL=${LOCAL_EMBEDDING_MODEL:-google/embeddinggemma-300m}
+      # Reranker phải trùng model đã bake trong image; đặt sai tên → tải HuggingFace lúc startup
+      - RERANKER_MODEL=${RERANKER_MODEL:-AITeamVN/Vietnamese_Reranker}
+      - HF_HUB_OFFLINE=1
       # NVIDIA NIM
       - NVIDIA_API_KEY=${NVIDIA_API_KEY}
       - NVIDIA_BASE_URL=${NVIDIA_BASE_URL:-https://integrate.api.nvidia.com/v1}
