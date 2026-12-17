@@ -116,16 +116,17 @@ class S3StorageService:
             logger.error(f"S3 download failed: {e}")
             return False
     
-    def delete_file(self, object_key: str) -> bool:
+    def delete_file(self, object_key: str, bucket_name: Optional[str] = None) -> bool:
         """Delete file from S3 bucket"""
         if not self.is_s3_enabled():
             return False
+        bucket = bucket_name or self.bucket_name
         try:
             self.s3_client.delete_object(
-                Bucket=self.bucket_name,
+                Bucket=bucket,
                 Key=object_key
             )
-            logger.info(f"Deleted from S3: {self.bucket_name}/{object_key}")
+            logger.info(f"Deleted from S3: {bucket}/{object_key}")
             return True
         except ClientError as e:
             logger.error(f"S3 delete failed: {e}")

@@ -590,10 +590,10 @@ async def update_document(
         )
         conn.commit()
 
-        # 8. Delete old S3 object if exists
-        if old_s3_key and old_s3_bucket and s3_storage.is_s3_enabled():
+        # 8. Delete old S3 object only after the replacement was uploaded successfully
+        if s3_uploaded and old_s3_key and old_s3_bucket and s3_storage.is_s3_enabled():
             try:
-                s3_storage.delete_file(old_s3_key)
+                s3_storage.delete_file(old_s3_key, old_s3_bucket)
             except Exception as e:
                 logger.warning(f"Could not delete old S3 object {old_s3_key}: {e}")
 
