@@ -19,10 +19,12 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.minhtrung.hrm.auth.dtos.internals.TokenPayload;
+import com.minhtrung.hrm.auth.services.ClientInfoService;
 import com.minhtrung.hrm.auth.services.JwtService;
 import com.minhtrung.hrm.common.context.RequestContext;
 import com.minhtrung.hrm.common.context.RequestContextHolder;
@@ -141,6 +143,18 @@ class NotificationControllerTest {
         @Primary
         JwtService jwtService() {
             return Mockito.mock(JwtService.class);
+        }
+
+        @Bean
+        @Primary
+        ClientInfoService clientInfoService() {
+            return Mockito.mock(ClientInfoService.class);
+        }
+
+        @Bean
+        @Primary
+        StringRedisTemplate stringRedisTemplate() {
+            return Mockito.mock(StringRedisTemplate.class);
         }
     }
 }
