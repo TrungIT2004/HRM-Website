@@ -1,6 +1,7 @@
 import { apiClient, API_BASE_URL, ApiError, getAccessToken, requestAutoLogin, setAccessToken } from './apiClient';
 
 export interface Citation {
+  id?: string;
   document_name: string;
   breadcrumb?: string;
   page_number?: number;
@@ -203,5 +204,9 @@ export const aiService = {
 
   downloadDocument: async (documentId: string, filename?: string): Promise<Blob> => {
     return apiClient.downloadBlob(`/api/ai/documents/${documentId}/download`, filename || 'document.pdf');
+  },
+
+  getPreviewToken: async (documentId: string): Promise<{ token: string; expiresIn: number; downloadUrl: string }> => {
+    return apiClient.get(`/api/ai/documents/${documentId}/preview-token`);
   }
 };

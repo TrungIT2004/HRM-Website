@@ -49,12 +49,16 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         "/api/resignation",
         "/auth/change-password",
         "/api/admin",
-        "/api/ai",
+        "/api/ai",           // includes /api/ai/documents (protected)
         "/api/documents",
         "/api/assets",
         "/api/it-tickets",
         "/api/performance-reviews",
         "/api/notifications"
+    );
+
+    private static final List<String> PUBLIC_PATHS = List.of(
+        "/api/ai/public/documents"   // Google Doc Viewer - no JWT
     );
 
     JwtAuthFilter(JwtService jwtService, ClientInfoService clientInfoService,
@@ -67,7 +71,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private boolean isCameraCheckInEndpoint(String path, String method) {
         if ("PUT".equalsIgnoreCase(method)) {
             return path.matches("^/api/attendances/[0-9a-fA-F-]+$") ||
-                   path.matches("^/api/attendances/[0-9a-fA-F-]+/photo/presigned$") ||
                    path.matches("^/api/overtime/[0-9a-fA-F-]+$");
         }
         if ("POST".equalsIgnoreCase(method)) {
@@ -79,6 +82,10 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
     private boolean isProtectedPath(String path, String method) {
         if (isCameraCheckInEndpoint(path, method)) {
+            return false;
+        }
+        // Check public paths first
+        if (PUBLIC_PATHS.stream().anyMatch(path::startsWith)) {
             return false;
         }
         return PROTECTED_PATHS.stream().anyMatch(path::startsWith);

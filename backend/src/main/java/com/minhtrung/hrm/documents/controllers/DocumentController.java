@@ -84,4 +84,46 @@ public class DocumentController {
         documentService.delete(documentId, requireUser().getUserId());
         return ResponseEntity.ok(Map.of("message", "Đã xóa mẫu đơn thành công"));
     }
+
+    /**
+     * Get presigned URL for document (for Google Doc Viewer, embedding, etc.)
+     * Returns a temporary URL that can be used to access the file directly from S3.
+     */
+    @GetMapping("/{documentId}/presigned-url")
+    public ResponseEntity<Map<String, Object>> getPresignedUrl(
+            @PathVariable UUID documentId,
+            @RequestParam(value = "expiration", defaultValue = "3600") int expiration) {
+        requireUser();
+        DocumentResponse doc = documentService.get(documentId);
+
+        if (doc.getS3ObjectKey() == null || doc.getS3Bucket() == null) {
+            return ResponseEntity.badRequest().body(Map.of(
+                "error", "Presigned URL only available for S3-stored documents",
+                "documentId", documentId
+            ));
+        }
+
+        // Cap expiration at 7 days (604800 seconds)
+        if (expiration > 604800) {
+            expiration = 604800;
+        }
+
+        String presignedUrl = documentService.getPresignedUrl(documentId, expiration);
+        if (presignedUrl == null) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of(
+                "error", "S3 presigner is not configured",
+                "documentId", documentId
+            ));
+        }
+
+        return ResponseEntity.ok(Map.of(
+            "documentId", documentId,
+            "fileName", doc.getDocumentName(),
+            "fileType", doc.getFileType(),
+            "s3ObjectKey", doc.getS3ObjectKey(),
+            "s3Bucket", doc.getS3Bucket(),
+            "presignedUrl", presignedUrl,
+            "expiresIn", expiration
+        ));
+    }
 }

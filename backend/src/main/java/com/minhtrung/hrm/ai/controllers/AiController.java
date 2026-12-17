@@ -1,15 +1,24 @@
 package com.minhtrung.hrm.ai.controllers;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+
+import org.springframework.beans.factory.annotation.Value;
 
 import com.minhtrung.hrm.employees.enums.DepartmentName;
 import com.minhtrung.hrm.permissions.enums.PermissionKey;
 import com.minhtrung.hrm.permissions.services.PermissionService;
 
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -42,8 +51,13 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class AiController {
 
+    private static final long PREVIEW_TOKEN_TTL_SECONDS = 600;
+
     private final AiServiceClient aiServiceClient;
     private final PermissionService permissionService;
+
+    @Value("${jwt.secret.access}")
+    private String previewTokenSecret;
 
     /**
      * Nhân viên hỏi đáp với Chatbot RAG (hỗ trợ lưu lịch sử & Multi-turn Memory).
@@ -227,21 +241,7 @@ public class AiController {
     @GetMapping("/documents/{documentId}/download")
     public ResponseEntity<byte[]> downloadDocument(@PathVariable String documentId) {
         TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
-        String userDept = currentUser != null ? currentUser.getDepartment() : null;
-
-        // Admin là nhân viên thường + quyền /admin: chỉ xem docs ALL + phòng mình (không bypass PBAC như Executive)
-        boolean isExecutive = currentUser != null && (
-                "Executive Leadership".equalsIgnoreCase(currentUser.getDepartment())
-                || (currentUser.getJob() != null && (currentUser.getJob().contains("CEO") || currentUser.getJob().contains("Director") || currentUser.getJob().contains("Chairman")))
-        );
-
-        // ponytail: chuẩn hóa "IT" -> "Information Technology" để khớp mảng allowed_departments trong AI DB
-        String enforcementUserDept = isExecutive ? null : normalizeDept(userDept);
-
-        // Owner luôn tải được file của mình kể cả khi scope không chứa phòng mình.
-        if (enforcementUserDept != null && isDocumentOwner(documentId, currentUser)) {
-            enforcementUserDept = null;
-        }
+        String enforcementUserDept = effectiveDownloadDept(documentId, currentUser);
 
         try {
             ResponseEntity<byte[]> response = aiServiceClient.downloadDocument(documentId, enforcementUserDept);
@@ -271,6 +271,145 @@ public class AiController {
         TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
         checkDocumentManagePermission(currentUser);
         return ResponseEntity.ok(aiServiceClient.getDocumentChunks(documentId));
+    }
+
+    /**
+     * Lấy presigned URL cho tài liệu (cho Google Doc Viewer, embed, v.v.)
+     * GET /api/ai/documents/{documentId}/presigned-url
+     */
+    @GetMapping("/documents/{documentId}/presigned-url")
+    public ResponseEntity<Object> getDocumentPresignedUrl(
+            @PathVariable String documentId,
+            @RequestParam(value = "expiration", defaultValue = "3600") int expiration) {
+        TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
+        if (currentUser == null || currentUser.getUserId() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
+        }
+        // Cap expiration at 7 days
+        if (expiration > 604800) {
+            expiration = 604800;
+        }
+        // Cùng rule PBAC/owner như download để user không lấy URL S3 của tài liệu phòng khác
+        String enforcementUserDept = effectiveDownloadDept(documentId, currentUser);
+        return ResponseEntity.ok(aiServiceClient.getDocumentPresignedUrl(documentId, expiration, enforcementUserDept));
+    }
+
+    /**
+     * Cấp token ngắn hạn để Google Doc Viewer (không có JWT) tải tài liệu qua endpoint public.
+     * Rule PBAC/owner được quyết định ở đây, token ký HMAC bằng jwt.secret.access.
+     * GET /api/ai/documents/{documentId}/preview-token
+     */
+    @GetMapping("/documents/{documentId}/preview-token")
+    public ResponseEntity<Map<String, Object>> getDocumentPreviewToken(@PathVariable String documentId) {
+        TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
+        if (currentUser == null || currentUser.getUserId() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
+        }
+        String enforcementUserDept = effectiveDownloadDept(documentId, currentUser);
+        long expiresAt = System.currentTimeMillis() / 1000 + PREVIEW_TOKEN_TTL_SECONDS;
+        String token = signPreviewToken(documentId, enforcementUserDept, expiresAt);
+        return ResponseEntity.ok(Map.of(
+                "token", token,
+                "expiresIn", PREVIEW_TOKEN_TTL_SECONDS,
+                "downloadUrl", "/api/ai/public/documents/" + documentId + "/download?token=" + token
+        ));
+    }
+
+    /**
+     * Public download endpoint for Google Doc Viewer (no JWT required).
+     * Google Doc Viewer fetches files from its server, so no auth header available.
+     * Requires a short-lived HMAC token issued by getDocumentPreviewToken for a logged-in,
+     * authorized user; the token carries the PBAC decision (department or owner/executive bypass).
+     * GET /api/ai/public/documents/{documentId}/download?token=...
+     */
+    @GetMapping("/public/documents/{documentId}/download")
+    public ResponseEntity<byte[]> publicDownloadDocument(
+            @PathVariable String documentId,
+            @RequestParam(value = "token", required = false) String token) {
+        String enforcementUserDept = verifyPreviewToken(documentId, token);
+        try {
+            ResponseEntity<byte[]> response = aiServiceClient.downloadDocument(documentId, enforcementUserDept);
+
+            HttpHeaders responseHeaders = new HttpHeaders();
+            if (response.getHeaders().getContentType() != null) {
+                responseHeaders.setContentType(response.getHeaders().getContentType());
+            } else {
+                responseHeaders.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            }
+            if (response.getHeaders().getContentDisposition() != null) {
+                responseHeaders.setContentDisposition(response.getHeaders().getContentDisposition());
+            }
+
+            return new ResponseEntity<>(response.getBody(), responseHeaders, response.getStatusCode());
+        } catch (org.springframework.web.client.HttpStatusCodeException ex) {
+            return ResponseEntity.status(ex.getStatusCode()).body(ex.getResponseBodyAsByteArray());
+        }
+    }
+
+    /**
+     * PBAC/owner decision shared by download, presigned-url and preview-token.
+     * null = unrestricted (Executive hoặc owner của chính tài liệu); ngược lại là phòng ban cần kiểm tra.
+     */
+    private String effectiveDownloadDept(String documentId, TokenPayload currentUser) {
+        if (currentUser == null || currentUser.getUserId() == null) {
+            throw new AccessDeniedException("Yêu cầu đăng nhập trước khi thực hiện thao tác!");
+        }
+        // Admin là nhân viên thường + quyền /admin: chỉ xem docs ALL + phòng mình (không bypass PBAC như Executive)
+        boolean isExecutive = "Executive Leadership".equalsIgnoreCase(currentUser.getDepartment())
+                || (currentUser.getJob() != null && (currentUser.getJob().contains("CEO") || currentUser.getJob().contains("Director") || currentUser.getJob().contains("Chairman")));
+        // ponytail: chuẩn hóa "IT" -> "Information Technology" để khớp mảng allowed_departments trong AI DB
+        String enforcementUserDept = isExecutive ? null : normalizeDept(currentUser.getDepartment());
+        // Owner luôn tải được file của mình kể cả khi scope không chứa phòng mình.
+        if (enforcementUserDept != null && isDocumentOwner(documentId, currentUser)) {
+            return null;
+        }
+        return enforcementUserDept;
+    }
+
+    private String signPreviewToken(String documentId, String enforcementDept, long expiresAt) {
+        String payload = documentId + "|" + expiresAt + "|" + (enforcementDept == null ? "" : enforcementDept);
+        String encodedPayload = Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(payload.getBytes(StandardCharsets.UTF_8));
+        return encodedPayload + "." + hmacSha256(encodedPayload);
+    }
+
+    private String verifyPreviewToken(String documentId, String token) {
+        if (token == null || token.isBlank()) {
+            throw new AccessDeniedException("Thiếu mã xem tài liệu");
+        }
+        String[] parts = token.split("\\.", -1);
+        if (parts.length != 2) {
+            throw new AccessDeniedException("Mã xem tài liệu không hợp lệ");
+        }
+        String expected = hmacSha256(parts[0]);
+        if (!MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), parts[1].getBytes(StandardCharsets.UTF_8))) {
+            throw new AccessDeniedException("Mã xem tài liệu không hợp lệ");
+        }
+        try {
+            String payload = new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8);
+            String[] fields = payload.split("\\|", -1);
+            if (fields.length != 3 || !fields[0].equals(documentId)) {
+                throw new AccessDeniedException("Mã xem tài liệu không khớp tài liệu");
+            }
+            long expiresAt = Long.parseLong(fields[1]);
+            if (System.currentTimeMillis() / 1000 > expiresAt) {
+                throw new AccessDeniedException("Mã xem tài liệu đã hết hạn");
+            }
+            return fields[2].isEmpty() ? null : fields[2];
+        } catch (IllegalArgumentException e) {
+            throw new AccessDeniedException("Mã xem tài liệu không hợp lệ");
+        }
+    }
+
+    private String hmacSha256(String data) {
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(previewTokenSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            return Base64.getUrlEncoder().withoutPadding()
+                    .encodeToString(mac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            throw new IllegalStateException("Không thể ký mã xem tài liệu", e);
+        }
     }
 
     /**

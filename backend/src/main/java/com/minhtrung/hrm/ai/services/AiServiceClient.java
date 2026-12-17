@@ -377,6 +377,22 @@ public class AiServiceClient {
     }
 
     /**
+     * Lấy presigned URL cho tài liệu (cho Google Doc Viewer, embed, v.v.)
+     */
+    public Object getDocumentPresignedUrl(String documentId, int expiration, String userDept) {
+        String baseUrl = aiConfig.getBaseUrl() + "/api/v1/documents/" + documentId + "/presigned-url?expiration=" + expiration;
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(baseUrl);
+        if (userDept != null && !userDept.isBlank()) {
+            builder.queryParam("user_dept", userDept);
+        }
+        HttpHeaders headers = createSecureHeaders();
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+
+        ResponseEntity<Object> response = aiRestTemplate.exchange(builder.build().encode().toUri(), HttpMethod.GET, entity, Object.class);
+        return response.getBody();
+    }
+
+    /**
      * Xóa vĩnh viễn tài liệu và toàn bộ các vector liên quan.
      */
      public Object deleteDocument(String documentId) {

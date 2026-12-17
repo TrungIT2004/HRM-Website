@@ -6,6 +6,9 @@ import re
 from src.embeddings.local_embedder import LocalEmbedder
 from src.rerankers.cross_encoder_reranker import CrossEncoderReranker
 from src.db.session import get_db_connection
+from src.storage.s3_storage import s3_storage
+
+# Presigned URLs được sinh 1 lần cho mỗi tài liệu duy nhất (tránh gọi S3/lần chunk).
 
 # Token xuat hien trong qua nhieu % corpus -> thong tin ~ 0, bo khoi query.
 # Do: 'simple' khong lo stop-word, 'hop' (69% corpus) cung an diem nhu 'phat' (2%).
@@ -124,6 +127,14 @@ class HybridRetriever:
                     c["relevance_score"]),
                 reverse=True,
             )
+
+        # Citation link luôn dùng endpoint download của Backend (công khai, Backend
+        # sẽ proxy nội bộ sang RustFS). Tránh để presigned URL RustFS nội bộ
+        # (vd 172.16.0.133:9000) mà client từ ngoài VPC không kết nối được.
+        for c in results[:top_k]:
+            doc_id = c["document_id"]
+            c["file_url"] = f"/api/ai/documents/{doc_id}/download" if doc_id else None
+
         return results[:top_k]
 
     def _candidates(
@@ -155,7 +166,7 @@ class HybridRetriever:
                     c.id, c.document_id, c.chunk_index, c.chunk_type, c.breadcrumb,
                     c.content, c.page_number, c.summary, c.keywords,
                     c.hypothetical_questions, c.allowed_jobs, c.allowed_departments,
-                    d.file_name, d.file_path,
+                    d.file_name, d.file_path, d.s3_object_key, d.s3_bucket,
                     COALESCE(1 - (c.content_vector <=> %(qv)s::vector), 0.0) AS content_similarity,
                     COALESCE(1 - (c.questions_vector <=> %(qv)s::vector), 0.0) AS question_similarity,
                     GREATEST(
@@ -175,7 +186,8 @@ class HybridRetriever:
             SELECT
                 id, document_id, chunk_index, chunk_type, breadcrumb, content, page_number,
                 summary, keywords, hypothetical_questions, allowed_jobs, allowed_departments,
-                file_name, file_path, content_similarity, question_similarity, vector_score,
+                file_name, file_path, s3_object_key, s3_bucket,
+                content_similarity, question_similarity, vector_score,
                 -- x/(1+x): luon < 1 -> 0.3 la trong so THAT va giu duoc thu tu
                 (lex_raw / (1.0 + lex_raw)) AS text_rank
             FROM scored
@@ -209,7 +221,8 @@ class HybridRetriever:
                 (
                     chunk_id, doc_id, chunk_index, chunk_type, breadcrumb, content, page_number,
                     summary, keywords, questions, allowed_jobs, allowed_depts,
-                    file_name, file_path, content_sim, question_sim, vector_score, text_rank
+                    file_name, file_path, s3_object_key, s3_bucket,
+                    content_sim, question_sim, vector_score, text_rank
                 ) = r
 
                 final_score = float(vector_score or 0.0) * vw + float(text_rank or 0.0) * lw
@@ -221,6 +234,8 @@ class HybridRetriever:
                     "chunk_id": str(chunk_id),
                     "document_id": str(doc_id),
                     "document_name": file_name,
+                    "s3_object_key": s3_object_key,
+                    "s3_bucket": s3_bucket,
                     "file_url": f"/api/ai/documents/{doc_id}/download" if doc_id else None,
                     "chunk_index": chunk_index,
                     "chunk_type": chunk_type,

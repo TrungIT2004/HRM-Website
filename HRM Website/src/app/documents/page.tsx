@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/context/AuthContext';
 import {
@@ -13,7 +14,6 @@ import {
   TemplateCategory,
   TEMPLATE_CATEGORY_LABELS
 } from '@/services/documentService';
-import { API_BASE_URL, apiClient } from '@/services/apiClient';
 import { formatDateVN } from '@/utils/format';
 import { DEPARTMENTS } from '@/constants/departments';
 import {
@@ -40,7 +40,8 @@ import {
   MessageSquare,
   ShieldCheck,
   Plus,
-  Eye
+  Eye,
+  FileSliders
 } from 'lucide-react';
 
 const formatFileSize = (bytes: number) => {
@@ -50,13 +51,6 @@ const formatFileSize = (bytes: number) => {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 };
-
-// ponytail: mammoth chỉ convert DOCX→HTML, không sanitize. HTML này đi thẳng vào
-// dangerouslySetInnerHTML nên phải lọc script/handler trước khi render.
-async function sanitizeDocxHtml(html: string): Promise<string> {
-  const DOMPurify = (await import('dompurify')).default;
-  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
-}
 
 function FileDropzone({
   inputRef,
@@ -138,8 +132,10 @@ function FileDropzone({
   );
 }
 
-export default function DocumentsPage() {
+function DocumentsPageInner() {
   const { currentUser, isHR, isExecutive, isManager, isAdmin, can } = useAuth();
+  const searchParams = useSearchParams();
+  const docId = searchParams.get('id');
   const canUpload = isHR || isExecutive || isManager || isAdmin || can('DOCUMENT_UPLOAD');
   const canManage = canUpload;
   // ponytail: chỉ người đăng gốc (khớp uploaded_by) mới sửa/xóa; admin/executive chỉ cứu hộ tài liệu mồ côi
@@ -184,11 +180,6 @@ export default function DocumentsPage() {
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState(false);
   const [previewDoc, setPreviewDoc] = useState<KnowledgeDocument | TemplateDocument | null>(null);
   const [previewSrc, setPreviewSrc] = useState<string>('');
-  const [previewObjectUrl, setPreviewObjectUrl] = useState<string | null>(null);
-  const [docxHtml, setDocxHtml] = useState<string>('');
-  const [xlsxTable, setXlsxTable] = useState<React.ReactNode>(null);
-  const [pdfBlobUrl, setPdfBlobUrl] = useState<string>('');
-  const pdfContainerRef = useRef<HTMLDivElement>(null);
 
   // Template modals (mẫu đơn): metadata nhập tay vì title/summary do người đăng đặt
   const [isTplUploadOpen, setIsTplUploadOpen] = useState(false);
@@ -350,167 +341,43 @@ export default function DocumentsPage() {
 
   // Handle Preview - mở xem nhanh trong modal
   const handlePreview = async (doc: KnowledgeDocument | TemplateDocument) => {
-    // Thu hồi object URL cũ nếu có (tránh rò rỉ bộ nhớ khi bấm nhiều lần xem trước PDF)
-    if (previewObjectUrl) {
-      URL.revokeObjectURL(previewObjectUrl);
-      setPreviewObjectUrl(null);
-    }
-    setDocxHtml('');
-    setXlsxTable(null);
-    setPdfBlobUrl('');
-
     setPreviewDoc(doc);
     // Xác định URL file
     const fileUrl = 'file_url' in doc ? doc.file_url : doc.fileUrl;
-    const fileType = 'file_type' in doc ? doc.file_type : doc.fileType;
-    const type = fileType?.toLowerCase() || '';
     const isAiDoc = 'file_url' in doc;
 
-    let previewUrl = '';
-    if (type.includes('pdf') && isAiDoc) {
-      // PDF tài liệu AI: fetch blob (có auth) → object URL → render bằng pdf.js
+    // Google Doc Viewer chạy trên server Google: URL phải tuyệt đối, public.
+    // - Tài liệu mẫu: /s3/... đã public (bucket public-read)
+    // - Tài liệu AI: xin token ngắn hạn (PBAC/owner do backend quyết định) rồi mới build URL public
+    let previewUrl = `${window.location.origin}${fileUrl}`;
+    if (isAiDoc) {
       try {
-        const blob = await apiClient.fetchBlob(`/api/ai/documents/${doc.id}/download`);
-        const objectUrl = URL.createObjectURL(blob);
-        setPreviewObjectUrl(objectUrl);
-        setPdfBlobUrl(objectUrl);
-        previewUrl = objectUrl;
+        const { downloadUrl } = await aiService.getPreviewToken(doc.id);
+        previewUrl = `${window.location.origin}${downloadUrl}`;
       } catch (err: any) {
-        showToast(err.message || 'Không thể tải tài liệu để xem trước', 'error');
+        showToast(err.message || 'Không thể mở tài liệu để xem trước', 'error');
         return;
       }
-    } else if ((type.includes('doc') || type.includes('word')) && isAiDoc) {
-      // DOCX tài liệu AI: trích xuất HTML bằng mammoth (import động, tránh SSR)
-      try {
-        const blob = await apiClient.fetchBlob(`/api/ai/documents/${doc.id}/download`);
-        const arrayBuffer = await blob.arrayBuffer();
-        const mammoth = await import('mammoth');
-        const { value: html } = await mammoth.convertToHtml({ arrayBuffer });
-        setDocxHtml(await sanitizeDocxHtml(html));
-        previewUrl = '';
-      } catch (err: any) {
-        showToast(err.message || 'Không thể xem trước file Word', 'error');
-        return;
-      }
-    } else if ((type.includes('xls') || type.includes('sheet') || type.includes('csv')) && isAiDoc) {
-      // XLSX/CSV tài liệu AI: parse bằng SheetJS, render TẤT CẢ sheet (xem hết file)
-      try {
-        const blob = await apiClient.fetchBlob(`/api/ai/documents/${doc.id}/download`);
-        const arrayBuffer = await blob.arrayBuffer();
-        const XLSX = await import('xlsx');
-        const workbook = XLSX.read(arrayBuffer, { type: 'array' });
-        const sheets = workbook.SheetNames.map((sheetName) => {
-          const worksheet = workbook.Sheets[sheetName];
-          const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
-          return (
-            <div key={sheetName} className="mb-6">
-              <h4 className="text-sm font-medium text-slate-700 mb-2">{sheetName}</h4>
-              <table className="w-full text-sm border-collapse border border-slate-200 mb-4">
-                <thead>
-                  <tr className="bg-slate-100">
-                    {json[0]?.map((h: any) => (
-                      <th key={h} className="border border-slate-200 px-2 py-1 text-left">
-                        {String(h)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {json.slice(1).map((row: any, i: number) => (
-                    <tr key={i} className="bg-white">
-                      {row.map((cell: any, j: number) => (
-                        <td key={j} className="border border-slate-200 px-2 py-1">
-                          {String(cell ?? '')}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
-        });
-        setXlsxTable(sheets);
-        previewUrl = '';
-      } catch (err: any) {
-        showToast(err.message || 'Không thể xem trước file Excel', 'error');
-        return;
-      }
-    } else if ((type.includes('doc') || type.includes('word')) && !isAiDoc) {
-      // DOCX/DOC mẫu đơn: fetch blob từ Spring Boot /uploads/, convert bằng mammoth
-      try {
-        const blob = await apiClient.fetchBlob(fileUrl);
-        const arrayBuffer = await blob.arrayBuffer();
-        const mammoth = await import('mammoth');
-        const { value: html } = await mammoth.convertToHtml({ arrayBuffer });
-        setDocxHtml(await sanitizeDocxHtml(html));
-        previewUrl = '';
-      } catch (err: any) {
-        showToast(err.message || 'Không thể xem trước file Word', 'error');
-        return;
-      }
-    } else if (type.includes('pdf')) {
-      // PDF mẫu đơn (tệp tĩnh): dùng iframe trực tiếp
-      previewUrl = `${API_BASE_URL}${fileUrl}`;
-    } else if (isAiDoc) {
-      // AI Service docs khác (PPT, v.v.): không có thư viện hỗ trợ, tải xuống để xem
-      previewUrl = '';
-    } else {
-      // Templates (Word/Excel/PPT): file tĩnh tại /uploads/
-      previewUrl = `${API_BASE_URL}${fileUrl}`;
     }
+
     setPreviewSrc(previewUrl);
     setIsPreviewModalOpen(true);
   };
 
-  const closePreviewModal = () => {
-    if (previewObjectUrl) {
-      URL.revokeObjectURL(previewObjectUrl);
-      setPreviewObjectUrl(null);
+  // Auto-open preview when coming from citation link (/documents?id=...&page=...)
+  useEffect(() => {
+    if (!docId || !documents.length) return;
+    const doc = documents.find(d => d.id === docId);
+    if (doc) {
+      handlePreview(doc);
     }
-    setDocxHtml('');
-    setXlsxTable(null);
-    setPdfBlobUrl('');
+  }, [docId, documents]);
+
+  const closePreviewModal = () => {
     setIsPreviewModalOpen(false);
     setPreviewDoc(null);
     setPreviewSrc('');
   };
-
-  // Render PDF bằng pdf.js lên canvas khi pdfBlobUrl thay đổi (import động, tránh SSR)
-  // Vẽ đủ TẤT CẢ trang xếp dọc để người dùng cuộn xem hết file trong modal (không phân trang).
-  useEffect(() => {
-    if (!pdfBlobUrl || !pdfContainerRef.current) return;
-    let cancelled = false;
-    pdfContainerRef.current.replaceChildren();
-    (async () => {
-      try {
-        const pdfjsLib = await import('pdfjs-dist');
-        pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-        const pdf = await pdfjsLib.getDocument({ url: pdfBlobUrl }).promise;
-        if (cancelled) return;
-        const totalPages = pdf.numPages;
-        const container = pdfContainerRef.current!;
-        for (let i = 1; i <= totalPages; i++) {
-          if (cancelled) return;
-          const page = await pdf.getPage(i);
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          if (!ctx) continue;
-          const viewport = page.getViewport({ scale: 1.1 });
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          canvas.className = 'max-w-full mb-3 border border-slate-200/60 rounded-lg shadow-sm';
-          await page.render({ canvas, canvasContext: ctx, viewport }).promise;
-          container.appendChild(canvas);
-        }
-      } catch {
-        // pdf.js lỗi → để modal hiển thị trống, người dùng vẫn có nút tải xuống
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [pdfBlobUrl]);
 
   // Handle Delete (2 bước: bấm thùng rác mở modal xác nhận → bấm "Xóa vĩnh viễn" mới xóa thật)
   const handleDelete = (doc: KnowledgeDocument) => {
@@ -1479,11 +1346,7 @@ export default function DocumentsPage() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button
-                    onClick={() => {
-                      const fileUrl = 'file_url' in previewDoc ? previewDoc.file_url : previewDoc.fileUrl;
-                      const filename = 'file_name' in previewDoc ? previewDoc.file_name : previewDoc.documentName;
-                      window.open(`${API_BASE_URL}${fileUrl}`, '_blank');
-                    }}
+                    onClick={() => window.open(previewSrc, '_blank')}
                     title="Mở trong tab mới"
                     className="p-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer border border-slate-200/80"
                   >
@@ -1501,54 +1364,31 @@ export default function DocumentsPage() {
                 {(() => {
                   const fileType = 'file_type' in previewDoc ? previewDoc.file_type : previewDoc.fileType;
                   const type = fileType?.toLowerCase() || '';
-                  const isPdf = type.includes('pdf');
-                  const isAiDoc = 'file_url' in previewDoc;
 
-                  // PDF tài liệu AI: render đủ tất cả trang xếp dọc, cuộn xem hết
-                  if (isPdf && isAiDoc) {
-                    return (
-                      <div className="w-full h-full overflow-auto p-2 bg-slate-50 rounded-xl border border-slate-200">
-                        <div ref={pdfContainerRef} className="flex flex-col items-center gap-2" />
-                      </div>
-                    );
-                  }
+                  // Use Google Doc Viewer for all supported file types
+                  // Google Doc Viewer supports: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, CSV, TXT
+                  const supportedTypes = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'csv', 'txt'];
+                  const isSupported = supportedTypes.some(t => type.includes(t));
 
-                  // PDF mẫu đơn (tệp tĩnh): iframe trực tiếp
-                  if (isPdf && !isAiDoc) {
+                  // previewSrc đã là URL tuyệt đối, public (xem handlePreview)
+                  const googleViewerUrl = isSupported && previewSrc
+                    ? `https://docs.google.com/viewer?url=${encodeURIComponent(previewSrc)}&embedded=true`
+                    : null;
+
+                  // If we have a Google Doc Viewer URL, use iframe
+                  if (googleViewerUrl) {
                     return (
                       <iframe
-                        src={previewSrc}
-                        title="Document Preview"
+                        src={googleViewerUrl}
+                        title="Document Preview (Google Doc Viewer)"
                         className="w-full h-full rounded-xl border border-slate-200"
-                        sandbox="allow-scripts allow-same-origin allow-forms"
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                        referrerPolicy="no-referrer"
                       />
                     );
                   }
 
-                  // DOCX tài liệu AI: HTML từ mammoth
-                  if ((type.includes('doc') || type.includes('word')) && isAiDoc && docxHtml) {
-                    return (
-                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200 document-preview" dangerouslySetInnerHTML={{ __html: docxHtml }} />
-                    );
-                  }
-
-                  // DOCX mẫu đơn: HTML từ mammoth
-                  if ((type.includes('doc') || type.includes('word')) && !isAiDoc && docxHtml) {
-                    return (
-                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200 document-preview" dangerouslySetInnerHTML={{ __html: docxHtml }} />
-                    );
-                  }
-
-                  // XLSX/CSV tài liệu AI: bảng từ SheetJS
-                  if ((type.includes('xls') || type.includes('sheet') || type.includes('csv')) && isAiDoc && xlsxTable) {
-                    return (
-                      <div className="w-full h-full overflow-auto p-4 bg-slate-50 rounded-xl border border-slate-200">
-                        {xlsxTable}
-                      </div>
-                    );
-                  }
-
-                  // Không hỗ trợ preview trực tiếp → hiển thị nút tải xuống
+                  // Fallback for unsupported types
                   return (
                     <div className="w-full h-full flex flex-col items-center justify-center gap-4 p-8 text-center bg-slate-50 rounded-xl border border-slate-200">
                       <div className="p-4 rounded-full bg-blue-100 text-blue-600">
@@ -1556,6 +1396,8 @@ export default function DocumentsPage() {
                           <FileCheck className="w-12 h-12" />
                         ) : type.includes('xls') || type.includes('sheet') || type.includes('csv') ? (
                           <FileSpreadsheet className="w-12 h-12" />
+                        ) : type.includes('ppt') || type.includes('presentation') ? (
+                          <FileSliders className="w-12 h-12" />
                         ) : (
                           <File className="w-12 h-12" />
                         )}
@@ -1564,14 +1406,12 @@ export default function DocumentsPage() {
                         <h4 className="text-lg font-bold text-slate-900">Xem nhanh không khả dụng</h4>
                         <p className="text-sm text-slate-500 max-w-md">
                           Tệp {type.toUpperCase()} cần tải xuống để xem nội dung.
+                          {isSupported && ' (Google Doc Viewer không hỗ trợ URL nội bộ)'}
                         </p>
                       </div>
                       <div className="flex items-center justify-center gap-3 pt-2">
                         <button
-                          onClick={() => {
-                            const fileUrl = 'file_url' in previewDoc ? previewDoc.file_url : previewDoc.fileUrl;
-                            window.open(`${API_BASE_URL}${fileUrl}`, '_blank');
-                          }}
+                          onClick={() => window.open(previewSrc, '_blank')}
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md transition-all cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
@@ -1594,5 +1434,13 @@ export default function DocumentsPage() {
 
       </div>
     </AppShell>
+  );
+}
+
+export default function DocumentsPage() {
+  return (
+    <Suspense fallback={<p className="p-6 text-sm text-slate-400">Đang tải…</p>}>
+      <DocumentsPageInner />
+    </Suspense>
   );
 }

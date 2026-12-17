@@ -33,6 +33,10 @@ public class DocumentResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
+    // S3 storage fields
+    private String s3ObjectKey;
+    private String s3Bucket;
+
     public static DocumentResponse from(Document d) {
         return DocumentResponse.builder()
                 .documentId(d.getDocumentId())
@@ -48,6 +52,8 @@ public class DocumentResponse {
                 .uploaderName(d.getUploaderName())
                 .createdAt(d.getCreatedAt())
                 .updatedAt(d.getUpdatedAt())
+                .s3ObjectKey(d.getS3ObjectKey())
+                .s3Bucket(d.getS3Bucket())
                 .build();
     }
 }
