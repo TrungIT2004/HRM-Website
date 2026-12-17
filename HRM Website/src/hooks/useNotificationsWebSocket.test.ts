@@ -54,6 +54,7 @@ describe('useNotificationsWebSocket', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllEnvs();
     window.addEventListener = originalAddEventListener;
     window.removeEventListener = originalRemoveEventListener;
   });
@@ -149,6 +150,34 @@ describe('useNotificationsWebSocket', () => {
     expect(result.current.unreadCount).toBeDefined();
     expect(typeof result.current.markRead).toBe('function');
     expect(typeof result.current.markAllRead).toBe('function');
+  });
+
+  it('passes an http(s) URL to SockJS (a wss:// URL makes SockJS throw)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://api.example.com');
+    const SockJS = (await import('sockjs-client')).default;
+
+    renderHook(() => useNotificationsWebSocket());
+
+    const { Client } = await import('@stomp/stompjs');
+    const calls = vi.mocked(Client).mock.calls;
+    const clientConfig = calls[calls.length - 1]?.[0] as any;
+    clientConfig.webSocketFactory();
+
+    expect(vi.mocked(SockJS)).toHaveBeenCalledWith('https://api.example.com/ws/notifications');
+  });
+
+  it('falls back to the page origin when NEXT_PUBLIC_API_URL is empty', async () => {
+    vi.stubEnv('NEXT_PUBLIC_API_URL', '');
+    const SockJS = (await import('sockjs-client')).default;
+
+    renderHook(() => useNotificationsWebSocket());
+
+    const { Client } = await import('@stomp/stompjs');
+    const calls = vi.mocked(Client).mock.calls;
+    const clientConfig = calls[calls.length - 1]?.[0] as any;
+    clientConfig.webSocketFactory();
+
+    expect(vi.mocked(SockJS)).toHaveBeenCalledWith(`${window.location.origin}/ws/notifications`);
   });
 
   it('cleans up on unmount', async () => {

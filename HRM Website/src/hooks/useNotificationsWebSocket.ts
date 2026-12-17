@@ -45,22 +45,16 @@ export function useNotificationsWebSocket() {
       clientRef.current.deactivate();
     }
 
-    // Xây dựng URL WebSocket theo đúng giao thức của trang hiện tại:
-    // - Trang chạy HTTPS (production AWS) → phải dùng wss://. Trình duyệt chặn ws:// từ trang HTTPS.
-    // - Trang chạy HTTP (dev localhost) → dùng ws://.
-    // Giữ nguyên host từ NEXT_PUBLIC_API_URL, chỉ thay đổi giao thức cho khớp với trang.
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+    // SockJS chỉ nhận scheme http(s) và tự đổi sang ws/wss (sockjs-client/lib/main.js ném SyntaxError
+    // nếu truyền wss://). Trên AWS NEXT_PUBLIC_API_URL rỗng → lấy origin hiện tại (same-origin qua nginx).
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL
+      || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:8080');
     const wsUrl = (() => {
-      if (typeof window !== 'undefined' && window.location.protocol === 'https:') {
-        try {
-          const u = new URL(apiUrl);
-          u.protocol = 'wss:';
-          return `${u.origin}/ws/notifications`;
-        } catch {
-          return `wss://${window.location.host}/ws/notifications`;
-        }
+      try {
+        return `${new URL(apiUrl).origin}/ws/notifications`;
+      } catch {
+        return `${window.location.origin}/ws/notifications`;
       }
-      return `${apiUrl}/ws/notifications`;
     })();
 
     const client = new Client({

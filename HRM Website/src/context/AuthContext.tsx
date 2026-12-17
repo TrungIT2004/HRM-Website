@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useMemo, useCall
 import { User, RoleLevel, DepartmentName, JobTitle } from '@/types';
 import { authService } from '@/services/authService';
 import { employeeService } from '@/services/employeeService';
-import { getAccessToken, setAccessToken } from '@/services/apiClient';
+import { ApiError, getAccessToken, setAccessToken } from '@/services/apiClient';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -130,9 +130,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setCurrentUser(null);
             return;
           }
-        } catch {
-          setCurrentUser(null);
-          return;
+        } catch (err) {
+          // 4xx = hết phiên thật. 5xx/lỗi mạng = nginx/JVM chưa lên (EC2 cold start) → ném ra để initAuth retry
+          // thay vì đá user về /login dù cookie còn hạn.
+          if (err instanceof ApiError && err.status >= 400 && err.status < 500) {
+            setCurrentUser(null);
+            return;
+          }
+          throw err;
         }
       }
 
@@ -180,7 +185,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const initAuth = async () => {
       setIsLoading(true);
       try {
-        await refreshProfile();
+        // ponytail: EC2 cold start — instance Stopped→running + JVM ≈ 45–90s, trong lúc đó request fail
+        // mạng/502. Retry tới 90s rồi mới kết luận mất phiên, thay vì đá user về /login dù cookie còn hạn.
+        const deadline = Date.now() + 90_000;
+        for (;;) {
+          try {
+            await refreshProfile();
+            break;
+          } catch (err) {
+            if (Date.now() > deadline) throw err;
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+          }
+        }
         const token = typeof window !== 'undefined' ? getAccessToken() : null;
         if (token) {
           const res = await employeeService.getEmployees({ size: 100 });
