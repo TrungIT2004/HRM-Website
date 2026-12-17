@@ -359,7 +359,7 @@ public class EmployeeController {
             @RequestParam(value = "expiration", defaultValue = "3600") int expiration) {
         TokenPayload currentUser = RequestContextHolder.get().getTokenPayload();
         if (currentUser == null || currentUser.getUserId() == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Yêu cầu đăng nhập"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("errorCode", "UNAUTHORIZED", "msg", "Yêu cầu đăng nhập"));
         }
         
         User user = userRepository.findById(userId)
@@ -367,7 +367,8 @@ public class EmployeeController {
         
         if (user.getAvatarS3Key() == null || user.getAvatarS3Bucket() == null) {
             return ResponseEntity.badRequest().body(Map.of(
-                "error", "Presigned URL only available for S3-stored avatars",
+                "errorCode", "BAD_REQUEST",
+                "msg", "Avatar không được lưu trên S3 nên không thể tạo presigned URL",
                 "userId", userId
             ));
         }

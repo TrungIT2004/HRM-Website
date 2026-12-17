@@ -389,13 +389,13 @@ public class OvertimeService {
         boolean isAlreadyClockedOut = clockInTime != null && clockOutTime != null;
 
         if (clockInTurn) {
-            LocalDateTime earliestClockIn = overtimeRecord.getApprovedStartTime().minusMinutes(30);
+            LocalDateTime approvedStart = overtimeRecord.getApprovedStartTime();
             LocalDateTime approvedEnd = overtimeRecord.getApprovedEndTime();
-            if (clockingTime.isBefore(earliestClockIn)) {
+            if (approvedStart != null && clockingTime.isBefore(approvedStart.minusMinutes(30))) {
                 throw new OvertimeException(OvertimeErrorCode.INVALID_TIME,
                         "Chưa đến khung giờ chấm công tăng ca. Chỉ được chấm công từ 30 phút trước giờ bắt đầu OT.");
             }
-            if (clockingTime.isAfter(approvedEnd)) {
+            if (approvedEnd != null && clockingTime.isAfter(approvedEnd)) {
                 throw new OvertimeException(OvertimeErrorCode.INVALID_TIME,
                         "Đã quá giờ kết thúc tăng ca đã được duyệt.");
             }
@@ -451,13 +451,17 @@ public class OvertimeService {
                     todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getHour() : now.getHour(),
                     todayOvertime.getClockInTime() != null ? todayOvertime.getClockInTime().getMinute() : now.getMinute());
             reference = photoStorageService.store(file, "attendance", "overtime", baseName, today, now, employeeCode, fullName);
-            todayOvertime.setClockInPhotoKey(reference);
+            if (reference != null) {
+                todayOvertime.setClockInPhotoKey(reference);
+            }
         } else {
             baseName = String.format("%s_%02d%02d_out", employeeCode,
                     todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getHour() : now.getHour(),
                     todayOvertime.getClockOutTime() != null ? todayOvertime.getClockOutTime().getMinute() : now.getMinute());
             reference = photoStorageService.store(file, "attendance", "overtime", baseName, today, now, employeeCode, fullName);
-            todayOvertime.setClockOutPhotoKey(reference);
+            if (reference != null) {
+                todayOvertime.setClockOutPhotoKey(reference);
+            }
         }
 
         overtimeRecordRepository.save(todayOvertime);

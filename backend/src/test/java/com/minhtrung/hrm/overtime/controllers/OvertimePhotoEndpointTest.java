@@ -118,7 +118,8 @@ class OvertimePhotoEndpointTest {
         mockMvc.perform(multipart("/api/overtime/{userId}/photo", testUserId)
                 .file(file)
                 .param("action", "in"))
-                .andExpect(status().is4xxClientError());
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errorCode").value("RECORD_NOT_FOUND"));
 
         verify(overtimeService).uploadOvertimePhoto(eq(testUserId), eq("in"), any());
     }

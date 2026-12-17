@@ -136,6 +136,37 @@ class AttendancePhotoEndpointTest {
     }
 
     @Test
+    void uploadAttendancePhoto_missingFile_returns400() throws Exception {
+        UUID userId = UUID.randomUUID();
+
+        mockMvc.perform(multipart("/api/attendances/{userId}/photo", userId)
+                        .param("action", "in")
+                        .contentType(MediaType.MULTIPART_FORM_DATA))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.msg").exists());
+
+        verify(attendanceService, never()).uploadAttendancePhoto(any(), any(), any());
+    }
+
+    @Test
+    void uploadAttendancePhoto_recordNotFound_returns404() throws Exception {
+        UUID userId = UUID.randomUUID();
+        MockMultipartFile file = new MockMultipartFile("file", "clock_in.jpg", "image/jpeg", new byte[]{(byte) 0xFF, (byte) 0xD8});
+        when(attendanceService.uploadAttendancePhoto(eq(userId), eq("in"), any()))
+                .thenThrow(new com.minhtrung.hrm.attendance.exceptions.AttendanceException(
+                        com.minhtrung.hrm.attendance.enums.AttendanceErrorCode.ATTENDANCE_NOT_FOUND,
+                        "Không tìm thấy bản ghi chấm công hôm nay"));
+
+        mockMvc.perform(multipart("/api/attendances/{userId}/photo", userId)
+                        .file(file)
+                        .param("action", "in")
+                        .contentType(MediaType.MULTIPART_FORM_DATA))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errorCode").value("ATTENDANCE_NOT_FOUND"));
+    }
+
+    @Test
     void getMyAttendances_includesPhotoUrls() throws Exception {
         StaffAttendanceResponse response = new StaffAttendanceResponse();
         response.setWorkDate(LocalDate.now());

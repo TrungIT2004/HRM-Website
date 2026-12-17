@@ -10,10 +10,14 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.minhtrung.hrm.services.PhotoStorageException;
 
 import com.minhtrung.hrm.auth.enums.AuthErrorCode;
 import com.minhtrung.hrm.auth.exceptions.AuthenticationException;
@@ -262,12 +266,21 @@ public class GlobalExceptionHandler {
         ));
     }
 
-    @ExceptionHandler(com.minhtrung.hrm.services.PhotoStorageException.class)
-    public ResponseEntity<Map<String, Object>> handlePhotoStorageException(com.minhtrung.hrm.services.PhotoStorageException ex) {
+    @ExceptionHandler(PhotoStorageException.class)
+    public ResponseEntity<Map<String, Object>> handlePhotoStorageException(PhotoStorageException ex) {
         log.warn("File storage rejected upload: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
                 "errorCode", "BAD_REQUEST",
                 "msg", ex.getMessage()
+        ));
+    }
+
+    @ExceptionHandler({MissingServletRequestPartException.class, MissingServletRequestParameterException.class})
+    public ResponseEntity<Map<String, Object>> handleMissingRequestPart(Exception ex) {
+        log.warn("Missing required request part/parameter: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                "errorCode", "BAD_REQUEST",
+                "msg", "Thiếu dữ liệu bắt buộc trong yêu cầu"
         ));
     }
 
