@@ -30,10 +30,10 @@ public class AttendanceScheduler {
     private final HolidayRepository holidayRepository;
 
     /**
-     * Cron job 1: Chạy vào lúc 00:00:00 mỗi ngày
+     * Cron job 1: Chạy vào lúc 01:00:00 mỗi ngày
      * Nhiệm vụ: Khởi tạo record NOT_CHECKED
      */
-    @Scheduled(cron = "0 0 0 * * ?")
+    @Scheduled(cron = "0 0 1 * * ?")
     @Transactional
     public void generateDailyAttendances() {
         LocalDate today = LocalDate.now();
