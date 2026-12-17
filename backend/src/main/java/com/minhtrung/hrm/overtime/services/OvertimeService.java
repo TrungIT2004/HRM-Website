@@ -389,6 +389,16 @@ public class OvertimeService {
         boolean isAlreadyClockedOut = clockInTime != null && clockOutTime != null;
 
         if (clockInTurn) {
+            LocalDateTime earliestClockIn = overtimeRecord.getApprovedStartTime().minusMinutes(30);
+            LocalDateTime approvedEnd = overtimeRecord.getApprovedEndTime();
+            if (clockingTime.isBefore(earliestClockIn)) {
+                throw new OvertimeException(OvertimeErrorCode.INVALID_TIME,
+                        "Chưa đến khung giờ chấm công tăng ca. Chỉ được chấm công từ 30 phút trước giờ bắt đầu OT.");
+            }
+            if (clockingTime.isAfter(approvedEnd)) {
+                throw new OvertimeException(OvertimeErrorCode.INVALID_TIME,
+                        "Đã quá giờ kết thúc tăng ca đã được duyệt.");
+            }
             overtimeRecord.setClockInTime(clockingTime);
             log.info("OT CLOCK_IN thành công. UserId: {}, RecordId: {}, Thời gian: {}", userId, overtimeRecord.getOvertimeRecordId(), clockingTime);
             return "CLOCK_IN";

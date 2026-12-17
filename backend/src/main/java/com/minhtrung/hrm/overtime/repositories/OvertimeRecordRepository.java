@@ -30,7 +30,7 @@ public interface OvertimeRecordRepository
         SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (approved_end_time - approved_start_time))/3600), 0)
         FROM overtime_records
         WHERE requestor_id = :userId
-        AND status = 'APPROVED'
+        AND status = 'accepted'
         AND approved_start_time >= :start
         AND approved_start_time <= :end
     """, nativeQuery = true)
