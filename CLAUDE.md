@@ -168,13 +168,11 @@ Spring Boot ──REST/SSE (X-Internal-Secret)──> FastAPI AI Service
 
 ## Check Attendance (Face Recognition) Details
 
-- **Model**: dlib ResNet-34 (128-dim embeddings) + HOG face detector
-- **Face detection**: YuNet ONNX + Haar Cascade
-- **Registration**: `src/register.py` → stores 128d vector in `users.face_embedding`
+- **Model**: ArcFace w600k_r50 (512-dim embeddings) via ONNX Runtime (CPU)
+- **Face detection**: YuNet ONNX
+- **Registration**: `src/register.py` → stores 512d vector in `users.face_embedding`
 - **Attendance**: `src/attendance.py` → webcam, compares against DB embeddings
-- **Threshold (Tolerance)**:
-  - < 50 employees: **0.55** (balance)
-  - ≥ 100 employees: **0.50** (security priority, prevent buddy-punching)
+- **Threshold**: cosine distance **< 0.45** (RECOGNITION_THRESHOLD in src/face_utils.py)
 - **Kiosk endpoints** (no JWT, internal network only):
   - `PUT /api/attendances/{userId}`
   - `PUT /api/overtime/{userId}`
