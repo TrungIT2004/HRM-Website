@@ -6,7 +6,8 @@ const eslintConfig = [
   ...nextTypescript,
   {
     rules: {
-      // Pre-existing backlog: keep visible as warnings so CI stays green.
+      // shortcut: these 7 rules are warnings, so new violations won't fail CI;
+      // restore "error" once the pre-existing backlog is cleared.
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/ban-ts-comment": "warn",
       "react-hooks/set-state-in-effect": "warn",
