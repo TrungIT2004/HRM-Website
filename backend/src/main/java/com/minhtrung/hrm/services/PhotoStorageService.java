@@ -183,8 +183,8 @@ public class PhotoStorageService {
 
     /**
      * Resolve a stored reference to a URL or local path.
-     * When app.public-domain is set, buckets (including attendance) return a public URL through
-     * Nginx (/s3/<bucket>/<key>); otherwise attendance falls back to a short-lived presigned GET URL.
+     * When app.public-domain is set, buckets return a public URL through Nginx
+     * (/s3/<bucket>/<key>); otherwise a short-lived presigned GET URL is returned.
      */
     public String resolve(String bucketType, String reference) {
         if (isBlank(reference)) {
