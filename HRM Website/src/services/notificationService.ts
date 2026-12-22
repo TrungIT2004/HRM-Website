@@ -10,7 +10,7 @@ export interface NotificationFilters {
 
 export const notificationService = {
   async getNotifications(filters: NotificationFilters = {}): Promise<NotificationPage> {
-    return apiClient.get<NotificationPage>(`/api/notifications?${buildQuery(filters)}`);
+    return apiClient.get<NotificationPage>(`/api/notifications${buildQuery(filters)}`);
   },
 
   async getUnreadCount(): Promise<{ count: number }> {
