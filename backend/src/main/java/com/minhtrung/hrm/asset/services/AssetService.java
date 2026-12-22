@@ -287,7 +287,7 @@ public class AssetService {
                     saved.getRequestId(),
                     "ASSET_REQUEST",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "requestorName", me.getFullName(),
                             "category", category.getName(),
                             "reason", request.getReason(),
@@ -340,7 +340,7 @@ public class AssetService {
                 saved.getRequestId(),
                 "ASSET_REQUEST",
                 NotificationPriority.NORMAL,
-                Map.of(
+                NotificationEvent.metadataOf(
                         "status", saved.getStatus().toString(),
                         "approverName", me.getFullName(),
                         "rejectionReason", rejectionReason
