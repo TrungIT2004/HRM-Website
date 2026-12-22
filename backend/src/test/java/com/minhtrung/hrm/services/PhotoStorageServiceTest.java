@@ -134,14 +134,13 @@ class PhotoStorageServiceTest {
     }
 
     @Test
-    void resolveAttendanceUsesPresignedUrlEvenWhenPublicDomainConfigured() {
+    void resolveAttendanceUsesPublicDomainUrlWhenConfigured() {
         PhotoStorageService service = new PhotoStorageService(tempDir, BUCKET, null, null,
                 null, mock(S3Client.class), presigner(), "https://workapp.com.vn");
 
         String url = service.resolve("attendance", "ngay-lam-viec/nam_2026/a.jpg");
 
-        assertTrue(url.startsWith("http://localhost:9000/" + BUCKET + "/"), url);
-        assertTrue(url.contains("X-Amz-Signature="), url);
+        assertEquals("https://workapp.com.vn/s3/" + BUCKET + "/ngay-lam-viec/nam_2026/a.jpg", url);
     }
 
     @Test
