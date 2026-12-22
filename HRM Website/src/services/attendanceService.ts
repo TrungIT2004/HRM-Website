@@ -165,7 +165,7 @@ export const attendanceService = {
 
   /** userIds rỗng = chốt cả tháng; có giá trị = chỉ chốt nhóm nhân viên đang tick trên bảng. */
   lockMonthlySummary: async (month: number, year: number, userIds: string[] = []) => {
-    return apiClient.put(`/api/attendances/summary/lock?${buildQuery({ month, year, userIds })}`);
+    return apiClient.put(`/api/attendances/summary/lock${buildQuery({ month, year, userIds })}`);
   },
 
   exportMyMonthlySummary: async (params: TimesheetFilterParams = {}) => {
