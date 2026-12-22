@@ -50,7 +50,7 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 
 - Thay `R2PhotoService` bằng `PhotoStorageService` dùng chung cho attendance và overtime, gồm:
   - `store(file, prefix, baseName) -> reference`: validate content type (`image/jpeg|png|webp`) và kích thước ≤ 5 MB tại trust boundary; nếu bucket được cấu hình thì `putObject` và trả object key; nếu chưa cấu hình hoặc `putObject` ném lỗi thì ghi vào `{file.upload-dir}/attendance/...` và trả path tương đối `/uploads/attendance/...`.
-  - `resolve(reference) -> url`: `null` → `null`; bắt đầu bằng `/uploads/` → trả nguyên; còn lại → presigned GET 15 phút.
+  - `resolve(reference) -> url`: `null` → `null`; bắt đầu bằng `/uploads/` → trả nguyên; còn lại → URL public qua Nginx `/s3/<bucket>/<key>` khi có `app.public-domain`, nếu không có thì presigned GET 15 phút.
 - Object key: `attendance/{yyyy}/{MM}/{dd}/{employeeCode}_{HHmmss}_{in|out}_{uuid8}.jpg`, prefix `overtime/` cho tăng ca.
 - Nếu cả bucket và local đều lỗi: log warning, trả `null`, **không** làm fail request chấm công/upload.
 - Bucket dùng path-style addressing cho cả RustFS và R2 để giữ một code path.
@@ -94,8 +94,8 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 ### Security
 
 - Object key do server sinh; client không truyền key.
-- Ảnh chỉ xuất hiện trong response mà người gọi đã được phép đọc; không có endpoint xem ảnh riêng, không bucket public-read.
-- Presigned GET có hạn 15 phút.
+- Ảnh chỉ xuất hiện trong response mà người gọi đã được phép đọc; không có endpoint xem ảnh riêng. Bucket `diem-danh-khuon-mat` hiện public-read qua Nginx `/s3/` (chấp nhận: presigned URL theo endpoint nội bộ `http://172.16.0.133:9000` không truy cập được từ trình duyệt ngoài Internet).
+- Fallback: khi `app.public-domain` trống, presigned GET có hạn 15 phút.
 
 ## Testing Decisions
 
