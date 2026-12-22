@@ -110,7 +110,7 @@ public class ItTicketService {
                     saved.getTicketId(),
                     "IT_TICKET",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "reporterName", me.getFullName(),
                             "deviceInfo", ticket.getDeviceInfo(),
                             "category", ticket.getCategory().toString(),
@@ -174,7 +174,7 @@ public class ItTicketService {
                 saved.getTicketId(),
                 "IT_TICKET",
                 NotificationPriority.HIGH,
-                Map.of(
+                NotificationEvent.metadataOf(
                         "reporterName", ticket.getReporter() != null ? ticket.getReporter().getFirstName() + " " + ticket.getReporter().getLastName() : "",
                         "deviceInfo", ticket.getDeviceInfo(),
                         "category", ticket.getCategory().toString()
@@ -211,7 +211,7 @@ public class ItTicketService {
                     saved.getTicketId(),
                     "IT_TICKET",
                     NotificationPriority.NORMAL,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "status", "DONE",
                             "resolvedBy", me.getFullName(),
                             "resolveNote", resolveNote
