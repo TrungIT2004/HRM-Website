@@ -15,7 +15,7 @@ Vì vậy nhân viên, quản lý và HR không thể xem ảnh của một lư�
 
 Thêm một lớp lưu trữ ảnh duy nhất (`PhotoStorageService`) đứng sau hai endpoint upload mới — camera gửi JPEG trực tiếp cho backend, backend tự quyết định ghi vào bucket S3-compatible (RustFS ở local, R2 ở production) và fallback về đĩa local theo đúng cấu trúc `/uploads/**` hiện có.
 
-Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu ảnh (vào/ra). Response API trả URL xem được (presigned GET cho bucket, path tương đối cho local). Trên web, mỗi dòng chấm công / tăng ca có nút "Chi tiết" mở dialog hiển thị ảnh vào, ảnh ra, giờ và trạng thái.
+Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu ảnh (vào/ra). Response API trả URL xem được (URL public `/s3/<bucket>/<key>` khi có `app.public-domain`, nếu không thì presigned GET; path tương đối cho local). Trên web, mỗi dòng chấm công / tăng ca có nút "Chi tiết" mở dialog hiển thị ảnh vào, ảnh ra, giờ và trạng thái.
 
 ## User Stories
 
@@ -36,7 +36,7 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 15. Là lập trình viên, tôi muốn đổi từ RustFS sang R2/S3 chỉ bằng biến môi trường, để không phải sửa code khi lên production.
 16. Là lập trình viên, tôi muốn object key do server sinh (không nhận từ client), để không ai upload được object tùy ý vào bucket.
 17. Là lập trình viên, tôi muốn ảnh local được phục vụ qua `/uploads/**` như avatar, để frontend dùng lại helper `resolveImage` sẵn có.
-18. Là lập trình viên, tôi muốn ảnh trên bucket được trả bằng presigned GET ngắn hạn, để bucket không cần public-read.
+18. Là lập trình viên, tôi muốn ảnh trên bucket được trả bằng URL public qua Nginx `/s3/` (fallback presigned GET khi chưa cấu hình domain), để trình duyệt ngoài Internet xem được ảnh.
 19. Là lập trình viên, tôi muốn schema mới được Hibernate `ddl-auto=update` áp dụng như mọi thay đổi entity khác, để không phải thêm Flyway cho một thay đổi nhỏ.
 20. Là lập trình viên, tôi muốn test tự động cho đúng một seam storage và contract của 2 endpoint ảnh, để biết fallback và mapping cột không bị vỡ.
 21. Là quản trị hệ thống, tôi muốn ảnh 404/lỗi bucket không làm hỏng API danh sách chấm công, để UI vẫn tải được.
@@ -50,7 +50,7 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 
 - Thay `R2PhotoService` bằng `PhotoStorageService` dùng chung cho attendance và overtime, gồm:
   - `store(file, prefix, baseName) -> reference`: validate content type (`image/jpeg|png|webp`) và kích thước ≤ 5 MB tại trust boundary; nếu bucket được cấu hình thì `putObject` và trả object key; nếu chưa cấu hình hoặc `putObject` ném lỗi thì ghi vào `{file.upload-dir}/attendance/...` và trả path tương đối `/uploads/attendance/...`.
-  - `resolve(reference) -> url`: `null` → `null`; bắt đầu bằng `/uploads/` → trả nguyên; còn lại → presigned GET 15 phút.
+  - `resolve(reference) -> url`: `null` → `null`; bắt đầu bằng `/uploads/` → trả nguyên; còn lại → URL public qua Nginx `/s3/<bucket>/<key>` khi có `app.public-domain`, nếu không có thì presigned GET 15 phút.
 - Object key: `attendance/{yyyy}/{MM}/{dd}/{employeeCode}_{HHmmss}_{in|out}_{uuid8}.jpg`, prefix `overtime/` cho tăng ca.
 - Nếu cả bucket và local đều lỗi: log warning, trả `null`, **không** làm fail request chấm công/upload.
 - Bucket dùng path-style addressing cho cả RustFS và R2 để giữ một code path.
@@ -80,7 +80,7 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 
 - Thêm service `rustfs` (`rustfs/rustfs:latest`, ports 9000/9001, volume `rustfs_data:/data`, env `RUSTFS_ACCESS_KEY`/`RUSTFS_SECRET_KEY`) vào `deploy/docker-compose.yml` (repo không có compose ở root).
 - Thêm init container dùng S3 client (`minio/mc`) tạo bucket `hrm-attendance-photos` idempotent trước khi backend dùng.
-- Dev: backend chạy trên host (`mvn spring-boot:run`) với `r2.endpoint=http://localhost:9000` để URL presigned truy cập được từ browser và camera cùng máy.
+- Dev: backend chạy trên host (`mvn spring-boot:run`) với `r2.endpoint=http://localhost:9000` và `app.public-domain` trống để URL presigned truy cập được từ browser và camera cùng máy.
 - `.env.example` thêm các biến endpoint/credentials/bucket; giữ nguyên tên property `r2.*` để deploy R2 hiện tại không phải sửa.
 
 ### Web UI
@@ -94,8 +94,8 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
 ### Security
 
 - Object key do server sinh; client không truyền key.
-- Ảnh chỉ xuất hiện trong response mà người gọi đã được phép đọc; không có endpoint xem ảnh riêng, không bucket public-read.
-- Presigned GET có hạn 15 phút.
+- Ảnh chỉ xuất hiện trong response mà người gọi đã được phép đọc; không có endpoint xem ảnh riêng. Bucket `diem-danh-khuon-mat` hiện public-read qua Nginx `/s3/` (chấp nhận: presigned URL theo endpoint nội bộ `http://172.16.0.133:9000` không truy cập được từ trình duyệt ngoài Internet).
+- Fallback: khi `app.public-domain` trống, presigned GET có hạn 15 phút.
 
 ## Testing Decisions
 
@@ -104,7 +104,7 @@ Mỗi record `attendances` và `overtime_records` có thêm 2 cột tham chiếu
   - chưa cấu hình endpoint → ghi file local, reference bắt đầu `/uploads/attendance/`;
   - `putObject` thành công (mock) → reference là key, **không** ghi file local;
   - `putObject` ném lỗi → fallback local, không ném ra ngoài;
-  - `resolve("/uploads/...")` trả nguyên; `resolve(key)` trả URL có signature;
+  - `resolve("/uploads/...")` trả nguyên; `resolve(key)` trả `/s3/<bucket>/<key>` khi có `public-domain`, ngược lại trả URL có signature;
   - từ chối file sai content type / quá 5 MB.
   - Prior art: `AiServiceClientTest` (Mockito unit).
 - **S2** MockMvc `@WebMvcTest` cho endpoint ảnh attendance và overtime (mock service/storage):

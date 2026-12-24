@@ -342,7 +342,7 @@ public class OvertimeService {
                     saved.getOvertimeRecordId(),
                     "OVERTIME_RECORD",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "requestorName", userRepository.findById(requestorId).map(u -> u.getFirstName() + " " + u.getLastName()).orElse(""),
                             "department", userRepository.findUsersDepartment(requestorId),
                             "date", start.toLocalDate().toString(),
@@ -537,7 +537,7 @@ public class OvertimeService {
                     saved.getOvertimeRecordId(),
                     "OVERTIME_RECORD",
                     NotificationPriority.NORMAL,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "status", targetStatus.toString(),
                             "approverName", approverProxy.getFirstName() + " " + approverProxy.getLastName(),
                             "rejectionReason", request.getRejectionReason()

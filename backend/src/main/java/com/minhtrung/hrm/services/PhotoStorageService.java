@@ -182,10 +182,9 @@ public class PhotoStorageService {
     }
 
     /**
-     * Resolve a stored reference to a presigned URL (for S3) or local path.
-     * Attendance photos are always returned as short-lived presigned GET URLs (biometric data,
-     * bucket must not be public-read). When app.public-domain is set, other buckets return a
-     * public URL through Nginx (/s3/<bucket>/<key>).
+     * Resolve a stored reference to a URL or local path.
+     * When app.public-domain is set, buckets return a public URL through Nginx
+     * (/s3/<bucket>/<key>); otherwise a short-lived presigned GET URL is returned.
      */
     public String resolve(String bucketType, String reference) {
         if (isBlank(reference)) {
@@ -195,7 +194,7 @@ public class PhotoStorageService {
             return reference;
         }
         String bucketName = getBucketName(bucketType);
-        if (!isBlank(publicDomain) && !"attendance".equals(bucketType)) {
+        if (!isBlank(publicDomain)) {
             return "%s/s3/%s/%s".formatted(publicDomain, bucketName, reference);
         }
         if (presigner == null) {

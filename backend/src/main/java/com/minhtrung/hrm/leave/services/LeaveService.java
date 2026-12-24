@@ -204,7 +204,7 @@ public class LeaveService {
                     saved.getRequestId(),
                     "LEAVE_REQUEST",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "requestorName", userRepository.findById(userId).map(u -> u.getFirstName() + " " + u.getLastName()).orElse(""),
                             "department", userRepository.findUsersDepartment(userId),
                             "fromDate", fromDate.toString(),
@@ -303,7 +303,7 @@ public class LeaveService {
                     saved.getRequestId(),
                     "LEAVE_REQUEST",
                     NotificationPriority.NORMAL,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "status", status.toString(),
                             "approverName", approverProxy.getFirstName() + " " + approverProxy.getLastName(),
                             "rejectionReason", request.getRejectionReason()

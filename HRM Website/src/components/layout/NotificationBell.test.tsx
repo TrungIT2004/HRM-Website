@@ -5,7 +5,7 @@ import { NotificationBell } from './NotificationBell';
 
 // Mock the NotificationProvider
 vi.mock('@/components/providers/NotificationProvider', () => ({
-  useNotifications: () => ({
+  useNotifications: vi.fn(() => ({
     notifications: [
       {
         notificationId: 'notif-1',
@@ -39,7 +39,7 @@ vi.mock('@/components/providers/NotificationProvider', () => ({
     fetchPage: vi.fn().mockResolvedValue({ content: [], totalElements: 0, totalPages: 0, size: 0, number: 0 }),
     fetchUnreadCount: vi.fn().mockResolvedValue(undefined),
     loadInitialNotifications: vi.fn().mockResolvedValue(undefined),
-  }),
+  })),
 }));
 
 // Mock next/navigation
@@ -59,11 +59,10 @@ vi.mock('next/link', () => ({
 describe('NotificationBell', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('renders bell icon', () => {
@@ -233,7 +232,7 @@ describe('NotificationBell', () => {
       loadInitialNotifications: vi.fn().mockResolvedValue(undefined),
     });
 
-    render(<NotificationBell />);
+    const { container } = render(<NotificationBell />);
 
     const bellButton = screen.getByLabelText(/Thông báo/);
     fireEvent.click(bellButton);
@@ -243,7 +242,7 @@ describe('NotificationBell', () => {
     });
 
     // Each notification should have an icon (svg)
-    const svgs = screen.getAllByRole('img');
+    const svgs = container.querySelectorAll('ul svg');
     expect(svgs.length).toBeGreaterThanOrEqual(3);
   });
 });

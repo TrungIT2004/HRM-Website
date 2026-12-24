@@ -128,7 +128,7 @@ public class ResignationService {
                     saved.getResignationId(),
                     "RESIGNATION_REQUEST",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "employeeName", user.getFirstName() + " " + user.getLastName(),
                             "department", user.getDepartment() != null ? user.getDepartment().getName() : "",
                             "lastWorkingDate", lastWorkingDate.toString(),
@@ -148,7 +148,7 @@ public class ResignationService {
                     saved.getResignationId(),
                     "RESIGNATION_REQUEST",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "employeeName", user.getFirstName() + " " + user.getLastName(),
                             "department", user.getDepartment() != null ? user.getDepartment().getName() : "",
                             "lastWorkingDate", lastWorkingDate.toString(),
@@ -167,7 +167,7 @@ public class ResignationService {
                     saved.getResignationId(),
                     "RESIGNATION_REQUEST",
                     NotificationPriority.HIGH,
-                    Map.of(
+                    NotificationEvent.metadataOf(
                             "employeeName", user.getFirstName() + " " + user.getLastName(),
                             "department", user.getDepartment() != null ? user.getDepartment().getName() : "",
                             "lastWorkingDate", lastWorkingDate.toString(),
@@ -242,7 +242,7 @@ public class ResignationService {
                 saved.getResignationId(),
                 "RESIGNATION_REQUEST",
                 NotificationPriority.NORMAL,
-                Map.of(
+                NotificationEvent.metadataOf(
                         "status", newStatus.toString(),
                         "approverName", approverProxy.getFirstName() + " " + approverProxy.getLastName(),
                         "managerComment", request.getManagerComment()
@@ -340,7 +340,7 @@ public class ResignationService {
                 saved.getResignationId(),
                 "RESIGNATION_REQUEST",
                 NotificationPriority.NORMAL,
-                Map.of(
+                NotificationEvent.metadataOf(
                         "status", newStatus.toString(),
                         "approverName", executiveProxy.getFirstName() + " " + executiveProxy.getLastName(),
                         "executiveComment", request.getExecutiveComment()
