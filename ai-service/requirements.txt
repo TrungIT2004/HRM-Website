@@ -4,7 +4,7 @@
 # Web Framework & API Server
 fastapi==0.111.0
 uvicorn[standard]==0.30.0
-python-multipart==0.0.9
+python-multipart==0.0.31
 
 # Database & Vector Storage
 psycopg2-binary==2.9.9
@@ -15,34 +15,35 @@ boto3==1.34.46
 botocore==1.34.46
 
 # HTTP Client & Utilities
-requests==2.31.0
+requests==2.33.0
 
 # Core Data Validation & Environment
 pydantic==2.7.0
-python-dotenv==1.0.0
+python-dotenv==1.2.2
 
 # Document Parsers
 pymupdf==1.24.0          # Fast and structural PDF extraction (PyMuPDF / fitz)
 python-docx==1.1.0       # Word document parser (.docx)
 openpyxl==3.1.2          # Excel spreadsheet parser (.xlsx)
-Pillow==10.0.0           # Image rendering for OCR
+Pillow==13.0.0           # Image rendering for OCR
 
 # LLM Providers (for Metadata, Summaries & Hypothetical Questions)
 # NEW Google GenAI SDK (supports from google import genai)
-google-genai==0.3.0
+google-genai==1.46.0
 openai==1.30.0
 
 # CPU-only torch: pin here so no CUDA wheels ever land in the image (~3 GB saved)
-torch==2.5.1+cpu
+torch==2.13.0+cpu
 
 # Local Vector Embeddings - PINNED for google/embeddinggemma-300m (Gemma 3 architecture)
-# transformers 4.51.0 is the minimum version that supports gemma3_text architecture
-sentence-transformers==5.1.0
-transformers==4.51.0
-accelerate==0.33.0
-safetensors==0.4.3
+# transformers >=5.25.0 required for security fixes; supports gemma3_text architecture
+sentence-transformers==5.6.0
+transformers==5.25.0
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3    # Tokenizer for Vietnamese_Reranker (XLM-R)
 # tokenizers: let pip resolve compatible version
 
 # Testing & Utilities
-pytest==8.0.0
-protobuf==5.29.3
+pytest==9.0.3
+protobuf==7.37.1

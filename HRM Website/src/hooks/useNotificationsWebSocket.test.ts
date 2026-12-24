@@ -26,17 +26,21 @@ vi.mock('@/services/notificationService', () => ({
 }));
 
 vi.mock('@stomp/stompjs', () => ({
-  Client: vi.fn().mockImplementation(() => ({
-    activate: vi.fn(),
-    deactivate: vi.fn(),
-    subscribe: vi.fn(),
-    connected: false,
-  })),
+  Client: vi.fn(function MockClient() {
+    return {
+      activate: vi.fn(),
+      deactivate: vi.fn(),
+      subscribe: vi.fn(),
+      connected: false,
+    };
+  }),
   Message: vi.fn(),
 }));
 
 vi.mock('sockjs-client', () => ({
-  default: vi.fn().mockImplementation(() => ({})),
+  default: vi.fn(function MockSockJS() {
+    return {};
+  }),
 }));
 
 // Mock window events
